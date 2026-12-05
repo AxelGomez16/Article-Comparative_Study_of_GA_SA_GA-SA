@@ -1,42 +1,71 @@
 \section*{Results}
 
-Just for kicks here's a citation \cite{talbi2009metaheuristics}. And a reference to a supplement \cref{note:Note1}. And \nameref{note:Note1}.
-% \Blindtext
+\subsection*{Preliminary GA experiments}
 
-\begin{figure}%[tbhp]
-\centering
-\includegraphics[width=.8\linewidth]{Figure_1}
-\caption{Placeholder image with a long example caption to show justification setting.}
-\label{fig:computerNo}
-\end{figure}
+The Rastrigin instance has 10 dimensions with \(x_i \in [-5.12, 5.12]\). 
 
-% \Blindtext
 
-Figure \ref{fig:computerNo} shows an example of how to insert a column-wide figure. To insert a figure wider than one column, please use the \verb|\begin{figure*}...\end{figure*}| environment. Figures wider than one column should be sized to 11.4 cm or 17.8 cm wide. Use \verb|\begin{SCfigure*}...\end{SCfigure*}| for a wide figure with side captions.
 
-\vspace{1em}
-\begin{table}[htp]
-\begin{center}
-\caption[Example results table]{Example results table, following the same layout used across my thesis chapters. Placeholder values.}
-\label{tab:example}
-\begin{tabular}{clclc}
-\hline
-Method &  & Metric &  & Value \\ \hline
-\multicolumn{1}{l}{} & & \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} \\
 
-Baseline & & Accuracy & & 87.2\% \\
 
-\multicolumn{1}{l}{} & & \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} \\
+\begin{table*}[t]
+  \centering
+  \caption{Preliminary results for GA, SA, and GA+SA on the three test
+    problems. Entries of \(0.0\) indicate unavailable data and are
+    placeholders, not measured results.}
+  \label{tab:preliminary_ga_results}
+  \normalsize
+  \setlength{\tabcolsep}{6pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{llrrr}
+      \hline
+      Problem & Statistic & GA & SA & GA+SA \\
+      \hline
+      Rastrigin (10D) & Mean  & 4.2082    & 0.0 & 0.0 \\
+                     & Worst & 8.2130    & 0.0 & 0.0 \\
+                     & Best  & 2.3060    & 0.0 & 0.0 \\
+                     & STD   & 2.0890    & 0.0 & 0.0 \\
+      \hline
+      TSP (25 cities) & Mean  & 0.0       & 0.0 & 0.0 \\
+                     & Worst & 0.0       & 0.0 & 0.0 \\
+                     & Best  & 0.0       & 0.0 & 0.0 \\
+                     & STD   & 0.0       & 0.0 & 0.0 \\
+      \hline
+      QKP (40 items) & Mean   & 0.0       & 0.0 & 0.0 \\
+                     & Worst  & 0.0       & 0.0 & 0.0 \\
+                     & Best   & 0.0       & 0.0 & 0.0 \\
+                     & STD    & 0.0       & 0.0 & 0.0 \\
+      \hline
+  \end{tabular}
+\end{table*}
 
-Proposed & & Accuracy & & 94.6\% \\
 
-\multicolumn{1}{l}{} & & \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} \\
 
-Proposed & & Latency (ms) & & 12.4 \\
+\begin{figure*}[t]
+  \centering
+  \resizebox{0.9\textwidth}{!}{\input{figures/rastrigin_benchmark.pgf}}
+  \caption{Mean best-so-far objective value across independent GA runs on
+  the 10-dimensional Rastrigin function. The shaded band represents the
+  mean \(\pm\) one standard deviation.}
+  \label{fig:rastrigin_benchmark}
+\end{figure*}
 
-\hline
-\end{tabular}
-\end{center}
-\end{table}
 
-Table \ref{tab:example} shows an example of how to insert a results table using the same style as the thesis: a centered \texttt{tabular} with horizontal rules and blank spacer rows between entries.
+% \begin{figure*}[t]
+%   \centering
+%   \includegraphics[width=0.9\textwidth]{ga_tsp_convergence.pdf}
+%   \caption{Mean best-so-far route length over 30 GA runs for the synthetic
+%     25-city TSP instance. The shaded region indicates one standard deviation.}
+%   \label{fig:ga_tsp_convergence}
+% \end{figure*}
+
+% \begin{figure*}[t]
+%   \centering
+%   \includegraphics[width=0.9\textwidth]{ga_qkp_convergence.pdf}
+%   \caption{Mean best-so-far profit over 30 GA runs for the synthetic 40-item
+%     QKP instance. The shaded region indicates one standard deviation.}
+%   \label{fig:ga_qkp_convergence}
+% \end{figure*}
+
+
+  \todo[inline,color=blue!15]{TODO: Poner las caracterisitias del equipo para lograr los experimentos.}

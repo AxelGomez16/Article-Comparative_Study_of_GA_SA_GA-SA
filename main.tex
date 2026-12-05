@@ -4,6 +4,11 @@
 \usepackage{blindtext} % provides the \Blindtext / \blindtext filler text below
 
 \usepackage{graphicx}
+\usepackage{pgf}
+\providecommand{\mathdefault}[1]{#1}
+% \usepackage{todonotes}
+\usepackage[disable]{todonotes}
+
 \graphicspath{{figures/}}
 
 % Footer label shown next to the page numbers (e.g. journal/conference name).
@@ -15,11 +20,11 @@
 \begin{document}
 
 \title{A Comparative Study of Genetic Algorithms, Simulated Annealing,
-  and their Hybridization for Mixed-Integer Optimization Problems}
+  and their Hybridization on Discrete and Continuous Optimization Problems}
 
 
 
-\shorttitle{Comparative Study of Metaheuristics for Mixed-Integer Optimization Problems}
+\shorttitle{Comparative Study of Metaheuristics for Discrete and Continuous Optimization}
 
 % Use letters for affiliations, numbers for equal authorship, \Letter for the corresponding author.
 \author[1,\Letter]{Axel Gomez}
@@ -48,7 +53,7 @@ axel.gomez\at example.com
 
 \input{sections/introduction}
 \input{sections/methods}
-% \input{sections/results}
+\input{sections/results}
 \input{sections/discussion}
 \input{sections/conclusions}
 
@@ -61,7 +66,7 @@ axel.gomez\at example.com
 \onecolumn
 \newpage
 
-\input{sections/supplementary}
+% \input{sections/supplementary}
 
 %TC:endignore
 %the command above ignores this section for word count

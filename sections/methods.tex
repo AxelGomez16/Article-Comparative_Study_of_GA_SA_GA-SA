@@ -3,15 +3,120 @@
 
   To evaluate the performance of GA, SA, GA + SA, \cite{yang2010introduction} suggests a set of
   problems to test out under different conditions and determine if the performance and efficienct
-  is acceptable. Thus, a set of 3 problems were selected following the use of discrete, continuous
-  and mixed variables, the problems are:
+  is acceptable. Three problems were selected to evaluate discrete and continuous
+  optimization:
   \begin{itemize}
     \item Discrete (Combinatorial): Traveling Salesman Problem (TSP) \cite{bellmore1968traveling}
+      and Quadratic Knapsack Problem (QKP) \cite{galli2025quadratic}
     \item Continuous: Rastrigin function problem \cite{rastrigin1974extremal}
-    \item Mixed: Knapsack problem 
   \end{itemize}
 
-  \subsection*{TSP}  \blindtext
+  Although TSP and QKP are both discrete, they represent different combinatorial
+  structures: TSP requires ordering cities in a route, whereas QKP requires
+  selecting objects subject to a capacity constraint and considering interactions
+  between objects. The Rastrigin function complements them as a continuous problem.
+
+  \subsection*{TSP}
+    The Traveling Salesman Problem (TSP) is a combinatorial optimization problem
+    widely used in the literature and classified as NP-hard \cite{bouketta2026dats}.
+    The TSP consists of a salesman who needs to visit a number of cities \(n\)
+    exactly once, starting from an initial city and returning to it at the end
+    of the route, while minimizing the total travel distance.
+
+    Mathematically, the problem can be modeled as a complete graph \(G = (V, E)\),
+    where \(V = \{1, 2, \ldots, n\}\) is the set of cities (vertices) and \(E\)
+    is the set of edges between the cities. Each edge \((i, j) \in E\) has a
+    non-negative weight \(d_{ij}\), which represents the distance or travel
+    time between city \(i\) and city \(j\).
+
+    \cite{davendra2020tspoverview} formulates the TSP using binary variables:
+    \begin{equation}
+      x_{ij} =
+      \begin{cases}
+        1, & \text{if the salesman goes from city } i \text{ to city } j, \\
+        0, & \text{otherwise}.
+      \end{cases}
+      \label{eq:tsp_variable}
+    \end{equation}
+
+    The objective function can be formulated as:
+    \begin{equation}
+      \min \sum_{i=1}^{n} \sum_{\substack{j=1 \\ j \neq i}}^{n} d_{ij} x_{ij}
+      \label{eq:tsp_objective}
+    \end{equation}
+
+    The degree constraints ensure that the salesman leaves each city \(i\)
+    exactly once and arrives at each city \(j\) exactly once:
+    \begin{equation}
+      \sum_{\substack{j=1 \\ j \neq i}}^{n} x_{ij} = 1, \quad \forall i \in V
+      \label{eq:tsp_departure}
+    \end{equation}
+    \begin{equation}
+      \sum_{\substack{i=1 \\ i \neq j}}^{n} x_{ij} = 1, \quad \forall j \in V
+      \label{eq:tsp_arrival}
+    \end{equation}
+
+    These constraints allow the formation of subtours, which are closed routes
+    that contain only a subset of the cities. Since subtours are not valid
+    routes, an additional constraint is needed to eliminate them.
+    Let \(S\) be a subset of cities such that \(S \subset V\), and let \(|S|\)
+    be the number of cities in \(S\). The subtour elimination constraint is
+    expressed as follows \cite{laporte1992tsp}:
+    \begin{equation}
+      \sum_{i \in S} \sum_{\substack{j \in S \\ j \neq i}} x_{ij}
+      \leq |S| - 1, \quad \forall S \subset V,\; 2 \leq |S| \leq n-1
+      \label{eq:tsp_subtours}
+    \end{equation}
+
+    The sum of \(x_{ij}\) represents the number of connections between cities
+    in \(S\). The constraint limits this number to \(|S|-1\), preventing the
+    formation of a subtour within \(S\).
+
+  \subsection*{Quadratic Knapsack Problem}
+    The 0-1 Knapsack Problem consists of a knapsack with limited capacity and
+    a set of objects, where each object has a profit and a weight. The problem
+    focuses on selecting a subset of objects that maximizes the total profit
+    without exceeding the maximum weight that the knapsack can hold
+    \cite{pisinger2005hard}.
+
+    The problem can be modeled with a set of objects \(N = \{1, 2, \ldots, n\}\),
+    where \(n\) is the number of available objects. Each object \(i \in N\)
+    has a weight \(w_i\) and a profit \(p_i\), while \(C\) represents the
+    maximum capacity of the knapsack. A binary variable indicates whether an
+    object is selected:
+    \begin{equation}
+      x_i =
+      \begin{cases}
+        1, & \text{if object } i \text{ is selected}, \\
+        0, & \text{otherwise}.
+      \end{cases}
+      \label{eq:qkp_variable}
+    \end{equation}
+
+    The QKP considers an additional profit when two objects are selected
+    together; that is, it depends on the interaction between objects.
+    Mathematically, the total profit is not only the sum of individual values:
+    it also includes quadratic terms of the form \(p_{ij} x_i x_j\), where
+    \(p_{ij}\) represents the extra profit or penalty when objects \(i\) and
+    \(j\) are selected together. The objective is to maximize the total
+    profit without exceeding the maximum capacity of the knapsack.
+
+    \cite{galli2025quadratic} formulates the objective function as:
+    \begin{equation}
+      \max \sum_{i=1}^{n} p_i x_i
+      + \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} p_{ij} x_i x_j
+      \label{eq:qkp_objective}
+    \end{equation}
+    subject to the capacity constraint:
+    \begin{equation}
+      \sum_{i=1}^{n} w_i x_i \leq C
+      \label{eq:qkp_capacity}
+    \end{equation}
+    \begin{equation}
+      x_i \in \{0, 1\}, \quad \forall i = 1, \dots, n
+      \label{eq:qkp_binary}
+    \end{equation}
+
   \subsection*{Rastrigin Function Problem}
     The function of Rastrigin is a non-convex, non-linear and multimodal function, being n-dimensional 
     and denotated at the equation \ref{eq:Rastrigin}.
@@ -41,9 +146,6 @@
     Consequently, the Rastrigin function poses a significant challenge in determining 
     whether an algorithm can identify local minima without becoming trapped in them, 
     thereby enabling it to locate the global minimum \cite{benhamou2019bcma}.
-
-
-  \subsection*{Knapsack Problem} \blindtext
 
 
 
@@ -132,11 +234,17 @@
 
 
 
-  \subsection*{Simulated Annealing} %\blindtext
-  \subsection*{Genetic Algorithm + Simulated Annealing} %\blindtext
+  \subsection*{Simulated Annealing}
+  .
+
+
+  \subsection*{Genetic Algorithm + Simulated Annealing}
+  .
 
 
 
 
 \section*{Experimental Setup}
 
+  The repository for the algorithm implementations is available at
+  \cite{gomez2026metaheuristics}.
