@@ -1,0 +1,121 @@
+Estudio comparativo del algoritmo genético en problemas de optimización discretos y continuos
+
+Metaheurísticas | Optimización | Algoritmos genéticos
+
+Introducción
+
+En el mundo real existen diversos problemas que no pueden ser resueltos mediante
+métodos exactos debido a restricciones como tiempo, dinero, recursos y
+complejidad. Estos problemas se pueden encontrar en casi todos los campos,
+como la ingeniería, la economía, las redes y las aplicaciones médicas. Por
+ello, deben tratarse con cuidado para obtener la mejor solución y la más
+eficiente. También depende del tipo de problema que se pretende resolver,
+considerando que algunos deben maximizarse o minimizarse.
+
+Estos algoritmos sirven para resolver problemas muy complicados, particularmente
+problemas no lineales, no convexos, discontinuos, alta dimensionalidad,
+problemas de combinatoria y cualquier problema que se catalogue como
+"NP-Hard", que la traducción se entiende como problemas difíciles
+"No deterministas - Polinómicos", donde la solución no se encuentra
+dentro de un tiempo polinómico razonable.
+
+Cada año se desarrollan numerosos algoritmos metaheurísticos (MA), inspirados en
+algoritmos evolutivos (EA), procesos físicos (PP), inteligencia de enjambre (SI)
+y comportamiento humano (HB).
+Sin embargo, el más popular y estudiado es el algoritmo genético (GA).
+
+La idea base de un algoritmo genético es la adaptación de un ser vivo en su
+entorno, que Charles Darwin introdujo en su libro "El origen de las
+especies" en 1859, donde menciona que los organismos más aptos sobreviven
+y se reproducen, mientras que los organismos menos aptos se extinguen.
+
+Por lo tanto, este artículo presenta la metodología del algoritmo genético, una
+descripción de los problemas propuestos, la configuración experimental, el
+análisis de los resultados y finalmente las conclusiones.
+
+Criterios de selección de problemas de optimización
+
+Siguiendo la taxonomía de, esta investigación se centra en el
+uso de variables discretas y continuas.
+Por lo tanto, sugiere validar cualquier algoritmo metaheurístico
+con un conjunto de problemas para someter al algoritmo a ciertas pruebas de estrés y así
+determinar si el rendimiento y eficiencia es aceptable.
+
+De este modo, se selecciona un conjunto de tres problemas de optimización
+para medir el rendimiento del algoritmo metaheurístico propuesto en esta investigación,
+los cuales son:
+
+- Discreto:
+
+- El "Problema del viajante de comercio (TSP)" es usado por su
+naturaleza discreta y combinatoria para medir el rendimiento de los algoritmos
+en su capacidad de exploración y explotación. Además, el paisaje de soluciones
+puede presentar múltiples óptimos locales y está sujeto a diferentes
+restricciones. Asimismo, el TSP es un problema altamente estudiado en la
+literatura, lo cual permite comparar fácilmente los resultados obtenidos
+con los reportados en la literatura.
+
+- El "Problema de la mochila cuadrática (QKP)" consiste
+en seleccionar objetos mediante variables binarias, considerando una
+restricción de capacidad y las interacciones entre pares de objetos.
+
+- Continuo: El "Problema de la función de Rastrigin" es ampliamente
+usado para evaluar el rendimiento de algoritmos metaheurísticos debido
+a la naturaleza continua y multimodal y así conocer la capacidad
+de reconocer y escapar los óptimos locales, buscando en el espacio
+de soluciones el óptimo global.
+
+Aunque el TSP y el QKP son discretos, su naturaleza combinatoria es distinta,
+dado que el TSP requiere ordenar ciudades en una ruta, mientras que
+el QKP requiere seleccionar objetos. La función de Rastrigin complementa
+la evaluación con un problema continuo.
+
+Problema del viajante de comercio (TSP)
+
+El Problema del Viajante de Comercio (TSP, por sus siglas en inglés),
+lo clasifica como un problema de optimización combinatoria muy usado en la literatura de
+problemas de tipo NP-Hard.
+
+La metáfora del TSP consiste en un vendedor que requiere visitar un cierto número de
+ciudades n exactamente una vez, donde debe de partir de una ciudad inicial y debe de
+regresar a ella misma al final del recorrido, buscando minimizar la distancia total del viaje.
+
+Matemáticamente, esta metáfora se puede modelar como un grafo completo,
+donde es el conjunto de ciudades (vértices) y E es el conjunto de
+distancias (aristas) entre las ciudades.
+
+Cada arista se le relaciona con un peso no negativo d_ij,
+que representa la distancia o el tiempo de viaje entre la ciudad i y la
+ciudad j.
+
+La figura representa el ejemplo de un grafo completo con sus respectivos
+pesos que se asocian a la distancia entre cada ciudad, buscando encontrar el ciclo
+hamiltoniano, para denomina ciclo hamiltoniano si existe un
+recorrido que pasa por cada vértice exactamente una vez y regresa al vértice inicial; si el
+grafo cuenta con este ciclo, se denomina grafo hamiltoniano.
+Si el grafo es dirigido, se debe de considerar la dirección de las aristas al
+buscar el ciclo hamiltoniano.
+
+formula matemáticamente el TSP con variables binarias siendo:
+
+Donde:
+
+- x_ij variable binaria que indica si el recorrido va de la ciudad i a la ciudad j.
+
+Siendo el conjunto de ciudades, donde n es el número de ciudades.
+La función objetivo se puede formular de la siguiente manera:
+
+Sujeto a las restricciones de grado, donde la ecuación
+asegura que se sale de cada ciudad i exactamente una vez, mientras
+que la ecuación indica que se llega a cada ciudad
+j exactamente una vez.
+
+Las restricciones y permiten
+la formación de subciclos o recorridos cerrados que contienen solo
+un subconjunto de las ciudades.
+Dado que los posibles subciclos no son recorridos válidos, se debe de incorporar
+una restricción adicional para descartar esos posible subciclos.
+
+Si S es un subconjunto de ciudades, y es el número de
+ciudades en S, entonces la restriccion permite eliminar subciclos y se conoce como restricción de
+eliminación de subciclos y se expresa mediante la ecuación:

@@ -1,0 +1,138 @@
+Donde la suma de las variables de x_ij representa el número de conexiones
+entre ciudades de S. La restricción limita dicho número de conexiones a un
+valor menor que el número de ciudades en S, que se representa como. Por lo tanto,
+un ciclo cerrado que contiene a todas las ciudades de S requiere conexiones
+internas, siempre y cuando, excluyendo el caso de,
+haciendo que esta restricción impida la formación de subciclos
+dentro del conjunto S.
+
+La figura muestra
+un ejemplo de dos subciclos, azul y naranja, teniendo los recorridos de
+la forma:
+
+- Azul: A -> B -> A
+
+- Naranja: C -> D -> E -> C
+
+Tomando de ejemplo el recorrido azul de la figura,
+el subconjunto contiene dos conexiones internas de la forma:
+
+- A -> B
+
+- B -> A
+
+En este caso, el subconjunto S tiene ciudades
+y dos conexiones internas:
+
+Esto viola la restricción de eliminación de subciclos. Por lo tanto,
+este subciclo no es permitido por la ecuación.
+
+Variantes de TSP
+
+y exponen que el
+problema del viajante de comercio se ha usado de base en distintas aplicaciones
+como la planificación de rutas, la logística de empresas de transporte, el diseño
+de placas de circuitos, entre otros, ocasionando que se desarrollen
+y se adapten distintas variantes del TSP; algunas variantes conocidas son:
+
+- TSP simétrico (STSP): La distancia ente la ciudad i y
+la ciudad j es la misma en ambos sentidos, es decir,.
+
+- TSP asimétrico (ATSP): La distancia entre la ciudad i y
+la ciudad j puede ser diferente en cada sentido, es decir,.
+
+- TSP Múltiple (MTSP): Múltiples agentes deben visitar un conjunto de ciudades,
+optimizando la ruta total o individual de cada agente
+
+- TSP Generalizado (GTSP): Distintas ciudades se agrupan en clusters o grupos,
+donde el objetivo es recorrer una ciudad de cada grupo, optimizando la ruta total.
+
+Complejidad computacional y métodos de solución
+
+Dado que el problema del viajante de comercio es un problema NP-Hard, no existe
+un algoritmo en tiempo polinómico que resuelva todos los casos o variantes del
+problema, ya que, a medida que se aumenta una ciudad extra, va creciendo
+las posibles soluciones.
+
+Siendo n el número de ciudades o vértices, la cantidad de soluciones posibles
+(número de ciclos hamiltonianos ),
+que se pueden obtener a fuerza bruta para las variantes del TSP en un
+grafo completo son representadas por la ecuación donde depende
+si el TSP es simétrico o asimétrico.
+
+Por ejemplo, para un grafo de ciudades, la cantidad de
+soluciones posibles sería:
+
+Siendo poco factible el hecho de recorrer todas las posibles rutas
+una por una para el caso de fuerza bruta; es por ello que se recurren a
+diferentes métodos para solucionar el TSP.
+
+- Algoritmos exactos: Exploran el espacio de soluciones tratando de encontrar
+la solución óptima con la limitante de que el tiempo de solución aumenta
+exponencialmente. Algunos ejemplos de algoritmos exactos son el método
+de fuerza bruta, la programación dinámica y la programación lineal
+entera.
+
+- Algoritmos heurísticos y metaheurísticos: No garantizan una solución óptima
+global; sin embargo, una solución cercana a la óptima puede ser encontrada en un tiempo
+razonable. Algunos ejemplos
+de algoritmos heurísticos son el algoritmo del vecino más cercano, inserción, etc.,
+mientras que para los algoritmos metaheurísticos se incluyen el algoritmo genético,
+el recocido simulado, la optimización por enjambre de partículas,
+entre otros.
+
+- Algoritmos metaheurísticos híbridos: Se combina diferentes partes de los
+algoritmos metaheurísticos para lograr un equilibrio entre la calidad de la solución,
+el tiempo de ejecución y la eficiencia computacional. Un ejemplo de la
+hibridación de metaheurísticas es la combinación entre el algoritmo genético y
+el recocido simulado, como se menciona en.
+
+Problema de la mochila 0-1 (KP01)
+
+El problema de la mochila 0-1 (KP01, por sus siglas en inglés) se considera uno de los problemas
+clásicos en la optimización combinatoria, muy estudiado debido a su complejidad, ya que pertenece
+a la familia de problemas NP-Hard y no existe un algoritmo capaz de resolverlo en tiempo
+polinómico para todos sus casos.
+
+La metáfora del KP01 consiste en una mochila con una capacidad limitada y un conjunto
+de objetos, donde cada objeto tiene una importancia y un peso; el problema se centra en
+seleccionar un subconjunto de objetos que maximice la importancia total pero
+sin exceder el peso máximo que puede soportar la mochila.
+
+Matemáticamente, esta metáfora se puede modelar con un conjunto de objetos, donde n es el número de objetos disponibles.
+
+Cada objeto tiene un peso w_i y una importancia p_i, mientras
+que C_max representa la capacidad máxima de la mochila.
+
+formula el KP01 con variables binarias para indicar
+si algún objeto ha sido seleccionado o no, siendo de la forma:
+
+Por lo tanto, las variables involucradas en el modelo del KP01 son:
+
+- x_i variable binaria asociada al objeto i.
+
+- p_i importancia del objeto i.
+
+- w_i peso del objeto i.
+
+- objeto disponible.
+
+- C_max capacidad máxima de la mochila.
+
+La función objetivo busca maximizar el beneficio total de incluir ciertos objetos
+dentro de la mochila; por consiguiente, la ecuación
+representa la función objetivo del KP01:
+
+Sujeta a la restricción de la capacidad de la mochila, donde no se puede
+incluir objetos cuyo peso exceda la capacidad máxima de la mochila; la ecuación
+representa esta restricción.
+
+Para un ejemplo básico, se puede considerar una mochila con una capacidad
+máxima de, donde se busca encontrar qué objetos más importantes
+pueden estar dentro de la mochila pero sin exceder su capacidad máxima.
+
+La tabla muestra un ejemplo de un caso de la combinatoria
+de la selección de 3 objetos:
+
+Los objetos seleccionados son el 1 y 2; el peso total de estos produce un
+peso total de:

@@ -1,0 +1,54 @@
+\section*{Resultados}
+
+\subsection*{Experimentos preliminares con GA}
+
+
+
+
+La instancia de Rastrigin tiene 10 dimensiones con \(x_i \in [-5.12, 5.12]\).
+
+
+
+
+\begin{table*}[t]
+  \centering
+  \caption{Resultados preliminares de GA en los tres problemas
+    de prueba. Los valores de \(0.0\) indican datos no disponibles y son
+    marcadores, no resultados medidos.}
+  \label{tab:preliminary_ga_results}
+  \normalsize
+  \setlength{\tabcolsep}{6pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{llr}
+      \hline
+      Problema & Estadística & GA \\
+      \hline
+      Rastrigin (10D) & Media & 4.2082 \\
+                      & Peor  & 8.2130 \\
+                      & Mejor & 2.3060 \\
+                      & Desv. est. & 2.0890 \\
+      \hline
+      TSP (25 ciudades) & Media & 0.0 \\
+                        & Peor  & 0.0 \\
+                        & Mejor & 0.0 \\
+                        & Desv. est. & 0.0 \\
+      \hline
+      QKP (40 objetos) & Media & 0.0 \\
+                       & Peor  & 0.0 \\
+                       & Mejor & 0.0 \\
+                       & Desv. est. & 0.0 \\
+      \hline
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \resizebox{0.9\textwidth}{!}{\input{sections_spanish/rastrigin_benchmark.pgf}}
+  \caption{Media del mejor valor de la función objetivo encontrado hasta cada
+    momento en ejecuciones independientes de GA sobre la función de Rastrigin
+    de 10 dimensiones. La banda sombreada representa la media \(\pm\) una
+    desviación estándar.}
+  \label{fig:rastrigin_benchmark}
+\end{figure*}
+
+\todo[inline,color=blue!15]{TODO: Poner las caracterisitias del equipo para lograr los experimentos.}

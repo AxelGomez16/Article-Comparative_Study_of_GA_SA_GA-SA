@@ -1,0 +1,56 @@
+propone una taxonomía de problemas de optimización, la cual se puede observar en la figura, donde se puede clasificar
+un cierto problema de optimización en base a seis factores principales, los cuales son: Objetivo, Restricción, Paisaje, Función,
+Tipo de variable y Determinismo. Por lo tanto, la imagen de la figura se obeservan estos factores y sus subfactores,
+los cuales permiten clasificar un problema de optimización en base a sus características.
+
+Algoritmo Genético (GA)
+
+La idea base de un algoritmo genético es la adaptación de un ser vivo en su entorno, que Charles Darwin introdujo
+en su libro "El origen de las especies" en 1859, donde menciona que los organismos más aptos sobreviven
+y se reproducen, mientras que los organismos menos aptos se extinguen.
+
+Esta idea fue clave para y con ayuda de sus estudiantes y colegas de la Universidad de
+Michigan (MIT), introdujeron el concepto de algoritmos genéticos como una novedosa forma de resolver problemas basándose
+en los principios de la evolución y la selección natural.
+
+y establecen que las generaciones de soluciones deben de seguir
+un proceso para garantizar una solución global en lugar de estancarse en una solución local, el cual, diversos operadores
+deben de ser aplicados a la población de soluciones para cada generación, los cuales son:
+
+- Selección: Se asigna una probabilidad dependiendo de la función objetivo para cada individuo, donde los
+individuos con mejor puntaje se consideran como padres y los de peor puntaje se descartan.
+
+- Cruza: Agrupa distintos segmentos de los genes de los padres para generar un nuevo descendiente,
+que buscará alcanzar una mejor solución global.
+
+- Mutación: Se realiza una pequeña alteración aleatoria hacia los genes del descendiente para ampliar la diversidad de la población
+para evitar alcanzar una posible solución local y tratando que con la diversidad de genes se pueda encontrar una
+solución global.
+
+La figura muestra un diagrama de flujo del algoritmo genético. Se
+puede observar cómo, a partir de una población inicial, se evalúa cada individuo del colectivo y se aplica
+la función objetivo para determinar la aptitud de cada sujeto; en seguida se evalúa la condición de paro, donde
+puede cumplir cierta cantidad de generaciones o alcanzar un puntaje óptimo; si no se cumple la condición, se realiza
+los operadores de selección, cruza y mutación para generar nuevas poblaciones hasta que la condición de paro se
+cumpla.
+
+El pseudocódigo muestra la implementación del
+diagrama de flujo del algoritmo genético,
+donde se conserva el mejor individuo de cada
+generación y se registra la mejor solución encontrada entre todas las generaciones.
+
+Configuración experimental
+
+El repositorio de las implementaciones de los algoritmos está disponible en.
+
+Resultados
+
+Experimentos preliminares con GA
+
+La instancia de Rastrigin tiene 10 dimensiones con.
+
+Discusión
+
+Conclusiones
+
+Trabajo futuro

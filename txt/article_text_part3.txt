@@ -1,0 +1,83 @@
+- An incorrect architecture of the MA can lead to premature convergence, which
+means an incorrect solution and wasted computational time.
+
+- The performacne of any MA is excessive sensible to the configuration of it.
+
+- The computational time of any MA would be higly due to the number of iterations.
+
+To solve the problems displayed in this article is estrictly necessary to test out diffetent MA,
+in consecuence of the theorem of "No Free Lunch" which means that there is no better
+MA than another for a particular problem, thus various MA must be tested to find the best MA for
+the problem.
+
+The four categories of MA are:
+
+- Evolutionary Algorithms (EA): The theory of evolution by Darwin mentions that the
+most fit organisms can survive and reproduce, meanwhile the less fit
+organisms would extinct.
+
+- Physical Processes (PP): The laws of physics and natural phenomena can be used as
+starting point to solve problems, where the gravity, temperature, radiation, etc. can be
+used as inspiration to solve problems.
+
+- Swarm Intelligence (SI): It based by the nature and the behavior of the animals,
+where it tries to mimic the the behaviour of them to achive the supervivence of the scpecies,
+by way of example, ants, wolfs, bees, birds, etc.
+
+- Human Behavior (HB): The way of behave of humans across the society works as inspiration to
+develop new MA able to solve complex problems
+
+In this section, the most popular and studied MA are being presented, which are GA,
+SA and GA + SA.
+
+Genetic Algorithms
+
+Using the idea of principles of the evolution
+and the process of natural selection was proposed by John Holland with help
+of his students and colleagues at the University of Michigan (MIT) in the 1975.
+
+The generations of solutions must follow a process to garantee a global solution,
+instead of a local solution, thus several operators must be applied to the
+population of solutions for each generation, which are:
+
+- Selection: A probability of selection is applied to the fitness function for
+each individual, where the member with the best fitness value will be considered
+as the parents and the worst fitness valuel will be discarded.
+
+- Crossover: It combines different segments of the parents' genes
+to generate a new offspring, which will seek to achieve a better global solution.
+
+- Mutation: A small random alteration is made to the offspring's genes
+to increase population diversity, thereby avoiding a potential local solution
+and aiming to find a global solution through this genetic diversity.
+
+Figure shows a flowchart of GA. It illustrates how
+starting from an initial population, each individual is evaluated using the fitnes
+function to determine its fitness value. Next, the termination condition
+is checked such as completing a certain number of generations or reaching an optimal score.
+If the condition is not met, selection, crossover, and mutation operators are applied
+to generate new populations until the termination condition is satisfied.
+
+Algorithm describes the continuous GA implementation
+used for bounded search spaces. The best individual of each generation is
+preserved, and the best solution found over all generations is recorded.
+
+Simulated Annealing.
+
+Genetic Algorithm + Simulated Annealing.
+
+Experimental Setup
+
+The repository for the algorithm implementations is available at.
+
+Results
+
+Preliminary GA experiments
+
+The Rastrigin instance has 10 dimensions with x_i in [-5.12, 5.12].
+
+Discussion.
+
+Conclusions.
+
+Future Work.

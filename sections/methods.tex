@@ -1,6 +1,8 @@
 \section*{Benchmark Problems}
 
 
+  Following the taxonomy of \cite{yang2010introduction}, this research focuses
+  on problems with discrete and continuous variables.
   To evaluate the performance of GA, SA, GA + SA, \cite{yang2010introduction} suggests a set of
   problems to test out under different conditions and determine if the performance and efficienct
   is acceptable. Three problems were selected to evaluate discrete and continuous
@@ -15,6 +17,17 @@
   structures: TSP requires ordering cities in a route, whereas QKP requires
   selecting objects subject to a capacity constraint and considering interactions
   between objects. The Rastrigin function complements them as a continuous problem.
+
+  The TSP is used to measure the exploration and exploitation of the algorithms.
+  Its solution space can have many local optima and different constraints.
+  It is also widely studied, so the results can be compared with those reported
+  in the literature \cite{bellmore1968traveling}. The QKP uses binary variables
+  to select objects and considers both a capacity limit and the interactions
+  between pairs of objects \cite{galli2025quadratic}. The Rastrigin function is
+  continuous and multimodal, and it can be used to see if the algorithms can
+  escape local optima while looking for the global optimum
+  \cite{rastrigin1974extremal}. Each problem is tested with GA, SA, and GA + SA
+  to compare their performance.
 
 
 
@@ -103,6 +116,85 @@
     in \(S\) and the subtour elimination constraint limit the number of connections
     to \(|S|-1\) \cite{laporte1992tsp}.
 
+    A closed cycle that contains all cities in \(S\) needs \(|S|\) connections.
+    For \(2 \leq |S| \leq n-1\), which excludes \(S=V\), the constraint
+    allows at most \(|S|-1\) connections, so it prevents a subtour in \(S\).
+
+    Figure \ref{fig:tsp_subtours} shows two subtours: the blue route
+    \(A \rightarrow B \rightarrow A\) and the orange route
+    \(C \rightarrow D \rightarrow E \rightarrow C\).
+
+    \begin{figure}[htbp]
+      \centering
+      \includegraphics[width=0.9\linewidth]{figures/grafo_tsp_subciclos.pdf}
+      \caption{Two separate subtours in a weighted complete graph. The arrows
+        show the selected connections. Own work.}
+      \label{fig:tsp_subtours}
+    \end{figure}
+
+    For the blue route, \(S=\{A,B\}\) has two cities and two internal
+    connections, \(A \rightarrow B\) and \(B \rightarrow A\). Therefore,
+    \[
+      x_{AB}+x_{BA}=1+1=2>1=|S|-1.
+    \]
+    This violates the subtour elimination constraint, so this route is not
+    allowed.
+
+    \subsubsection*{TSP variants}
+    The TSP is used in route planning, transport logistics, and circuit board
+    design. These applications have led to different TSP variants
+    \cite{osaba2021tspreview,davendra2020tspoverview}:
+    \begin{itemize}
+      \item Symmetric TSP (STSP): the distance between cities \(i\) and \(j\)
+        is the same in both directions, \(d_{ij}=d_{ji}\).
+      \item Asymmetric TSP (ATSP): the distance can be different in each
+        direction, \(d_{ij}\neq d_{ji}\).
+      \item Multiple TSP (MTSP): several agents visit a set of cities,
+        optimizing the total route or each agent's route.
+      \item Generalized TSP (GTSP): cities are placed in groups, and the goal
+        is to visit one city from each group while optimizing the total route.
+    \end{itemize}
+
+    \subsubsection*{Computational complexity and solution methods}
+    The TSP is NP-hard. No polynomial-time algorithm is known that solves all
+    cases, and the number of possible routes grows when cities are added.
+    For a complete graph with \(n\) cities and a fixed starting city, the
+    number of Hamiltonian cycles \(N(n)\) is \cite{greco2008tsp}:
+    \begin{equation}
+      N(n) =
+      \begin{cases}
+        (n-1)!/2, & \text{for STSP}, \\
+        (n-1)!, & \text{for ATSP}.
+      \end{cases}
+      \label{eq:tsp_route_count}
+    \end{equation}
+    For \(n=20\), the number of possible routes is:
+    \begin{equation*}
+      N(20)=
+      \begin{cases}
+        \dfrac{(20-1)!}{2} \approx 6.08 \times 10^{16}, & \text{STSP}, \\
+        (20-1)! \approx 1.216 \times 10^{17}, & \text{ATSP}.
+      \end{cases}
+    \end{equation*}
+    Checking every route one by one is therefore not practical for large cases.
+
+    Different methods can be used to solve the TSP:
+    \begin{enumerate}
+      \item \textbf{Exact algorithms}: Explore the search space trying to find 
+        the better solution but with the constraint of the time can grow exponentially.
+        Some examples of these exact algorithms are brute force,
+        dynamic programming, and integer linear programming
+        \cite{alkhalifa2025paralleltspreview}.
+      \item \textbf{Heuristic and metaheuristic algorithms} do not guarantee
+        a global optimum, but can find a good solution in a reasonable time.
+        Examples include nearest neighbor, insertion, GA, SA, and particle
+        swarm optimization \cite{reinelt1994traveling}.
+      \item \textbf{Hybrid metaheuristics} combine parts of different
+        metaheuristic algorithms to balance solution quality, execution time,
+        and computational cost \cite{bouketta2026dats}. One example is the
+        combination of GA and SA.
+    \end{enumerate}
+
 
 
 
@@ -131,6 +223,11 @@
 % =================================================================
 
   \subsection*{Quadratic Knapsack Problem}
+    The 0-1 Knapsack Problem (KP01) is a classic problem in combinatorial
+    optimization. It is widely studied because of its complexity and is
+    NP-hard. No polynomial-time algorithm is known that solves every case
+    \cite{cacchiani2022knapsackpart2}.
+
     The 0-1 Knapsack Problem consists of a knapsack with limited capacity and
     a set of objects, where each object has a profit and a weight. The problem
     focuses on selecting a subset of objects that maximizes the total profit
@@ -150,6 +247,83 @@
       \end{cases}
       \label{eq:qkp_variable}
     \end{equation}
+
+    The variables of the 0-1 knapsack model are:
+    \begin{itemize}
+      \item \(x_i\): binary variable for object \(i\).
+      \item \(p_i\): profit of object \(i\).
+      \item \(w_i\): weight of object \(i\).
+      \item \(i \in N\): an available object.
+      \item \(C\): maximum capacity of the knapsack.
+    \end{itemize}
+    The binary variables indicate whether each object is selected
+    \cite{martello1999dynamic}. The 0-1 knapsack objective maximizes total
+    profit:
+    \begin{equation}
+      \max \sum_{i=1}^{n} p_i x_i.
+      \label{eq:knapsack_objective}
+    \end{equation}
+    The total weight cannot exceed the knapsack capacity
+    \cite{sahni1975approximate}:
+    \begin{equation}
+      \sum_{i=1}^{n} w_i x_i \leq C.
+      \label{eq:knapsack_capacity}
+    \end{equation}
+
+    For a basic example, consider a knapsack with maximum capacity \(C=5\).
+    The goal is to find which objects with the highest profit can be placed
+    in the knapsack without exceeding its capacity.
+    Table \ref{tab:knapsack_feasible} shows one selection of three objects,
+    where objects 1 and 2 are selected.
+    \begin{table}[htbp]
+      \centering
+      \caption{A feasible selection of objects 1 and 2. Own work.}
+      \label{tab:knapsack_feasible}
+      \begin{tabular}{cccc}
+        \hline
+        Object \(i\) & Selection \(x_i\) & Profit \(p_i\) & Weight \(w_i\) \\
+        \hline
+        1 & 1 & 3 & 2 \\
+        2 & 1 & 4 & 3 \\
+        3 & 0 & 5 & 4 \\
+        \hline
+      \end{tabular}
+    \end{table}
+    The total weight of the selected objects is:
+    \[
+      2(1)+3(1)+4(0)=5 \leq C.
+    \]
+    This meets the capacity constraint and gives a total profit of:
+    \[
+      3(1)+4(1)+5(0)=7.
+    \]
+
+    Table \ref{tab:knapsack_infeasible} shows another selection, where
+    objects 2 and 3 are selected.
+    \begin{table}[htbp]
+      \centering
+      \caption{An infeasible selection of objects 2 and 3. Own work.}
+      \label{tab:knapsack_infeasible}
+      \begin{tabular}{cccc}
+        \hline
+        Object \(i\) & Selection \(x_i\) & Profit \(p_i\) & Weight \(w_i\) \\
+        \hline
+        1 & 0 & 3 & 2 \\
+        2 & 1 & 4 & 3 \\
+        3 & 1 & 5 & 4 \\
+        \hline
+      \end{tabular}
+    \end{table}
+    The total weight of objects 2 and 3 is:
+    \[
+      3(1)+4(1)=7>C.
+    \]
+    This selection is not allowed because it exceeds the maximum capacity.
+
+    The knapsack problem is used in product packing, budgets, resource
+    allocation, and the selection of project activities. Different variants
+    have been developed for these applications, including the QKP
+    \cite{wilbaut2008survey,jin2023small}.
 
     The QKP considers an additional profit when two objects are selected
     together; that is, it depends on the interaction between objects.
@@ -175,9 +349,21 @@
       \label{eq:qkp_binary}
     \end{equation}
 
+    Here, \(p_i\) is the individual profit of object \(i\), and \(p_{ij}\)
+    is the profit or penalty for selecting objects \(i\) and \(j\) together.
+
+    \subsubsection*{Computational complexity}
+    The 0-1 knapsack problem and QKP are NP-hard, and no polynomial-time
+    algorithm is known that solves all their cases
+    \cite{cacchiani2022knapsackpart2,taylor2016approximation}. With three
+    objects there are \(2^3=8\) possible selections. With \(100\) objects
+    there are \(2^{100}\approx 1.27 \times 10^{30}\) selections. In general,
+    \(n\) objects have \(2^n\) possible selections, so checking every case
+    becomes computationally costly as \(n\) grows.
+
   \subsection*{Rastrigin Function Problem}
-    The function of Rastrigin is a non-convex, non-linear and multimodal function, being n-dimensional 
-    and denotated at the equation \ref{eq:Rastrigin}.
+    \cite{rastrigin1974extremal} proposes a non-convex, non-linear, multimodal
+    function with \(n\) dimensions, shown in Equation \ref{eq:Rastrigin}.
   
     \begin{equation}
       \label{eq:Rastrigin}
@@ -198,7 +384,186 @@
     algorithms due to its complexity of having numerous local minima which can be 
     confused with the global minimum. The way of how the numerous local minima are created
     is due to the term $-A\cos(2\pi x_i)$ which is producing different oscillations 
-    with a static amplitude $A$ within the search space \cite{benhamou2019bcma}.
+    with a static amplitude $A$ within the search space \cite{omeradzic2022progress}.
+
+    The function is a challenge for checking if an algorithm can avoid being
+    trapped in local minima and find the global minimum
+    \cite{benhamou2019bcma}.
+
+    \subsubsection*{One and two dimensions}
+    Equation \ref{eq:Rastrigin} can be written for one dimension (\(n=1\))
+    and two dimensions (\(n=2\)):
+    \begin{equation}
+      f(x)=A+x^2-A\cos(2\pi x),
+      \label{eq:rastrigin_1d}
+    \end{equation}
+    \begin{equation}
+      \begin{aligned}
+        f(x,y)={}&2A+x^2-A\cos(2\pi x)\\
+                 &+y^2-A\cos(2\pi y).
+      \end{aligned}
+      \label{eq:rastrigin_2d}
+    \end{equation}
+
+    In one dimension, the global minimum is at \(x=0\), with \(f(x)=0\).
+    Figure \ref{fig:rastrigin_1d} shows the oscillations and the local minima
+    around the global minimum. Their spacing is approximately one cycle of
+    the cosine term. The plot uses \(A=10\).
+    \begin{figure}[htbp]
+      \centering
+      \includegraphics[width=\linewidth]{figures/rastrigin_1d.png}
+      \caption{Rastrigin function in one dimension. Own work.}
+      \label{fig:rastrigin_1d}
+    \end{figure}
+
+    In two dimensions, the global minimum is at \((x,y)=(0,0)\), with
+    \(f(x,y)=0\). Figure \ref{fig:rastrigin_2d} shows the 3D surface on
+    the left and the contour lines on the right. The plots show the
+    non-convex shape, the global minimum, and the local minima around it,
+    with approximately one cosine cycle between nearby minima.
+    \begin{figure*}[htbp]
+      \centering
+      \includegraphics[width=0.85\textwidth]{figures/rastrigin_2d.png}
+      \caption{Rastrigin function in two dimensions: 3D surface and contour
+        lines. Own work.}
+      \label{fig:rastrigin_2d}
+    \end{figure*}
+
+    \subsubsection*{Analysis of the global minimum}
+    The minimum can be studied using the first and second derivatives.
+    \cite{shimamoto2019multivariable} defines a point \(\mathbf{a}\) as a
+    critical point of a function if:
+    \begin{equation}
+      \frac{\partial f}{\partial x_i}(\mathbf{a})=0
+      \quad \text{for all } i=1,\ldots,n.
+    \end{equation}
+    The same condition can be written as:
+    \begin{equation}
+      \nabla f(\mathbf{a})=\mathbf{0}.
+    \end{equation}
+    The first partial derivative of Equation \ref{eq:Rastrigin} is
+    \begin{equation}
+      \frac{\partial f}{\partial x_i}
+      =2x_i+2\pi A\sin(2\pi x_i), \quad i=1,\ldots,n.
+      \label{eq:rastrigin_gradient}
+    \end{equation}
+    Setting each derivative to zero gives
+    \begin{equation}
+      2x_i+2\pi A\sin(2\pi x_i)=0, \quad i=1,\ldots,n.
+    \end{equation}
+    Since \(\sin(0)=0\), one critical point is
+    \(\mathbf{a}=(0,0,\ldots,0)\).
+
+    \cite{shimamoto2019multivariable} uses the second derivatives to classify
+    a critical point. These derivatives form the square Hessian matrix.
+    For two variables it is:
+    \begin{equation}
+      H(\mathbf{a})=
+      \begin{bmatrix}
+        \dfrac{\partial^2 f}{\partial x^2}(\mathbf{a}) &
+        \dfrac{\partial^2 f}{\partial y \partial x}(\mathbf{a}) \\[2ex]
+        \dfrac{\partial^2 f}{\partial x \partial y}(\mathbf{a}) &
+        \dfrac{\partial^2 f}{\partial y^2}(\mathbf{a})
+      \end{bmatrix}.
+      \label{eq:hessian_2d}
+    \end{equation}
+    For \(n\) variables, the Hessian is:
+    \begin{equation}
+      \resizebox{0.95\columnwidth}{!}{$\displaystyle
+        H(\mathbf{a})=
+        \begin{bmatrix}
+          \frac{\partial^2 f}{\partial x_1^2}(\mathbf{a}) &
+          \frac{\partial^2 f}{\partial x_2 \partial x_1}(\mathbf{a}) &
+          \cdots &
+          \frac{\partial^2 f}{\partial x_n \partial x_1}(\mathbf{a}) \\[1ex]
+          \frac{\partial^2 f}{\partial x_1 \partial x_2}(\mathbf{a}) &
+          \frac{\partial^2 f}{\partial x_2^2}(\mathbf{a}) &
+          \cdots &
+          \frac{\partial^2 f}{\partial x_n \partial x_2}(\mathbf{a}) \\[1ex]
+          \vdots & \vdots & \ddots & \vdots \\[1ex]
+          \frac{\partial^2 f}{\partial x_1 \partial x_n}(\mathbf{a}) &
+          \frac{\partial^2 f}{\partial x_2 \partial x_n}(\mathbf{a}) &
+          \cdots &
+          \frac{\partial^2 f}{\partial x_n^2}(\mathbf{a})
+        \end{bmatrix}
+      $}.
+      \label{eq:hessian_nd}
+    \end{equation}
+    The second derivative test for functions of several variables can
+    classify a critical point as a local minimum, a local maximum, or a
+    saddle point. In two dimensions, the test gives the cases in
+    Table \ref{tab:second_derivative_test}.
+    \begin{table}[htbp]
+      \centering
+      \caption{Second derivative test for two variables. Own work.}
+      \label{tab:second_derivative_test}
+      \begin{tabular}{ccc}
+        \hline
+        \(\det H(\mathbf{a})\) & \(f_{xx}(\mathbf{a})\) & Result \\
+        \hline
+        \(>0\) & \(>0\) & Local minimum \\
+        \(>0\) & \(<0\) & Local maximum \\
+        \(<0\) & -- & Saddle point \\
+        \(=0\) & -- & Test is inconclusive \\
+        \hline
+      \end{tabular}
+    \end{table}
+
+    For the Rastrigin function, the mixed partial derivatives are zero:
+    \begin{equation}
+      \frac{\partial^2 f}{\partial x_j \partial x_i}(\mathbf{a})
+      =\frac{\partial^2 f}{\partial x_i \partial x_j}(\mathbf{a})=0,
+      \quad i\neq j.
+    \end{equation}
+    The diagonal entries of the Hessian are
+    \begin{equation}
+      \frac{\partial^2 f}{\partial x_i^2}(\mathbf{a})
+      =2+4\pi^2 A\cos(2\pi a_i), \quad i=1,\ldots,n.
+    \end{equation}
+    Thus \(H(\mathbf{a})\) is:
+    \begin{equation}
+      H(\mathbf{a})=
+      \begin{bmatrix}
+        c_1 & 0 & \cdots & 0 \\
+        0 & c_2 & \cdots & 0 \\
+        \vdots & \vdots & \ddots & \vdots \\
+        0 & 0 & \cdots & c_n
+      \end{bmatrix},
+      \quad c_i=2+4\pi^2 A\cos(2\pi a_i).
+    \end{equation}
+    At the critical point \(\mathbf{a}=\mathbf{0}\):
+    \begin{equation}
+      \resizebox{0.95\columnwidth}{!}{$\displaystyle
+        H(\mathbf{0})=
+        \begin{bmatrix}
+          2+4\pi^2 A & 0 & \cdots & 0 \\
+          0 & 2+4\pi^2 A & \cdots & 0 \\
+          \vdots & \vdots & \ddots & \vdots \\
+          0 & 0 & \cdots & 2+4\pi^2 A
+        \end{bmatrix}
+        =(2+4\pi^2 A)I_n
+      $}.
+      \label{eq:rastrigin_hessian_zero}
+    \end{equation}
+    The determinant of the Hessian is:
+    \begin{equation}
+      \det H(\mathbf{0})
+      =\det[(2+4\pi^2 A)I_n]
+      =(2+4\pi^2 A)^n.
+    \end{equation}
+    For the usual value \(A=10\), \(2+4\pi^2 A>0\). Therefore:
+    \begin{equation}
+      \det H(\mathbf{0})=(2+4\pi^2 A)^n>0.
+    \end{equation}
+    The second partial derivative at the critical point is:
+    \begin{equation}
+      \frac{\partial^2 f}{\partial x_i^2}(\mathbf{0})
+      =2+4\pi^2 A>0, \quad i=1,\ldots,n.
+    \end{equation}
+    The Hessian is positive definite, so the origin is a local minimum.
+    It is also a global minimum: for \(A \geq 0\), each term
+    \(x_i^2+A[1-\cos(2\pi x_i)]\) is non-negative, and all terms are zero
+    at the origin. Therefore \(f(\mathbf{0})=0\).
 
 
 

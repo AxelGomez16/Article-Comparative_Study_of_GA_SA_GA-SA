@@ -1,0 +1,1052 @@
+\section*{Criterios de selección de problemas de optimización}
+
+	Siguiendo la taxonomía de \citet{yang2010introduction}, esta investigación se centra en el
+	uso de variables discretas y continuas. 
+	Por lo tanto, \citet{yang2010introduction} sugiere validar cualquier algoritmo metaheurístico
+  con un conjunto de problemas para someter al algoritmo a ciertas pruebas de estrés y así
+  determinar si el rendimiento y eficiencia es aceptable.
+
+  De este modo, se selecciona un conjunto de tres problemas de optimización 
+	para medir el rendimiento del algoritmo metaheurístico propuesto en esta investigación,
+	los cuales 	son:
+
+	\begin{itemize}
+		\item Discreto:
+      \begin{enumerate}
+        \item El \textit{``Problema del viajante de comercio (TSP)''} es usado por su
+        naturaleza discreta y combinatoria para medir el rendimiento de los algoritmos
+        en su capacidad de exploración y explotación. Además, el paisaje de soluciones
+        puede presentar múltiples óptimos locales y está sujeto a diferentes
+        restricciones. Asimismo, el TSP es un problema altamente estudiado en la
+        literatura, lo cual permite comparar fácilmente los resultados obtenidos
+        con los reportados en la literatura \citep{bellmore1968traveling}.
+
+        \item El \textit{``Problema de la mochila cuadrática (QKP)''} consiste
+        en seleccionar objetos mediante variables binarias, considerando una
+        restricción de capacidad y las interacciones entre pares de objetos
+        \citep{galli2025quadratic}.
+      \end{enumerate}
+
+
+    \item Continuo: El \textit{``Problema de la función de Rastrigin''} es ampliamente
+      usado para evaluar el rendimiento de algoritmos metaheurísticos debido
+      a la naturaleza continua y multimodal y así conocer la capacidad
+      de reconocer y escapar los óptimos locales, buscando en el espacio 
+      de soluciones el óptimo global \citep{rastrigin1974extremal}.
+
+
+	\end{itemize}
+
+  Aunque el TSP y el QKP son discretos, su naturaleza combinatoria es distinta,
+  dado que el TSP requiere ordenar ciudades en una ruta, mientras que
+  el QKP requiere seleccionar objetos. La función de Rastrigin complementa
+  la evaluación con un problema continuo.\\
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection*{Problema del viajante de comercio (TSP)}
+
+  El Problema del Viajante de Comercio (TSP, por sus siglas en inglés), \citet{bouketta2026dats}
+  lo clasifica como un problema de optimización combinatoria muy usado en la literatura de 
+  problemas de tipo NP-Hard. \\
+
+  La metáfora del TSP consiste en un vendedor que requiere visitar un cierto número de
+  ciudades \(n\) exactamente una vez, donde debe de partir de una ciudad inicial y debe de 
+  regresar a ella misma al final del recorrido, buscando minimizar la distancia total del viaje. \\
+
+  Matemáticamente, esta metáfora se puede modelar como un grafo completo \(G = (V, E)\),
+  donde \(N = \{1, 2, \ldots, n\}\) es el conjunto de ciudades (vértices) y \(E\) es el conjunto de
+  distancias (aristas) entre las ciudades.
+  
+  Cada arista \((i, j) \in E\) se le relaciona con un peso no negativo \(d_{ij}\),
+  que representa la distancia o el tiempo de viaje entre la ciudad \(i\) y la
+  ciudad \(j\).  \\
+
+  La figura \ref{fig:grafo_tsp} representa el ejemplo de un grafo completo con sus respectivos 
+  pesos que se asocian a la distancia entre cada ciudad, buscando encontrar el ciclo
+  hamiltoniano, para \citet{karp1972reducibility} denomina ciclo hamiltoniano si existe un
+  recorrido que pasa por cada vértice exactamente una vez y regresa al vértice inicial; si el
+  grafo cuenta con este ciclo, se denomina grafo hamiltoniano.
+  Si el grafo es dirigido, se debe de considerar la dirección de las aristas al 
+  buscar el ciclo hamiltoniano.
+
+  \begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/grafo_tsp.drawio.pdf}
+  \caption[Grafo completo con pesos representando las ciudades y las distancias entre ellas.]{Grafo completo con pesos representando las ciudades y las distancias entre ellas. Elaboración propia.}
+  \label{fig:grafo_tsp}
+  \end{figure}
+
+  \citet{davendra2020tspoverview} formula matemáticamente el TSP con variables binarias siendo:
+
+  \begin{equation}
+  \label{eq:tsp_variable_binaria}
+  x_{ij} =
+  \begin{cases}
+    1, & \text{si el vendedor va de la ciudad } i \text{ a la ciudad } j \\
+    0, & \text{en caso contrario}
+  \end{cases}
+  \end{equation}
+
+  Donde:
+
+  \begin{itemize}
+    \item $x_{ij}$ variable binaria que indica si el recorrido va de la ciudad $i$ a la ciudad $j$.
+    \item $\forall i, j \in V$
+  \end{itemize}
+
+  Siendo \(V = \{1, 2, \ldots, n\}\) el conjunto de ciudades, donde \(n\) es el número de ciudades.
+  La función objetivo se puede formular de la siguiente manera:
+  
+  \begin{equation}
+    \min \sum_{i=1}^{n} \sum_{\substack{j=1 \\ j \neq i}}^{n} d_{ij} x_{ij}
+    \label{eq:tsp_objetivo}
+  \end{equation}
+
+
+  Sujeto a las restricciones de grado, donde la ecuación \ref{eq:tsp_salida_cap2}
+  asegura que se sale de cada ciudad \(i\) exactamente una vez, mientras
+  que la ecuación \ref{eq:tsp_llegada_cap2} indica que se llega a cada ciudad
+  \(j\) exactamente una vez.
+
+  \begin{equation}
+    \sum_{\substack{j=1 \\ j \neq i}}^{n} x_{ij} = 1, \quad \forall i \in V
+    \label{eq:tsp_salida_cap2}
+  \end{equation}
+
+  \begin{equation}
+    \sum_{\substack{i=1 \\ i \neq j}}^{n} x_{ij} = 1, \quad \forall j \in V
+    \label{eq:tsp_llegada_cap2}
+  \end{equation}
+
+
+  Las restricciones \ref{eq:tsp_salida_cap2} y \ref{eq:tsp_llegada_cap2} permiten
+  la formación de subciclos o recorridos cerrados que contienen solo
+  un subconjunto de las ciudades.
+  Dado que los posibles subciclos no son recorridos válidos, se debe de incorporar
+  una restricción adicional para descartar esos posible subciclos. \\
+
+  Si \(S\) es un subconjunto de ciudades, \(S \subset V\) y \(|S|\) es el número de 
+  ciudades en \(S\), entonces la restriccion permite eliminar subciclos y se conoce como restricción de 
+  eliminación de subciclos y se expresa mediante la ecuación \ref{eq:tsp_subciclos_cap2}:
+
+  \begin{equation}
+    \sum_{i \in S} \sum_{\substack{j \in S \\ j \neq i}} x_{ij} \leq |S| - 1, \quad \forall S \subset V, \; 2 \leq |S| \leq n-1
+    \label{eq:tsp_subciclos_cap2}
+  \end{equation}
+
+  Donde la suma de las variables de \(x_{ij}\) representa el número de conexiones 
+  entre ciudades de \(S\). La restricción limita dicho número de conexiones a un 
+  valor menor que el número de ciudades en \(S\), que se representa como \(|S|-1\). Por lo tanto, 
+  un ciclo cerrado que contiene a todas las ciudades de \(S\) requiere \(|S|\) conexiones
+  internas, siempre y cuando $2 \leq |S| \leq n-1$, excluyendo el caso de $S = V$, 
+  haciendo que esta restricción impida la formación de subciclos
+  dentro del conjunto \(S\) \citep{laporte1992tsp}. \\
+
+
+  La figura \ref{fig:tsp_subciclos} muestra
+  un ejemplo de dos subciclos, azul y naranja, teniendo los recorridos de
+  la forma:
+
+  \begin{itemize}
+    \item Azul: A $\rightarrow$ B $\rightarrow$ A
+    \item Naranja: C $\rightarrow$ D $\rightarrow$ E $\rightarrow$ C
+  \end{itemize}
+
+  \begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/grafo_tsp_subciclos.pdf}
+  \caption[Ejemplo de dos subciclos independientes en un grafo completo ponderado. Las flechas indican las conexiones seleccionadas del subciclo]{Ejemplo de dos subciclos independientes en un grafo completo ponderado. Las flechas indican las conexiones seleccionadas del subciclo. Elaboración propia.}
+  \label{fig:tsp_subciclos}
+  \end{figure}
+
+  Tomando de ejemplo el recorrido azul de la figura \ref{fig:tsp_subciclos},
+  el subconjunto \(S = \{A, B\}\) contiene dos conexiones internas de la forma:
+
+  \begin{itemize}
+    \item A $\rightarrow$ B
+    \item B $\rightarrow$ A
+  \end{itemize}
+
+  En este caso, el subconjunto \(S\) tiene \(|S| = 2\) ciudades
+  y dos conexiones internas:
+  \[
+    x_{AB} + x_{BA} = 1 + 1 = 2 > 1 = |S| - 1.
+  \]
+  Esto viola la restricción de eliminación de subciclos. Por lo tanto,
+  este subciclo no es permitido por la ecuación \ref{eq:tsp_subciclos_cap2}.
+
+
+  \subsubsection*{Variantes de TSP}
+
+
+  \citet{osaba2021tspreview} y \citet{davendra2020tspoverview} exponen que el
+  problema del viajante de comercio se ha usado de base en distintas aplicaciones
+  como la planificación de rutas, la logística de empresas de transporte, el diseño
+  de placas de circuitos, entre otros, ocasionando que se desarrollen
+  y se adapten distintas variantes del TSP; algunas variantes conocidas son:
+
+  \begin{itemize}
+    \item TSP simétrico (STSP): La distancia ente la ciudad \(i\) y 
+      la ciudad \(j\) es la misma en ambos sentidos, es decir, \(d_{ij} = d_{ji}\).
+
+    \item TSP asimétrico (ATSP): La distancia entre la ciudad \(i\) y 
+      la ciudad \(j\) puede ser diferente en cada sentido, es decir, \(d_{ij} \neq d_{ji}\).
+    
+    
+    \item TSP Múltiple (MTSP): Múltiples agentes deben visitar un conjunto de ciudades,
+      optimizando la ruta total o individual de cada agente
+    
+    
+    \item TSP Generalizado (GTSP): Distintas ciudades se agrupan en clusters o grupos,
+      donde el objetivo es recorrer una ciudad de cada grupo, optimizando la ruta total.
+    
+  \end{itemize}
+  
+
+
+  \subsubsection*{Complejidad computacional y métodos de solución}
+  \label{complejidad_tsp}
+
+  Dado que el problema del viajante de comercio es un problema NP-Hard, no existe
+  un algoritmo en tiempo polinómico que resuelva todos los casos o variantes del 
+  problema, ya que, a medida que se aumenta una ciudad extra, va creciendo 
+  las posibles soluciones. 
+
+  Siendo \(n\) el número de ciudades o vértices, la cantidad de soluciones posibles 
+  (número de ciclos hamiltonianos \(N(n)\)),
+  que se pueden obtener a fuerza bruta para las variantes del TSP en un
+  grafo completo son representadas por la ecuación \ref{eq:complex} donde depende
+  si el TSP es simétrico o asimétrico \citep{greco2008tsp}.
+
+  \begin{equation}
+    N(n) =
+    \begin{cases}
+      \dfrac{(n-1)!}{2}, & \text{para el TSP simétrico (STSP)}, \\[8pt]
+      (n-1)!, & \text{para el TSP asimétrico (ATSP)}.
+    \end{cases}
+    \label{eq:complex}
+  \end{equation}
+
+
+  Por ejemplo, para un grafo de \(n = 20\) ciudades, la cantidad de 
+  soluciones posibles sería:
+  
+  \begin{equation*}
+    N(20) =
+    \begin{cases}
+      \dfrac{(20-1)!}{2} = 6.08 \cdot 10^{16}, & \text{(STSP)}, \\[4pt]
+      (20-1)! = 1.216 \cdot 10^{17}, & \text{(ATSP)}.
+    \end{cases}
+  \end{equation*}
+  
+  Siendo poco factible el hecho de recorrer todas las posibles rutas
+  una por una para el caso de fuerza bruta; es por ello que se recurren a
+  diferentes métodos para solucionar el TSP. 
+
+  \begin{enumerate}
+    \item \textbf{Algoritmos exactos}: Exploran el espacio de soluciones tratando de encontrar
+      la solución óptima con la limitante de que el tiempo de solución aumenta
+      exponencialmente. Algunos ejemplos de algoritmos exactos son el método 
+      de fuerza bruta, la programación dinámica y la programación lineal 
+      entera \citep{alkhalifa2025paralleltspreview}.
+
+    \item \textbf{Algoritmos heurísticos y metaheurísticos}: No garantizan una solución óptima
+      global; sin embargo, una solución cercana a la óptima puede ser encontrada en un tiempo
+      razonable. Algunos ejemplos 
+      de algoritmos heurísticos son el algoritmo del vecino más cercano, inserción, etc., 
+      mientras que para los algoritmos metaheurísticos se incluyen el algoritmo genético,
+      el recocido simulado, la optimización por enjambre de partículas, 
+      entre otros \citep{reinelt1994traveling}.
+    
+    \item \textbf{Algoritmos metaheurísticos híbridos}: Se combina diferentes partes de los 
+      algoritmos metaheurísticos para lograr un equilibrio entre la calidad de la solución,
+      el tiempo de ejecución y la eficiencia computacional.  Un ejemplo de la 
+      hibridación de metaheurísticas es la combinación entre el algoritmo genético y
+      el recocido simulado, como se menciona en \citet{bouketta2026dats}.
+  \end{enumerate}
+
+
+
+
+
+\subsection*{Problema de la mochila 0-1 (KP01)}
+
+  El problema de la mochila 0-1 (KP01, por sus siglas en inglés) se considera uno de los problemas
+  clásicos en la optimización combinatoria, muy estudiado debido a su complejidad, ya que pertenece
+  a la familia de problemas NP-Hard y no existe un algoritmo capaz de resolverlo en tiempo
+  polinómico para todos sus casos \citep{cacchiani2022knapsackpart2}. \\
+  
+  La metáfora del KP01 consiste en una mochila con una capacidad limitada y un conjunto
+  de objetos, donde cada objeto tiene una importancia y un peso; el problema se centra en
+  seleccionar un subconjunto de objetos que maximice la importancia total pero
+  sin exceder el peso máximo que puede soportar la mochila \citep{pisinger2005hard}. \\
+
+  Matemáticamente, esta metáfora se puede modelar con un conjunto de objetos
+  \(N = \{1, 2, \ldots, n\}\), donde \(n\) es el número de objetos disponibles.\\
+
+  Cada objeto \(i \in N\) tiene un peso \(w_i\) y una importancia \(p_i\), mientras
+  que \(C_{max}\) representa la capacidad máxima de la mochila. \\
+
+  \citet{martello1999dynamic} formula el KP01 con variables binarias para indicar
+  si algún objeto ha sido seleccionado o no, siendo de la forma:
+
+  \begin{equation}
+    \label{eq:mochila_variable_cap2}
+    x_i =
+    \begin{cases}
+      1, & \text{si el objeto } i \text{ se selecciona}, \\
+      0, & \text{en caso contrario}.
+    \end{cases}
+  \end{equation}
+
+  Por lo tanto, las variables involucradas en el modelo del KP01 son:
+
+  \begin{itemize}
+    \item \(x_i\) variable binaria asociada al objeto \(i\).
+    \item \(p_i\) importancia del objeto \(i\).
+    \item \(w_i\) peso del objeto \(i\).
+    \item \(i \in N\) objeto disponible.
+    \item \(C_{max}\) capacidad máxima de la mochila.
+  \end{itemize}
+
+  La función objetivo busca maximizar el beneficio total de incluir ciertos objetos 
+  dentro de la mochila; por consiguiente, la ecuación \ref{eq:mochila_objetivo}
+  representa la función objetivo del KP01:
+
+  \begin{equation}
+    \max \sum_{i=1}^{n} p_i x_i
+    \label{eq:mochila_objetivo}
+  \end{equation}
+
+  Sujeta a la restricción de la capacidad de la mochila, donde no se puede
+  incluir objetos cuyo peso exceda la capacidad máxima de la mochila; la ecuación
+  \ref{eq:mochila_capacidad} representa esta restricción \citep{sahni1975approximate}.
+
+  \begin{equation}
+    \sum_{i=1}^{n} w_i x_i \leq C_{max}
+    \label{eq:mochila_capacidad}
+  \end{equation}
+
+
+  Para un ejemplo básico, se puede considerar una mochila con una capacidad
+  máxima de \(C_{max} = 5\), donde se busca encontrar qué objetos más importantes
+  pueden estar dentro de la mochila pero sin exceder su capacidad máxima. \\
+
+  La tabla \ref{tab:ejemplo_mochila_caso1} muestra un ejemplo de un caso de la combinatoria 
+  de la selección de 3 objetos:
+
+  \begin{table}[htbp]
+    \centering
+    \caption[Ejemplo de la selección factible de los objetos 1 y 2 para la mochila 0-1.]{Ejemplo de la selección factible de los objetos 1 y 2 para la mochila 0-1. Elaboración propia.}
+    \label{tab:ejemplo_mochila_caso1}
+    \resizebox{0.95\columnwidth}{!}{\begin{tabular}{cccc}
+      \hline
+      Objeto \(i\) & Selección \(x_i\) & Importancia \(p_i\) & Peso \(w_i\) \\
+      \hline
+      1 & 1 & 3 & 2 \\
+      2 & 1 & 4 & 3 \\
+      3 & 0 & 5 & 4 \\
+      \hline
+    \end{tabular}}
+  \end{table}
+
+  Los objetos seleccionados son el 1 y 2; el peso total de estos produce un
+  peso total de:
+  \[
+    2(1) + 3(1) + 4(0) = 5 \leq C_{max}
+  \]
+
+  Por lo tanto, se cumple la restricción de capacidad y proporciona un beneficio
+  total de:
+  \[
+    3(1) + 4(1) + 5(0) = 7
+  \]
+
+  Sin embargo, en otro caso de la combinatoria donde se seleccionan los objetos 2 y 3, que
+  se representa mediante la tabla \ref{tab:ejemplo_mochila_caso2}.
+  
+  
+  \begin{table}[htbp]
+    \centering
+    \caption[Ejemplo de selección no factible de objetos 2 y 3 para la mochila 0-1.]{Ejemplo de selección no factible de objetos 2 y 3 para la mochila 0-1. Elaboración propia.}
+    \label{tab:ejemplo_mochila_caso2}
+    \resizebox{0.95\columnwidth}{!}{\begin{tabular}{cccc}
+      \hline
+      Objeto \(i\) & Selección \(x_i\) & Importancia \(p_i\) & Peso \(w_i\) \\
+      \hline
+      1 & 0 & 3 & 2 \\
+      2 & 1 & 4 & 3 \\
+      3 & 1 & 5 & 4 \\
+      \hline
+    \end{tabular}}
+  \end{table}
+
+
+  El peso total de los objetos 2 y 3 es:
+  \[
+    3(1) + 4(1) = 7 > C_{max}
+  \]
+
+  Teniendo que los objetos 2 y 3 superan el peso máximo que puede aguantar la mochila, por lo tanto,
+  esta solución se desecha ya que no satisface la restricción impuesta.
+
+
+  \subsubsection*{Variantes del problema de la mochila}
+
+  \citet{wilbaut2008survey} y \citet{jin2023small} presentan que el problema de la mochila
+  se ha usado como base en distintas aplicaciones como son el empaquetado de productos, 
+  presupuestos y asignacion de recursos, selección de actividades en proyectos, etc., 
+  debido a todas la aplicaciones que se puede usar el problema de la mochila, se han
+  desarrollado y adaptado distintas variantes del problema; una de ellas
+  es el \textit{``Problema de la mochila cuadrática (QKP)''}.\\
+
+  El QKP considera una importancia adicional al seleccionar dos objetos
+  conjuntamente, es decir, depende de la interacción entre objetos. Matemáticamente,
+  no es una suma de valores individuales, sino que incluye términos
+  cuadráticos de la forma \(p_{ij} x_i x_j\), donde \(p_{ij}\) representa el
+  beneficio extra si se selecciona los objetos \(i\) y \(j\) conjuntamente, donde
+  el objetivo es maximizar la importancia total sin exceder la capacidad máxima de la mochila.
+
+  \citet{galli2025quadratic} formula el QKP de la forma de la ecuación \ref{eq:qkp_objetivo}:
+
+  \begin{equation}
+    \max \sum_{i=1}^{n} p_{i} x_i + \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} p_{ij} x_i x_j
+    \label{eq:qkp_objetivo}
+  \end{equation}
+
+  Sujeto a la restricción de la ecuación \ref{eq:miqk_capacidad}:
+
+  \begin{equation}
+    \sum_{i=1}^{n} w_i x_i \leq C
+    \label{eq:miqk_capacidad}
+  \end{equation}
+
+  \begin{equation}
+    x_i \in \{0, 1\}, \quad \forall i = 1, \dots, n
+    \label{eq:miqk_binario}
+  \end{equation}
+
+  Donde \(p_{i}\) es el beneficio individual del objeto \(i\) y
+  \(p_{ij}\) es el beneficio (o penalización) de seleccionar los
+  objetos \(i\) y \(j\) de forma conjunta.
+
+
+  \subsubsection*{Complejidad computacional}
+
+  Para \citet{taylor2016approximation}, los problemas KP01 y QKP son problemas NP-Hard
+  ya que no se conoce algún algoritmos capaz de resolverlos en tiempo polinomial, 
+  además que depende del número de objetos que se vayan a probar, para el ejemplo
+  de la tabla \ref{tab:ejemplo_mochila_caso1}, donde hay 3 objetos posibles,
+  la cantidad de combinaciones posibles son \(2^3 = 8\). Otro ejemplo son
+  \(n = 100\) objetos, donde la cantidad de combinaciones es
+  \(2^{100} \approx 1.27 \times 10^{30}\).
+  
+  Si se escala a \(n\) objetos,
+  la cantidad de combinaciones posibles será \(2^n\), 
+  lo que crece exponencialmente y hace que la resolución
+  sea computacionalmente costosa o imposible de probar todos los casos posibles.
+
+
+
+
+
+
+
+\subsection*{Problema de la función de Rastrigin}
+
+	\citet{rastrigin1974extremal} propone una función no convexa, no lineal y multimodal, siendo n dimensional denotada
+	en la ecuación \ref{eq:Rastrigin}:
+
+		\begin{equation}
+		\label{eq:Rastrigin}
+		f(\mathbf{x}) = An + \sum_{i=1}^{n} \left[ x_i^2 - A\cos(2\pi x_i) \right]
+	\end{equation}
+	
+	Donde:
+	\begin{itemize}
+		\item $f(\mathbf{x})$ es la función objetivo a minimizar
+		\item $\mathbf{x} = (x_1, x_2, x_3, \ldots, x_n) \in \mathbb{R}^n$ es un vector de variables
+		\item $A$ es una constante, usualmente $A = 10$, denotando la amplitud de oscilación
+		\item $n$ es la dimensión del vector $\mathbf{x}$
+		\item $ -5.12 \leq x_i \leq 5.12$ es el espacio de búsqueda, comúnmente usado.
+		\item El mínimo global está en $\mathbf{x} = (0, 0, 0, \ldots, 0)$ con un valor de $f(\mathbf{x}) = 0$
+	\end{itemize}
+
+
+	La función de Rastrigin es usada muy a menudo para evaluar el rendimiento de algoritmos de optimización,
+	dado por su complejidad de tener numerosos minimos locales los cuales, pueden confundir al 
+  algoritmo con el minimo global. 
+  La forma en como se crean los numerosos minimos locales se debe al termino $-A\cos(2\pi x_i)$
+  el cual esta produciendo diferente oscilaciones periódicas con amplitud $A$
+  dentro del espacio de búsqueda \citep{omeradzic2022progress}.
+
+	Por lo tanto, la función de Rastrigin representa un gran reto para saber si un algoritmo es capaz 
+	de identificar mínimos locales y no caer en ellos, para así poder encontrar el mínimo global \citep{benhamou2019bcma}.
+
+  \subsubsection*{Representación en una y dos dimensiones}
+
+	La ecuación \ref{eq:Rastrigin} se puede simplificar para una dimensión $n=1$ y dos dimensiones, $n=2$, como se observa
+	en las ecuaciones \ref{eq:Rastrigin_1D} y \ref{eq:Rastrigin_2D} y las figuras 
+  \ref{fig_ch2:FuncionRastrigin1D} y \ref{fig_ch2:FuncionRastrigin2D}, respectivamente.
+
+	\begin{equation}
+		\label{eq:Rastrigin_1D}
+		f(x) = A + x^2 - A\cos(2\pi x)
+	\end{equation}
+	
+
+	\begin{equation}
+		\label{eq:Rastrigin_2D}
+		f(x, y) = 2A + x^2 - A\cos(2\pi x) + y^2 - A\cos(2\pi y)
+	\end{equation}
+
+
+  Para el caso de una dimensión, el mínimo global se encuentra en $x=0$ y $f(x) = 0$;
+  la figura \ref{fig_ch2:FuncionRastrigin1D} representa la oscilación de la función de Rastrigin,
+  donde se confirma que alrededor del mínimo global existen diferentes mínimos locales con separación
+  de un ciclo de la función coseno de la ecuación \ref{eq:Rastrigin_1D}. \\
+
+  Siendo dos dimensiones, el mínimo global se ubica en $(x, y) = (0, 0)$ y $f(x, y) = 0$,
+  del lado derecho de la figura \ref{fig_ch2:FuncionRastrigin2D} muestra la 
+  superficie tridimensional de la función de Rastrigin donde se aprecia la forma no convexa de la función y 
+  la cantidad de mínimos locales que pueden generarse, mientras que el lado izquierdo de la
+  figura \ref{fig_ch2:FuncionRastrigin2D} representa las curvas de nivel, donde el punto  $(x, y) = (0, 0)$
+  ilustra el mínimo global; de forma similar, alrededor de este, se puede observar la separación entre
+  el mínimo global y los mínimos locales con la separación de un ciclo del coseno de la 
+  ecuación \ref{eq:Rastrigin_2D}.
+
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\linewidth]{figures/rastrigin_1d.png}
+		\caption[Función Rastrigin $f(x)$ en una dimensión.]{Función Rastrigin $f(x)$ en una dimensión. Elaboración propia.}
+		\label{fig_ch2:FuncionRastrigin1D}
+	\end{figure}
+
+
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\linewidth]{figures/rastrigin_2d.png}
+		\caption[Función Rastrigin $f(x, y)$ en dos dimensiones con la superficie 3D y curvas de nivel.]
+    {Función Rastrigin $f(x, y)$ en dos dimensiones con la superficie 3D y curvas de nivel. Elaboración propia.}
+		\label{fig_ch2:FuncionRastrigin2D}
+	\end{figure}
+
+
+  \subsubsection*{Análisis del mínimo global}
+
+  Debido a la naturaleza de la función de Rastrigin, es posible calcular de forma analítica
+  el mínimo global de la función, únicamente usando la primer y segunda derivada.\\
+  
+  \citet{shimamoto2019multivariable} define un punto \textbf{a} como \textit{``punto crítico''} de una
+  función si:
+
+  \begin{equation}
+    \frac{\partial f}{\partial x_i}(\mathbf{a}) = 0 \quad \text{para todo } i = 1, 2, \ldots, n
+  \end{equation}
+
+  o similarmente a 
+
+  \begin{equation}
+    \nabla f(\mathbf{a}) = \mathbf{0}
+  \end{equation}
+
+
+  Por consiguiente, la primer derivada parcial de la función \ref{eq:Rastrigin} 
+  respecto al conjunto de variables de $\mathbf{x} = (x_1, x_2, \ldots, x_n)$ es:
+
+  \begin{equation}
+    \label{eq:Rastrigin_gradiente}
+    \frac{\partial f}{\partial x_i} = 2x_i + 2\pi A \sin(2\pi x_i), \quad i = 1, 2, \ldots, n
+  \end{equation}
+
+  Para encontrar el punto crítico, se puede resolver:
+
+  \begin{equation}
+    \label{eq:Rastrigin_gradiente_0}
+    \frac{\partial f}{\partial x_i} = 2x_i + 2\pi A \sin(2\pi x_i) = 0, \quad i = 1, 2, \ldots, n
+  \end{equation}
+
+  Dado que $\sin(0) = 0$, la ecuación \ref{eq:Rastrigin_gradiente_0} se satisface para $x_i = 0$, 
+  obteniendo que el punto crítico se encuentra en $\mathbf{x} = (0, 0, \ldots, 0)$.
+
+  \citet{shimamoto2019multivariable} clasifica un punto crítico con ayuda de la segunda derivada,
+  que es usada por la \textit{``matriz Hessiana''}, la cual es una matriz cuadrada de segundo orden;
+  para el caso de dos variable, se denota por:
+
+  \begin{equation}
+    \label{eq:MatrizHessiana2D}
+    H(\mathbf{a}) = 
+    \begin{bmatrix}
+    \dfrac{\partial^2 f}{\partial x^2}(\mathbf{a}) & \dfrac{\partial^2 f}{\partial y \partial x}(\mathbf{a}) \\[2ex]
+    \dfrac{\partial^2 f}{\partial x \partial y}(\mathbf{a}) & \dfrac{\partial^2 f}{\partial y^2}(\mathbf{a})
+    \end{bmatrix}
+  \end{equation}
+
+  Si se expande a n dimensiones, la matriz Hessiana se denota por la ecuación \ref{eq:MatrizHessianaN},
+  siendo $x_i = 1, 2, \ldots, n$:
+
+  \begin{equation}
+    \label{eq:MatrizHessianaN}
+  \resizebox{0.95\columnwidth}{!}{$\displaystyle H(\mathbf{a}) = 
+    \begin{bmatrix}
+    \dfrac{\partial^2 f}{\partial x_1^2}(\mathbf{a}) & \dfrac{\partial^2 f}{\partial x_2 \partial x_1}(\mathbf{a}) & \cdots & \dfrac{\partial^2 f}{\partial x_n \partial x_1}(\mathbf{a}) \\[2ex]
+    \dfrac{\partial^2 f}{\partial x_1 \partial x_2}(\mathbf{a}) & \dfrac{\partial^2 f}{\partial x_2^2}(\mathbf{a}) & \cdots & \dfrac{\partial^2 f}{\partial x_n \partial x_2}(\mathbf{a}) \\[2ex]
+    \vdots & \vdots & \ddots & \vdots \\[2ex]
+    \dfrac{\partial^2 f}{\partial x_1 \partial x_n}(\mathbf{a}) & \dfrac{\partial^2 f}{\partial x_2 \partial x_n}(\mathbf{a}) & \cdots & \dfrac{\partial^2 f}{\partial x_n^2}(\mathbf{a})
+    \end{bmatrix}$}
+\end{equation}
+
+
+
+  Con ayuda del criterio de la segunda derivada de funciones de varias variables,
+  se puede clasificar un punto crítico como un mínimo o un máximo local e inclusive
+  un punto de silla.\\
+  Si se tiene un punto crítico $\mathbf{a}$ de una función $f$, tal que el determinante
+  de la matriz Hessiana $H(\mathbf{a})$ es diferente de cero, entonces, en la tabla
+  \ref{tabla:criterio_segunda_derivada} se observan los posibles casos de clasificación de un
+  punto crítico.
+  
+
+
+
+  \begin{table}[htp]
+  \begin{center}
+  \caption[Criterio de la segunda derivada para la clasificación de puntos críticos.]{Criterio de la segunda derivada para la clasificación de puntos críticos. Elaboración propia.}
+  \label{tabla:criterio_segunda_derivada}
+  \resizebox{0.95\columnwidth}{!}{\begin{tabular}{clclc}
+  \hline
+  $\det H(\mathbf{a})$ &  & Condición &  & Clasificación de $\mathbf{a}$ \\ \hline
+  \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} \\
+
+  $> 0$ & & $\dfrac{\partial^2 f}{\partial x_i^2}(\mathbf{a}) > 0$ & & Mínimo local \\
+
+  \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} \\
+
+  $> 0$ & & $\dfrac{\partial^2 f}{\partial x_i^2}(\mathbf{a}) < 0$ & & Máximo local \\
+
+  \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} \\
+
+  $< 0$ & & N/A & & Punto de silla \\
+
+  \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} \\
+
+  $= 0$ & & N/A & & El criterio no se puede aplicar \\
+
+  \hline
+  \end{tabular}}
+  \end{center}
+  \end{table}
+
+
+  Por lo tanto, las derivadas que contiene la matriz Hessiana de la ecuación \ref{eq:MatrizHessianaN} son:
+
+  \begin{equation}
+    \frac{\partial^2 f}{\partial x_j \partial x_i}(\mathbf{a}) = \frac{\partial^2 f}{\partial x_i \partial x_j}(\mathbf{a}) = 0, \quad i \neq j, \quad i, j = 1, 2, \ldots, n
+  \end{equation}
+
+  \begin{equation}
+    \frac{\partial^2 f}{\partial x_i^2}(\mathbf{a}) = 2 + 4\pi^2 A \cos(2\pi a_i), \quad i = 1, 2, \ldots, n
+  \end{equation}
+
+
+  Quedando la matriz Hessiana de la ecuación \ref{eq:MatrizHessianaN}:
+
+  \begin{equation}
+    \label{eq:MatrizHessianaNsolve}
+  \resizebox{0.95\columnwidth}{!}{$\displaystyle H(\mathbf{a}) = 
+    \begin{bmatrix}
+    c_1 & 0 & \cdots & 0 \\
+    0 & c_2 & \cdots & 0 \\
+    \vdots & \vdots & \ddots & \vdots \\
+    0 & 0 & \cdots & c_n
+    \end{bmatrix},
+    \quad \text{donde} \quad c_i = 2 + 4\pi^2 A \cos(2\pi a_i)$}
+\end{equation}
+
+  Evaluando en el punto crítico de $\mathbf{a} = (0, 0, \ldots, 0)$, se genera:
+
+
+\begin{equation}
+  \label{eq:MatrizHessianaPuntoCritico}
+  \resizebox{0.95\columnwidth}{!}{$\displaystyle H(\mathbf{0}) = 
+  \begin{bmatrix}
+  2 + 4\pi^2 A & 0 & \cdots & 0 \\[2ex]
+  0 & 2 + 4\pi^2 A & \cdots & 0 \\[2ex]
+  \vdots & \vdots & \ddots & \vdots \\[2ex]
+  0 & 0 & \cdots & 2 + 4\pi^2 A
+  \end{bmatrix}
+  = (2 + 4\pi^2 A) \, I_n$}
+\end{equation}
+
+
+  Aplicando el determinante a la matriz Hessiana, queda de la forma:
+
+  \begin{equation}
+    \label{eq:detHessianaPuntoCritico}
+    \det H(\mathbf{0}) = \det\left[(2 + 4\pi^2 A) \, I_n\right] = (2 + 4\pi^2 A)^n
+  \end{equation}
+
+
+  Se tiene que $2 + 4\pi^2 A > 0$; por lo tanto:
+
+  \begin{equation}
+    \label{eq:DetHessino}
+    \det H(\mathbf{0}) = (2 + 4\pi^2 A)^n > 0
+  \end{equation}
+
+  La segunda derivada parcial respecto a $x_i$ en el punto crítico es:
+
+  \begin{equation}
+    \label{eq:SegundaDerivadaHessiano}
+    \frac{\partial^2 f}{\partial x_i^2}(\mathbf{0}) = 2 + 4\pi^2 A > 0, \quad i = 1, 2, \ldots, n
+  \end{equation}
+
+
+  Siguiendo la clasificación de la tabla \ref{tabla:criterio_segunda_derivada}, 
+  las ecuaciones \ref{eq:detHessianaPuntoCritico} y \ref{eq:SegundaDerivadaHessiano}
+  ayudan a establecer que el punto crítico $\mathbf{a} = (0, 0, \ldots, 0)$ es un mínimo local; sin embargo,
+  dado que cada dimensión tiene su propio mínimo local, entonces se concluye que el punto crítico 
+  $\mathbf{a} = (0, 0, \ldots, 0)$ es el mínimo global de la función de Rastrigin.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section*{Algoritmos Metaheurísticos}
+
+
+	El término \textit{``Metaheurística''} se puede ver como una conjunto de palabras, donde \textit{``Meta''} significa \textit{``Más allá''} y \textit{``Heurística''}
+	significa \textit{``Método de resolución de problemas''}; por lo tanto, una metaheurística es un método de resolución de problemas que va más allá de los métodos tradicionales
+	a prueba y error~\citep{almufti2023overview}.\\
+
+	Estos algoritmos sirven para resolver problemas muy complicados, particularmente problemas no lineales, no convexos, discontinuos, alta dimensionalidad, 
+	problemas de combinatoria y cualquier problema que se catalogue como \textit{``NP-Hard''}, que la traducción se entiende como problemas difíciles 
+	\textit{``No deterministas - Polinómicos''}, donde la solución no se encuentra dentro de un tiempo polinómico razonable~\citep{almufti2017using}.\\
+
+
+	La principal diferencia entre un algoritmos tradicional y un algoritmo metaheurísticos se centra en la calidad de la solución, dado que
+	un algoritmo tradicional puede encontrar una solución exacta y óptima, mientras que un algoritmo metaheurísticos encuentra una solución aproximada
+	y aceptable. 
+
+	Al momento de resolver un problema con un algoritmo metaheurístico se tiene que tomar en cuenta los siguientes factores:
+	\begin{enumerate}
+		\item No se garantiza que se obtenga un solución óptima, pero sí se obtiene una solución aceptable, cercana a la óptima
+      en un tiempo razonable.
+		\item Una mal arquitectura del algoritmo puede llevar a una convergencia prematura, lo que significa una solución errónea y pérdida de tiempo  
+		computacional.
+		\item El rendimiento de cualquier algoritmo metaheurístico es demasiado sensible a la configuración de él.
+		\item Puede ser computacionalmente costoso, dado que requiere de un gran número de iteraciones.
+	\end{enumerate}
+
+	Por lo tanto, se requiere un análisis previo del tipo de algoritmo a usar y el problema que se pretende resolver \citep{aribowo2026conceptual}, dado que
+	por el teorema \textit{``No Free Lunch''}, mencionado por \citet{almufti2022lion}, no se puede asumir que un algoritmo metaheurístico tenga mejor 
+	rendimiento que otro para un problema en particular; se requiere de una valoración del tipo de naturaleza del problema y probar distintos
+	algoritmos metaheurísticos para encontrar el que mejor se adapte al problema.\\
+
+	\citet{almufti2022lion} y \citet{agrawal2021metaheuristic} clasifican los algoritmos metaheurísticos en cuatro grandes categorías; en el
+	diagrama de la figura \ref{fig:metaheuristic-classification} se puede observa cómo se distribuyen los algoritmos en diferentes
+	fuentes de inspiración.
+
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/diagram_MA_Classification_spanish.pdf}
+      \caption[Clasificación de algoritmos metaheurísticos]{Clasificación de algoritmos metaheurísticos \citep{almufti2022lion,agrawal2021metaheuristic}}
+    \label{fig:metaheuristic-classification}
+  \end{figure}
+
+
+
+\begin{itemize}
+	\item Algoritmos Evolutivos: La teoría de la evolución de Darwin menciona que los organismos más aptos pueden sobrevivir 
+		y reproducirse, mientras que los organismos menos débiles desaparecen \citep{garg2010evolutionary}.
+
+	\item Procesos F\'isicos: Las reglas de la naturaleza y la física se usan como punto de partida para la resolución de 
+		problemas, donde la gravedad, temperatura, la radiación, etc., son usados como inspiración \citep{agrawal2021metaheuristic}.
+	
+
+	\item Inteligencia de Enjambre: Se basa en la naturaleza y el comportamiento de los animales, donde imita la forma de actuar 
+		y sobrevivir de ellos, para lograr la supervivencia de la especie; algunos ejemplos suele ser las hormigas, lobos, abejas, etc. \citep{almufti2022lion}.
+
+	\item Comportamiento Humano: La forma en como se comporta el ser humano a través de la sociedad sirve como fuente para diseñar
+		algoritmos capaces de resolver problemas complejos \citep{agrawal2021metaheuristic}.
+\end{itemize}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection*{Conceptos básicos}
+
+	Para~\citet{blum2008hybrid}, la base de un problema de optimización $\mathcal{P}$ contiene tres elementos principales, los
+	cuales son:
+
+	\begin{itemize}
+		\item $\mathcal{S}$: \textbf{Espacio de soluciones posibles}: Supone un espacio finito donde viven las factibles soluciones 
+		del problema, tomando variables discretas o continuas
+
+		\item $f$: \textbf{Función objetivo}: Permite evaluar la calidad de una solución:
+
+			\begin{equation}
+				f : S \to \mathbb{R}^+
+			\end{equation}
+
+			Sea $\mathbb{R}^+$ el conjunto de los números reales positivos
+
+
+		\item $\Omega$: \textbf{Conjunto de restricciones}: Representa el conjunto de restricciones que limitan el espacio de soluciones 
+		posibles, donde $\Omega$ es un subconjunto de $S$ y se representa como:
+
+			\begin{equation}
+				\Omega \subseteq S
+			\end{equation}
+	\end{itemize}
+
+	El objetivo de tener una solución $s \in \mathcal{S}$ es maximizar o minimizar la función objetivo $f(s)$, tal que:
+
+	\begin{itemize}
+		\item Maximizar: 
+		\begin{equation}
+			f(s) \geq f(s') \text{ para todo } s' \in \mathcal{S}
+		\end{equation}
+
+		\item Minimizar: 
+		\begin{equation}
+			f(s) \leq f(s') \text{ para todo } s' \in \mathcal{S}
+		\end{equation}
+	\end{itemize}
+
+	En algunas ocasiones, el problema a optimizar puede resultar más complejo y requiere diferentes funciones objetivo al mismo tiempo,
+	llamándose un problema de \textit{``Optimización multiobjetivo''}.
+	
+	En la vida real se encuentras distintos problemas multiobjetivo, un ejemplo básico resulta en
+	en la ruta del trabajo a la casa, donde se busca minimizar el tiempo de viaje, maximizar la eficiencia de combustible y minimizando la cantidad de 
+	tráfico, donde cada objetivo puede entrar en conflicto con otro, haciendo mejor un objetivo pero otro resulta peor; por lo tanto, se requiere un
+	compromiso entre los objetivos, lo que se conoce como \textit{``Frente de Pareto''}~\citep{yang2010introduction}. \\
+
+	Dado una función objetivo o multiobjetivo, se puede caer en la trampa de encontrar soluciones falsas o locales, ya que una función puede contener múltiples 
+	máximos y mínimos locales, haciendo que el algoritmo se atasque en un óptimo local impidiendo que converga en el máximo o mínimo global. 
+	
+	
+
+	\citet{ge2026optimization}, en la figura \ref{fig_ch2:paisaje_optimizacion}, ejemplifica una función, $F(\theta_1, \theta_2)$, de paisaje con diferentes trampas locales,
+	lo cual, el algoritmo puede caer en un óptimo local, impidiendo que el algoritmo encuentre el óptimo global; por lo tanto, se requiere un algoritmo robusto,
+	eficiente y capaz de salir de trampas locales para encontrar la mejor solución posible.
+
+
+	\begin{figure}[htbp]
+		\centering
+			\includegraphics[width=\linewidth]{figures/optimization_landscape_spanish.png}
+		\caption[Paisaje de optimización con máximos y mínimos locales y globales.]{Paisaje de optimización con máximos y mínimos locales y globales. \citep{ge2026optimization}}
+		\label{fig_ch2:paisaje_optimizacion}
+	\end{figure}
+
+
+
+	De forma similar, \citet{Ovidiu2023} menciona que los problemas de la vida diaria solo se puede conocer muy pocos parámetros dado que diversos factores externos
+	siempre influyen en el resultado final; por lo tanto, se requiere un algoritmo capaz de adaptarse a los cambios y encontrar la mejor solución posible. El ejemplo previo de
+	la ruta del trabajo a la casa puede verse afectado por el clima, algún accidente de tránsito, etc. Estos parámetros afectan severamente la solución. El nombre que recibe
+	estos problemas es \textit{``Problemas de optimización estocásticos''}, donde la solución óptima puede cambiar con el tiempo o los cambios en los parámetros.\\
+
+
+	
+	\citet{yang2010introduction} propone una taxonomía de problemas de optimización, la cual se puede observar en la figura \ref{fig_ch2:taxonomia}, donde se puede clasificar 
+	un cierto problema de optimización en base a seis factores principales, los cuales son: \textit{Objetivo}, \textit{Restricción}, \textit{Paisaje}, \textit{Función}, 
+	\textit{Tipo de variable} y \textit{Determinismo}. Por lo tanto, la imagen de la figura \ref{fig_ch2:taxonomia} se obeservan estos factores y sus subfactores,
+	los cuales permiten clasificar un problema de optimización en base a sus características.\\ 
+
+
+  
+
+
+
+	\begin{figure}[htbp]
+		\centering
+		\resizebox{0.95\columnwidth}{!}{$\displaystyle 
+			\text{\textbf{Optimización}} 
+			\left\{
+				\begin{array}{l}
+					\textbf{Objetivo} \left\{
+					\begin{array}{l}
+						\text{Un objetivo} \\
+						\text{Múltiples objetivos}
+					\end{array}
+					\right. \\[5ex]
+					\textbf{Restricción} \left\{
+					\begin{array}{l}
+						\text{Sin restricciones} \\
+						\text{Con restricciones}
+					\end{array}
+					\right. \\[5ex]
+					\textbf{Paisaje} \left\{
+					\begin{array}{l}
+						\text{Unimodal} \\
+						\text{Multimodal}
+					\end{array}
+					\right. \\[5ex]
+					\textbf{Función} \left\{
+					\begin{array}{l}
+						\text{Lineal} \\
+						\text{No lineal} \\
+						\text{Cuadrática}
+					\end{array}
+					\right. \\[5ex]
+					\textbf{Tipo de variable} \left\{
+					\begin{array}{l}
+						\text{Discreta} \\
+						\text{Continua} \\
+						\text{Mixta}
+					\end{array}
+					\right. \\[5ex]
+					\textbf{Determinismo} \left\{
+					\begin{array}{l}
+						\text{Determinístico} \\
+						\text{Estocástico}
+					\end{array}
+				\right.
+				\end{array}
+			\right.
+			$}
+
+		\caption[Taxonomía de problemas de optimización]{Taxonomía de problemas de optimización  \citep{yang2010introduction}}
+		\label{fig_ch2:taxonomia}
+	\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+\subsection*{Algoritmo Genético (GA)}
+	\label{sec:AlgoritmoGenetico}
+
+
+	La idea base de un algoritmo genético es la adaptación de un ser vivo en su entorno, que Charles Darwin introdujo 
+	en su libro \textit{``El origen de las especies''} en 1859, donde menciona que los organismos más aptos sobreviven
+	y se reproducen, mientras que los organismos menos aptos se extinguen \citep{darwin1859origin}. 
+
+	Esta idea fue clave para \citet{holland1975adaptation} y con ayuda de sus estudiantes y colegas de la Universidad de
+	Michigan (MIT), introdujeron el concepto de algoritmos genéticos como una novedosa forma de resolver problemas basándose 
+	en los principios de la evolución y la selección natural.
+
+
+	\citet{siew2017crossover} y \citet{ma2026review} establecen que las generaciones de soluciones deben de seguir 
+	un proceso para garantizar una solución global en lugar de estancarse en una solución local, el cual, diversos operadores
+	deben de ser aplicados a la población de soluciones para cada generación, los cuales son:
+
+	\begin{itemize}
+		\item Selección: Se asigna una probabilidad dependiendo de la función objetivo para cada individuo, donde los 
+			individuos con mejor puntaje se consideran como padres y los de peor puntaje se descartan.
+		\item Cruza: Agrupa distintos segmentos de los genes de los padres para generar un nuevo descendiente,
+			que buscará alcanzar una mejor solución global.
+		\item Mutación: Se realiza una pequeña alteración aleatoria hacia los genes del descendiente para ampliar la diversidad de la población
+			para evitar alcanzar una posible solución local y tratando que con la diversidad de genes se pueda encontrar una
+			solución global.
+	\end{itemize}
+
+	La figura \ref{fig:FlowChart_GA} muestra un diagrama de flujo del algoritmo genético. Se
+	puede observar cómo, a partir de una población inicial, se evalúa cada individuo del colectivo y se aplica
+	la función objetivo para determinar la aptitud de cada sujeto; en seguida se evalúa la condición de paro, donde
+	puede cumplir cierta cantidad de generaciones o alcanzar un puntaje óptimo; si no se cumple la condición, se realiza
+	los operadores de selección, cruza y mutación para generar nuevas poblaciones hasta que la condición de paro se 
+	cumpla.
+
+
+
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.8\linewidth]{figures/FlowChart_GA_spanish.pdf}
+      \caption[Diagrama de flujo de un algoritmo genético]{Diagrama de flujo de un algoritmo genético \citep{garg2010evolutionary}}
+    \label{fig:FlowChart_GA}
+  \end{figure}
+
+
+
+
+
+El pseudocódigo \ref{alg:continuous_ga} muestra la implementación del 
+diagrama de flujo del algoritmo genético \ref{fig:FlowChart_GA},
+donde se conserva el mejor individuo de cada
+generación y se registra la mejor solución encontrada entre todas las generaciones.
+
+\begin{algorithm}[tbhp]
+  \caption{Pseudocódigo del algoritmo genético \cite{garg2010evolutionary}}
+  \label{alg:continuous_ga}
+  \begin{algorithmic}[1]
+    \Require Función objetivo $f$, límites, tamaño de población $N$,
+      generaciones $G$, tasas $p_c$, $p_m$, escala de mutación $\sigma$
+    \Ensure Mejor posición y aptitud encontradas
+    \State Inicializar $N$ posiciones uniformemente dentro de los límites
+    \State Evaluar la población inicial
+    \For{$g = 1$ a $G$}
+      \State Identificar el mejor individuo de la población
+      \State Actualizar la mejor solución encontrada y su historial
+      \If{$g < G$}
+        \State Copiar el mejor individuo en la siguiente población
+        \While{la siguiente población tenga menos de $N$ individuos}
+          \State Seleccionar dos padres mediante torneos de tamaño 3
+          \If{ocurre cruza con probabilidad $p_c$}
+            \State Interpolar entre los padres de forma independiente por dimensión
+          \Else
+            \State Copiar el primer padre
+          \EndIf
+          \State Mutar cada dimensión con probabilidad $p_m$ usando
+            ruido gaussiano escalado por $\sigma$ y su rango
+          \State Ajustar el descendiente a los límites y agregarlo a la población
+        \EndWhile
+        \State Reemplazar y evaluar la población
+      \EndIf
+    \EndFor
+    \State \Return la mejor posición y aptitud encontradas
+  \end{algorithmic}
+\end{algorithm}
+
+
+
+
+
+
+
+\section*{Configuración experimental}                                                                                                                                                                                                                                                                          
+
+Se realizaron distintos experimento para evaluar el desempeno del algoritmo
+genetico a traves de los distintos problemas de optimizacion discretos y continuo,
+donde 
+
+
+El repositorio de las implementaciones de los algoritmos está disponible en
+\cite{gomez2026metaheuristics}.

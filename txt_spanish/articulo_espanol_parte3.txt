@@ -1,0 +1,141 @@
+Por lo tanto, se cumple la restricción de capacidad y proporciona un beneficio
+total de:
+
+Sin embargo, en otro caso de la combinatoria donde se seleccionan los objetos 2 y 3, que
+se representa mediante la tabla.
+
+El peso total de los objetos 2 y 3 es:
+
+Teniendo que los objetos 2 y 3 superan el peso máximo que puede aguantar la mochila, por lo tanto,
+esta solución se desecha ya que no satisface la restricción impuesta.
+
+Variantes del problema de la mochila
+
+y presentan que el problema de la mochila
+se ha usado como base en distintas aplicaciones como son el empaquetado de productos,
+presupuestos y asignacion de recursos, selección de actividades en proyectos, etc.,
+debido a todas la aplicaciones que se puede usar el problema de la mochila, se han
+desarrollado y adaptado distintas variantes del problema; una de ellas
+es el "Problema de la mochila cuadrática (QKP)".
+
+El QKP considera una importancia adicional al seleccionar dos objetos
+conjuntamente, es decir, depende de la interacción entre objetos. Matemáticamente,
+no es una suma de valores individuales, sino que incluye términos
+cuadráticos de la forma, donde p_ij representa el
+beneficio extra si se selecciona los objetos i y j conjuntamente, donde
+el objetivo es maximizar la importancia total sin exceder la capacidad máxima de la mochila.
+
+formula el QKP de la forma de la ecuación:
+
+Sujeto a la restricción de la ecuación:
+
+Donde p_i es el beneficio individual del objeto i y
+p_ij es el beneficio (o penalización) de seleccionar los
+objetos i y j de forma conjunta.
+
+Complejidad computacional
+
+Para, los problemas KP01 y QKP son problemas NP-Hard
+ya que no se conoce algún algoritmos capaz de resolverlos en tiempo polinomial,
+además que depende del número de objetos que se vayan a probar, para el ejemplo
+de la tabla, donde hay 3 objetos posibles,
+la cantidad de combinaciones posibles son. Otro ejemplo son
+objetos, donde la cantidad de combinaciones es.
+
+Si se escala a n objetos,
+la cantidad de combinaciones posibles será,
+lo que crece exponencialmente y hace que la resolución
+sea computacionalmente costosa o imposible de probar todos los casos posibles.
+
+Problema de la función de Rastrigin
+
+propone una función no convexa, no lineal y multimodal, siendo n dimensional denotada
+en la ecuación:
+
+Donde:
+
+- es la función objetivo a minimizar
+
+- es un vector de variables
+
+- A es una constante, usualmente, denotando la amplitud de oscilación
+
+- n es la dimensión del vector x
+
+- es el espacio de búsqueda, comúnmente usado.
+
+- El mínimo global está en con un valor de
+
+La función de Rastrigin es usada muy a menudo para evaluar el rendimiento de algoritmos de optimización,
+dado por su complejidad de tener numerosos minimos locales los cuales, pueden confundir al
+algoritmo con el minimo global.
+La forma en como se crean los numerosos minimos locales se debe al termino
+el cual esta produciendo diferente oscilaciones periódicas con amplitud A
+dentro del espacio de búsqueda.
+
+Por lo tanto, la función de Rastrigin representa un gran reto para saber si un algoritmo es capaz
+de identificar mínimos locales y no caer en ellos, para así poder encontrar el mínimo global.
+
+Representación en una y dos dimensiones
+
+La ecuación se puede simplificar para una dimensión y dos dimensiones,, como se observa
+en las ecuaciones y y las figuras
+y, respectivamente.
+
+Para el caso de una dimensión, el mínimo global se encuentra en y;
+la figura representa la oscilación de la función de Rastrigin,
+donde se confirma que alrededor del mínimo global existen diferentes mínimos locales con separación
+de un ciclo de la función coseno de la ecuación.
+
+Siendo dos dimensiones, el mínimo global se ubica en y,
+del lado derecho de la figura muestra la
+superficie tridimensional de la función de Rastrigin donde se aprecia la forma no convexa de la función y
+la cantidad de mínimos locales que pueden generarse, mientras que el lado izquierdo de la
+figura representa las curvas de nivel, donde el punto
+ilustra el mínimo global; de forma similar, alrededor de este, se puede observar la separación entre
+el mínimo global y los mínimos locales con la separación de un ciclo del coseno de la
+ecuación.
+
+Análisis del mínimo global
+
+Debido a la naturaleza de la función de Rastrigin, es posible calcular de forma analítica
+el mínimo global de la función, únicamente usando la primer y segunda derivada.
+
+define un punto a como "punto crítico" de una
+función si:
+
+o similarmente a
+
+Por consiguiente, la primer derivada parcial de la función
+respecto al conjunto de variables de es:
+
+Para encontrar el punto crítico, se puede resolver:
+
+Dado que, la ecuación se satisface para,
+obteniendo que el punto crítico se encuentra en.
+
+clasifica un punto crítico con ayuda de la segunda derivada,
+que es usada por la "matriz Hessiana", la cual es una matriz cuadrada de segundo orden;
+para el caso de dos variable, se denota por:
+
+Si se expande a n dimensiones, la matriz Hessiana se denota por la ecuación,
+siendo:
+
+Con ayuda del criterio de la segunda derivada de funciones de varias variables,
+se puede clasificar un punto crítico como un mínimo o un máximo local e inclusive
+un punto de silla.
+
+Si se tiene un punto crítico a de una función f, tal que el determinante
+de la matriz Hessiana es diferente de cero, entonces, en la tabla
+se observan los posibles casos de clasificación de un
+punto crítico.
+
+Por lo tanto, las derivadas que contiene la matriz Hessiana de la ecuación son:
+
+Quedando la matriz Hessiana de la ecuación:
+
+Evaluando en el punto crítico de, se genera:
+
+Aplicando el determinante a la matriz Hessiana, queda de la forma:
+
+Se tiene que; por lo tanto:

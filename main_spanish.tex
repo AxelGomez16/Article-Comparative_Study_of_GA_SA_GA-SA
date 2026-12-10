@@ -1,0 +1,64 @@
+\documentclass[times, twoside]{style/axelgomez-article}
+
+\babelprovide[import,main]{spanish}
+\usepackage{graphicx}
+\usepackage{pgf}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\providecommand{\mathdefault}[1]{#1}
+\usepackage[disable]{todonotes}
+
+\graphicspath{{figures/}}
+\journalname{Preprint}
+\leadauthor{Gomez}
+\renewcommand\Authand{ y }
+\renewcommand\Authands{ y }
+
+\floatname{algorithm}{Algoritmo}
+\algrenewcommand\algorithmicrequire{\textbf{Entrada:}}
+\algrenewcommand\algorithmicensure{\textbf{Salida:}}
+\algrenewcommand\algorithmicfor{\textbf{para}}
+\algrenewcommand\algorithmicdo{\textbf{hacer}}
+\algrenewcommand\algorithmicend{\textbf{fin}}
+\algrenewcommand\algorithmicif{\textbf{si}}
+\algrenewcommand\algorithmicthen{\textbf{entonces}}
+\algrenewcommand\algorithmicelse{\textbf{si no}}
+\algrenewcommand\algorithmicwhile{\textbf{mientras}}
+\algrenewcommand\algorithmicreturn{\textbf{devolver}}
+\renewcommand{\corrauthor}{%
+  \noindent\ifbfabstract\Affilfont\bfseries\else\footnotesize\fi Correspondencia:\itshape}
+
+\begin{document}
+
+\title{Estudio comparativo del algoritmo genético en problemas de optimización discretos y continuos}
+\shorttitle{Estudio comparativo de metaheurística para problemas discretos y continuos}
+\author[1,\Letter]{Axel Gomez}
+% \author[2]{Fidel González Gutiérrez}
+% \author[3]{Arturo González Gutiérrez}
+\affil[1]{Universidad Autónoma de Querétaro, Departamento de Ciencias de la Computación, México}
+
+\maketitle
+
+\input{sections_spanish/abstract}
+
+\begin{keywords}
+Metaheurísticas | Optimización | Algoritmos genéticos
+\end{keywords}
+
+\begin{corrauthor}
+axel.gomez\at gmail.com
+\end{corrauthor}
+
+\input{sections_spanish/introduction}
+\input{sections_spanish/methods}
+\input{sections_spanish/results}
+\input{sections_spanish/discussion}
+\input{sections_spanish/conclusions}
+
+\clearpage
+\section*{Bibliografía}
+\bibliography{bib/references,sections_spanish/references_extra}
+
+\onecolumn
+\newpage
+\end{document}

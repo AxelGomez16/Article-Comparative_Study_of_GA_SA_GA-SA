@@ -1,0 +1,151 @@
+A Comparative Study of Genetic Algorithms, Simulated Annealing,
+and their Hybridization on Discrete and Continuous Optimization Problems
+
+.
+
+Introduction
+
+In real world exists several problems which can not be solved by exact methods
+due to restrictions or constraints, such as time, money, resources,
+complexity and etc. These problems can be found in almost
+all fields namely engineering, economics, networking, and medical applications
+therefor they need to be handled very carefully to get the best and most efficient solution.
+As well, it depends on the type of the problem to be solved considering that some of them need to be
+maximized or minimized.
+
+For this reason, Metaheuristics Algoritms (MA) were introduced to solve different range of
+problems, particularly non-linear, non-convex, discontinuous, high-dimensional, combinatorial problems
+and whatever problem which can be catagorized as non-deterministic polynomial-time (NP-Hard).
+
+Every year, numerous MA are developed and inspired by Evolutionary Algorithms (EA), Physical Processes (PP),
+Swarm Intelligence (SI) and Human Behavior (HB),
+However, the most popular and studied MA are Genetic Algorithms (GA) and Simulated Annealing (SA). GA is ispired by
+the adaptation of a living organism in its environment, meanwhile the organisms more adapted would surive
+and reproduce, concurrently the less adapted would extinct, this idea was proposed by Charles Darwin in his book
+"The origin of Species" in 1859. On the other hand, SA is ispired by...
+
+Therefor this article presents the methodology of GA, SA and GA + SA, a description of the proposed problems,
+the experimental configuration, analysis of the results and finally the conclusions.
+
+Benchmark Problems
+
+Following the taxonomy of, this research focuses
+on problems with discrete and continuous variables.
+To evaluate the performance of GA, SA, GA + SA, suggests a set of
+problems to test out under different conditions and determine if the performance and efficienct
+is acceptable. Three problems were selected to evaluate discrete and continuous
+optimization:
+
+- Discrete (Combinatorial): Traveling Salesman Problem (TSP)
+and Quadratic Knapsack Problem (QKP)
+
+- Continuous: Rastrigin function problem
+
+Although TSP and QKP are both discrete, they represent different combinatorial
+structures: TSP requires ordering cities in a route, whereas QKP requires
+selecting objects subject to a capacity constraint and considering interactions
+between objects. The Rastrigin function complements them as a continuous problem.
+
+The TSP is used to measure the exploration and exploitation of the algorithms.
+Its solution space can have many local optima and different constraints.
+It is also widely studied, so the results can be compared with those reported
+in the literature. The QKP uses binary variables
+to select objects and considers both a capacity limit and the interactions
+between pairs of objects. The Rastrigin function is
+continuous and multimodal, and it can be used to see if the algorithms can
+escape local optima while looking for the global optimum. Each problem is tested with GA, SA, and GA + SA
+to compare their performance.
+
+TSP
+
+The Traveling Salesman Problem (TSP) is a combinatorial optimization problem
+widely used in the literature and classified as NP-hard.
+The TSP consists of a salesman who needs to visit a number of cities n
+exactly once, starting from an initial city and returning to it at the end
+of the route, while minimizing the total travel distance.
+
+Mathematically, the problem can be modeled as a complete graph,
+where is the set of cities (vertices) and E
+is the set of edges between the cities. Each edge (i, j) in E has a
+non-negative weight d_ij, which represents the distance or travel
+time between city i and city j.
+
+Figure shows an example of a complete graph with
+weights that represent the distances between cities with the goal of
+finding the Hamiltonian cycle, define it as
+a cycle that visits each vertex exactly once and returns to the origin vertex.
+If a graph contains with this Hamiltonian cycle then it is called as a
+Hamiltonian graph. If the graph is directed, then the direction of
+edges must be considered when finding the Hamiltonian cycle.
+
+formulates the TSP using binary variables:
+
+Where:
+
+- x_ij is a binary variable that indicates if the route goes
+from city i to city j.
+
+- for all i, j in V
+
+Let as the set of cities, where n is the number
+of cities, this the objective function can be formulated as:
+
+The degree constraints ensure that the salesman leaves each city i
+exactly once and arrives at each city j exactly once:
+
+These constraints allow the formation of subtours, which are closed routes
+that contain only a subset of the cities but the subtours are not allowed
+due to the salesman has to visit all the cities or vertices.
+To prevent this behavior an additional contraint need to be added.
+
+If S is a subset of cities S subset of V, and |S|
+is the number of cities which are in S, then the new constraint can
+be called as the subtour elimination constraint and can be represented as:
+
+The sum of x_ij represents the number of connections between cities
+in S and the subtour elimination constraint limit the number of connections
+to |S|-1.
+
+A closed cycle that contains all cities in S needs |S| connections.
+For, which excludes, the constraint
+allows at most |S|-1 connections, so it prevents a subtour in S.
+
+Figure shows two subtours: the blue route
+A -> B -> A and the orange route
+C -> D -> E -> C.
+
+For the blue route, has two cities and two internal
+connections, A -> B and B -> A. Therefore,
+
+This violates the subtour elimination constraint, so this route is not
+allowed.
+
+TSP variants
+
+The TSP is used in route planning, transport logistics, and circuit board
+design. These applications have led to different TSP variants:
+
+- Symmetric TSP (STSP): the distance between cities i and j
+is the same in both directions,.
+
+- Asymmetric TSP (ATSP): the distance can be different in each
+direction,.
+
+- Multiple TSP (MTSP): several agents visit a set of cities,
+optimizing the total route or each agent's route.
+
+- Generalized TSP (GTSP): cities are placed in groups, and the goal
+is to visit one city from each group while optimizing the total route.
+
+Computational complexity and solution methods
+
+The TSP is NP-hard. No polynomial-time algorithm is known that solves all
+cases, and the number of possible routes grows when cities are added.
+For a complete graph with n cities and a fixed starting city, the
+number of Hamiltonian cycles N(n) is:
+
+For, the number of possible routes is:
+
+Checking every route one by one is therefore not practical for large cases.
+
+Different methods can be used to solve the TSP:

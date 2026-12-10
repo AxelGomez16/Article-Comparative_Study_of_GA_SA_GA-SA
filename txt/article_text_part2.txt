@@ -1,0 +1,191 @@
+- Exact algorithms search for the optimal solution, but
+their execution time can grow exponentially. Examples include brute force,
+dynamic programming, and integer linear programming.
+
+- Heuristic and metaheuristic algorithms do not guarantee
+a global optimum, but can find a good solution in a reasonable time.
+Examples include nearest neighbor, insertion, GA, SA, and particle
+swarm optimization.
+
+- Hybrid metaheuristics combine parts of different
+metaheuristic algorithms to balance solution quality, execution time,
+and computational cost. One example is the
+combination of GA and SA.
+
+Quadratic Knapsack Problem
+
+The 0-1 Knapsack Problem (KP01) is a classic problem in combinatorial
+optimization. It is widely studied because of its complexity and is
+NP-hard. No polynomial-time algorithm is known that solves every case.
+
+The 0-1 Knapsack Problem consists of a knapsack with limited capacity and
+a set of objects, where each object has a profit and a weight. The problem
+focuses on selecting a subset of objects that maximizes the total profit
+without exceeding the maximum weight that the knapsack can hold.
+
+The problem can be modeled with a set of objects,
+where n is the number of available objects. Each object i in N
+has a weight w_i and a profit p_i, while C represents the
+maximum capacity of the knapsack. A binary variable indicates whether an
+object is selected:
+
+The variables of the 0-1 knapsack model are:
+
+- x_i: binary variable for object i.
+
+- p_i: profit of object i.
+
+- w_i: weight of object i.
+
+- i in N: an available object.
+
+- C: maximum capacity of the knapsack.
+
+The binary variables indicate whether each object is selected. The 0-1 knapsack objective maximizes total
+profit:
+
+The total weight cannot exceed the knapsack capacity:
+
+For a basic example, consider a knapsack with maximum capacity.
+The goal is to find which objects with the highest profit can be placed
+in the knapsack without exceeding its capacity.
+Table shows one selection of three objects,
+where objects 1 and 2 are selected.
+
+The total weight of the selected objects is:
+
+This meets the capacity constraint and gives a total profit of:
+
+Table shows another selection, where
+objects 2 and 3 are selected.
+
+The total weight of objects 2 and 3 is:
+
+This selection is not allowed because it exceeds the maximum capacity.
+
+The knapsack problem is used in product packing, budgets, resource
+allocation, and the selection of project activities. Different variants
+have been developed for these applications, including the QKP.
+
+The QKP considers an additional profit when two objects are selected
+together; that is, it depends on the interaction between objects.
+Mathematically, the total profit is not only the sum of individual values:
+it also includes quadratic terms of the form p_ij x_i x_j, where
+p_ij represents the extra profit or penalty when objects i and
+j are selected together. The objective is to maximize the total
+profit without exceeding the maximum capacity of the knapsack.
+
+expresses the objective function as:
+
+subject to the capacity constraint:
+
+Here, p_i is the individual profit of object i, and p_ij
+is the profit or penalty for selecting objects i and j together.
+
+Computational complexity
+
+The 0-1 knapsack problem and QKP are NP-hard, and no polynomial-time
+algorithm is known that solves all their cases. With three
+objects there are possible selections. With 100 objects
+there are selections. In general,
+n objects have 2^n possible selections, so checking every case
+becomes computationally costly as n grows.
+
+Rastrigin Function Problem
+
+proposes a non-convex, non-linear, multimodal
+function with n dimensions, shown in Equation.
+
+Where:
+
+- f(x) is the objective function to minimize
+
+- is a vector of variables
+
+- A is a constant, usually, denoting the amplitude of oscillation
+
+- n is the dimension of the vector x
+
+- is the commonly used search space.
+
+- The global minimum is at with a value of
+
+The Rastrigin function is frequently used to evaluate the performance of optimization
+algorithms due to its complexity of having numerous local minima which can be
+confused with the global minimum. The way of how the numerous local minima are created
+is due to the term -Acos(2pi x_i) which is producing different oscillations
+with a static amplitude A within the search space.
+
+The function is a challenge for checking if an algorithm can avoid being
+trapped in local minima and find the global minimum.
+
+One and two dimensions
+
+Equation can be written for one dimension ()
+and two dimensions ():
+
+In one dimension, the global minimum is at, with.
+Figure shows the oscillations and the local minima
+around the global minimum. Their spacing is approximately one cycle of
+the cosine term. The plot uses.
+
+In two dimensions, the global minimum is at, with. Figure shows the 3D surface on
+the left and the contour lines on the right. The plots show the
+non-convex shape, the global minimum, and the local minima around it,
+with approximately one cosine cycle between nearby minima.
+
+Analysis of the global minimum
+
+The minimum can be studied using the first and second derivatives.
+defines a point a as a
+critical point of a function if:
+
+The same condition can be written as:
+
+The first partial derivative of Equation is
+
+Setting each derivative to zero gives
+
+Since, one critical point is.
+
+uses the second derivatives to classify
+a critical point. These derivatives form the square Hessian matrix.
+For two variables it is:
+
+For n variables, the Hessian is:
+
+The second derivative test for functions of several variables can
+classify a critical point as a local minimum, a local maximum, or a
+saddle point. In two dimensions, the test gives the cases in
+Table.
+
+For the Rastrigin function, the mixed partial derivatives are zero:
+
+The diagonal entries of the Hessian are
+
+Thus H(a) is:
+
+At the critical point:
+
+The determinant of the Hessian is:
+
+For the usual value,. Therefore:
+
+The second partial derivative at the critical point is:
+
+The Hessian is positive definite, so the origin is a local minimum.
+It is also a global minimum: for, each term
+x_i^2+A[1-cos(2pi x_i)] is non-negative, and all terms are zero
+at the origin. Therefore.
+
+Metaheuristic Algorithms
+
+The main difference between Classic Algorithms (CA) and Metaheuristic Algorithms (MA)
+can be pointed out in quality solution, due to the CA can find an exact and optimal solution,
+meanwhile the MA can find an approximate and acceptable solution.
+
+The results of the set of problems presented in the previous section are following these
+four criteria:
+
+- It does not guarantee the optimal solution, however it would find an acceptable
+solution and nearly optimal solution in a reasonable time.

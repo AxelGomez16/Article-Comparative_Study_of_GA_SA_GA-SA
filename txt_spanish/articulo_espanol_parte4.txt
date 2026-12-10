@@ -1,0 +1,95 @@
+La segunda derivada parcial respecto a x_i en el punto crítico es:
+
+Siguiendo la clasificación de la tabla,
+las ecuaciones y
+ayudan a establecer que el punto crítico es un mínimo local; sin embargo,
+dado que cada dimensión tiene su propio mínimo local, entonces se concluye que el punto crítico
+es el mínimo global de la función de Rastrigin.
+
+Algoritmos Metaheurísticos
+
+El término "Metaheurística" se puede ver como una conjunto de palabras, donde "Meta" significa "Más allá" y "Heurística"
+significa "Método de resolución de problemas"; por lo tanto, una metaheurística es un método de resolución de problemas que va más allá de los métodos tradicionales
+a prueba y error.
+
+Estos algoritmos sirven para resolver problemas muy complicados, particularmente problemas no lineales, no convexos, discontinuos, alta dimensionalidad,
+problemas de combinatoria y cualquier problema que se catalogue como "NP-Hard", que la traducción se entiende como problemas difíciles
+"No deterministas - Polinómicos", donde la solución no se encuentra dentro de un tiempo polinómico razonable.
+
+La principal diferencia entre un algoritmos tradicional y un algoritmo metaheurísticos se centra en la calidad de la solución, dado que
+un algoritmo tradicional puede encontrar una solución exacta y óptima, mientras que un algoritmo metaheurísticos encuentra una solución aproximada
+y aceptable.
+
+Al momento de resolver un problema con un algoritmo metaheurístico se tiene que tomar en cuenta los siguientes factores:
+
+- No se garantiza que se obtenga un solución óptima, pero sí se obtiene una solución aceptable, cercana a la óptima
+en un tiempo razonable.
+
+- Una mal arquitectura del algoritmo puede llevar a una convergencia prematura, lo que significa una solución errónea y pérdida de tiempo
+computacional.
+
+- El rendimiento de cualquier algoritmo metaheurístico es demasiado sensible a la configuración de él.
+
+- Puede ser computacionalmente costoso, dado que requiere de un gran número de iteraciones.
+
+Por lo tanto, se requiere un análisis previo del tipo de algoritmo a usar y el problema que se pretende resolver, dado que
+por el teorema "No Free Lunch", mencionado por, no se puede asumir que un algoritmo metaheurístico tenga mejor
+rendimiento que otro para un problema en particular; se requiere de una valoración del tipo de naturaleza del problema y probar distintos
+algoritmos metaheurísticos para encontrar el que mejor se adapte al problema.
+
+y clasifican los algoritmos metaheurísticos en cuatro grandes categorías; en el
+diagrama de la figura se puede observa cómo se distribuyen los algoritmos en diferentes
+fuentes de inspiración.
+
+- Algoritmos Evolutivos: La teoría de la evolución de Darwin menciona que los organismos más aptos pueden sobrevivir
+y reproducirse, mientras que los organismos menos débiles desaparecen.
+
+- Procesos Físicos: Las reglas de la naturaleza y la física se usan como punto de partida para la resolución de
+problemas, donde la gravedad, temperatura, la radiación, etc., son usados como inspiración.
+
+- Inteligencia de Enjambre: Se basa en la naturaleza y el comportamiento de los animales, donde imita la forma de actuar
+y sobrevivir de ellos, para lograr la supervivencia de la especie; algunos ejemplos suele ser las hormigas, lobos, abejas, etc..
+
+- Comportamiento Humano: La forma en como se comporta el ser humano a través de la sociedad sirve como fuente para diseñar
+algoritmos capaces de resolver problemas complejos.
+
+Conceptos básicos
+
+Para, la base de un problema de optimización P contiene tres elementos principales, los
+cuales son:
+
+- S: Espacio de soluciones posibles: Supone un espacio finito donde viven las factibles soluciones
+del problema, tomando variables discretas o continuas
+
+- f: Función objetivo: Permite evaluar la calidad de una solución:
+
+Sea el conjunto de los números reales positivos
+
+-: Conjunto de restricciones: Representa el conjunto de restricciones que limitan el espacio de soluciones
+posibles, donde es un subconjunto de S y se representa como:
+
+El objetivo de tener una solución es maximizar o minimizar la función objetivo, tal que:
+
+- Maximizar:
+
+- Minimizar:
+
+En algunas ocasiones, el problema a optimizar puede resultar más complejo y requiere diferentes funciones objetivo al mismo tiempo,
+llamándose un problema de "Optimización multiobjetivo".
+
+En la vida real se encuentras distintos problemas multiobjetivo, un ejemplo básico resulta en
+en la ruta del trabajo a la casa, donde se busca minimizar el tiempo de viaje, maximizar la eficiencia de combustible y minimizando la cantidad de
+tráfico, donde cada objetivo puede entrar en conflicto con otro, haciendo mejor un objetivo pero otro resulta peor; por lo tanto, se requiere un
+compromiso entre los objetivos, lo que se conoce como "Frente de Pareto".
+
+Dado una función objetivo o multiobjetivo, se puede caer en la trampa de encontrar soluciones falsas o locales, ya que una función puede contener múltiples
+máximos y mínimos locales, haciendo que el algoritmo se atasque en un óptimo local impidiendo que converga en el máximo o mínimo global.
+
+, en la figura, ejemplifica una función,, de paisaje con diferentes trampas locales,
+lo cual, el algoritmo puede caer en un óptimo local, impidiendo que el algoritmo encuentre el óptimo global; por lo tanto, se requiere un algoritmo robusto,
+eficiente y capaz de salir de trampas locales para encontrar la mejor solución posible.
+
+De forma similar, menciona que los problemas de la vida diaria solo se puede conocer muy pocos parámetros dado que diversos factores externos
+siempre influyen en el resultado final; por lo tanto, se requiere un algoritmo capaz de adaptarse a los cambios y encontrar la mejor solución posible. El ejemplo previo de
+la ruta del trabajo a la casa puede verse afectado por el clima, algún accidente de tránsito, etc. Estos parámetros afectan severamente la solución. El nombre que recibe
+estos problemas es "Problemas de optimización estocásticos", donde la solución óptima puede cambiar con el tiempo o los cambios en los parámetros.
