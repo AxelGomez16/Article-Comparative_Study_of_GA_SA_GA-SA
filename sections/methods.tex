@@ -16,6 +16,11 @@
   selecting objects subject to a capacity constraint and considering interactions
   between objects. The Rastrigin function complements them as a continuous problem.
 
+
+
+% =================================================================
+
+
   \subsection*{TSP}
     The Traveling Salesman Problem (TSP) is a combinatorial optimization problem
     widely used in the literature and classified as NP-hard \cite{bouketta2026dats}.
@@ -29,6 +34,21 @@
     non-negative weight \(d_{ij}\), which represents the distance or travel
     time between city \(i\) and city \(j\).
 
+    Figure \ref{fig:grafo_tsp} shows an example of a complete graph with
+    weights that represent the distances between cities with the goal of
+    finding the Hamiltonian cycle, \cite{karp1972reducibility} define it as 
+    a cycle that visits each vertex exactly once and returns to the origin vertex.
+    If a graph contains with this Hamiltonian cycle then it is called as a 
+    Hamiltonian graph. If the graph is directed, then the direction of
+    edges must be considered when finding the Hamiltonian cycle.
+    
+    \begin{figure}[htbp]
+      \centering
+      \includegraphics[width=0.9\linewidth]{figures/grafo_tsp.drawio.pdf}
+      \caption{Complete graph with weights representing cities and distances. Own work.}
+      \label{fig:grafo_tsp}
+    \end{figure}
+
     \cite{davendra2020tspoverview} formulates the TSP using binary variables:
     \begin{equation}
       x_{ij} =
@@ -39,7 +59,15 @@
       \label{eq:tsp_variable}
     \end{equation}
 
-    The objective function can be formulated as:
+    Where:
+    \begin{itemize}
+      \item $x_{ij}$ is a binary variable that indicates if the route goes
+        from city $i$ to city $j$.
+      \item $\forall i, j \in V$
+    \end{itemize}
+
+    Let \(V = \{1, 2, \ldots, n\}\) as the set of cities, where \(n\) is the number
+    of cities, this the objective function can be formulated as:
     \begin{equation}
       \min \sum_{i=1}^{n} \sum_{\substack{j=1 \\ j \neq i}}^{n} d_{ij} x_{ij}
       \label{eq:tsp_objective}
@@ -74,6 +102,33 @@
     The sum of \(x_{ij}\) represents the number of connections between cities
     in \(S\) and the subtour elimination constraint limit the number of connections
     to \(|S|-1\) \cite{laporte1992tsp}.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% =================================================================
 
   \subsection*{Quadratic Knapsack Problem}
     The 0-1 Knapsack Problem consists of a knapsack with limited capacity and
@@ -229,6 +284,42 @@
     \caption{Flowchart of a Genetic Algorithm \cite{garg2010evolutionary}}
     \label{fig:FlowChart_GA}
   \end{figure}
+
+  Algorithm \ref{alg:continuous_ga} describes the continuous GA implementation
+  used for bounded search spaces. The best individual of each generation is
+  preserved, and the best solution found over all generations is recorded.
+
+  \begin{algorithm}[tbhp]
+    \caption{Pseudocode for the genetic algorithm \cite{garg2010evolutionary}}
+    \label{alg:continuous_ga}
+    \begin{algorithmic}[1]
+      \Require Objective function $f$, bounds, population size $N$,
+        generations $G$, rates $p_c$, $p_m$, mutation scale $\sigma$
+      \Ensure Best position and fitness found
+      \State Initialize $N$ positions uniformly within the bounds
+      \State Evaluate the initial population
+      \For{$g = 1$ to $G$}
+        \State Identify the best individual in the population
+        \State Update the best solution found and its history
+        \If{$g < G$}
+          \State Copy the best individual into the next population
+          \While{the next population has fewer than $N$ individuals}
+            \State Select two parents by tournaments of size 3
+            \If{crossover occurs with probability $p_c$}
+              \State Interpolate between parents independently per dimension
+            \Else
+              \State Copy the first parent
+            \EndIf
+            \State Mutate each dimension with probability $p_m$ using
+              Gaussian noise scaled by $\sigma$ and its range
+            \State Clip the child to the bounds and add it to the population
+          \EndWhile
+          \State Replace and evaluate the population
+        \EndIf
+      \EndFor
+      \State \Return the best position and fitness found
+    \end{algorithmic}
+  \end{algorithm}
 
 
 
