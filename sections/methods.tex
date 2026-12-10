@@ -57,11 +57,14 @@
     \end{equation}
 
     These constraints allow the formation of subtours, which are closed routes
-    that contain only a subset of the cities. Since subtours are not valid
-    routes, an additional constraint is needed to eliminate them.
-    Let \(S\) be a subset of cities such that \(S \subset V\), and let \(|S|\)
-    be the number of cities in \(S\). The subtour elimination constraint is
-    expressed as follows \cite{laporte1992tsp}:
+    that contain only a subset of the cities but the subtours are not allowed 
+    due to the salesman has to visit all the cities or vertices. 
+    To prevent this behavior an additional contraint need to be added.
+    
+    If \(S\) is a subset of cities \(S \subset V\), and \(|S|\)
+    is the number of cities which are in \(S\), then the new constraint can
+    be called as the subtour elimination constraint and can be represented as:
+  
     \begin{equation}
       \sum_{i \in S} \sum_{\substack{j \in S \\ j \neq i}} x_{ij}
       \leq |S| - 1, \quad \forall S \subset V,\; 2 \leq |S| \leq n-1
@@ -69,8 +72,8 @@
     \end{equation}
 
     The sum of \(x_{ij}\) represents the number of connections between cities
-    in \(S\). The constraint limits this number to \(|S|-1\), preventing the
-    formation of a subtour within \(S\).
+    in \(S\) and the subtour elimination constraint limit the number of connections
+    to \(|S|-1\) \cite{laporte1992tsp}.
 
   \subsection*{Quadratic Knapsack Problem}
     The 0-1 Knapsack Problem consists of a knapsack with limited capacity and
@@ -101,7 +104,7 @@
     \(j\) are selected together. The objective is to maximize the total
     profit without exceeding the maximum capacity of the knapsack.
 
-    \cite{galli2025quadratic} formulates the objective function as:
+    \cite{galli2025quadratic} expresses the objective function as:
     \begin{equation}
       \max \sum_{i=1}^{n} p_i x_i
       + \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} p_{ij} x_i x_j
@@ -137,15 +140,10 @@
     \end{itemize}
 
     The Rastrigin function is frequently used to evaluate the performance of optimization
-    algorithms due to its complexity. The quadratic term $x_i^2$ creates a global minimum,
-    while the term $-A\cos(2\pi x_i)$ introduces periodic oscillations with amplitude $A$.
-    When combined with the quadratic term, these produce approximately $10^n$ local minima,
-    determined by the oscillation frequency of the $\cos(2\pi x_i)$ term and the 
-    search space \cite{omeradzic2022progress}.
-
-    Consequently, the Rastrigin function poses a significant challenge in determining 
-    whether an algorithm can identify local minima without becoming trapped in them, 
-    thereby enabling it to locate the global minimum \cite{benhamou2019bcma}.
+    algorithms due to its complexity of having numerous local minima which can be 
+    confused with the global minimum. The way of how the numerous local minima are created
+    is due to the term $-A\cos(2\pi x_i)$ which is producing different oscillations 
+    with a static amplitude $A$ within the search space \cite{benhamou2019bcma}.
 
 
 
