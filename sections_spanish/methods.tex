@@ -137,7 +137,7 @@
   una restricción adicional para descartar esos posible subciclos. \\
 
   Si \(S\) es un subconjunto de ciudades, \(S \subset V\) y \(|S|\) es el número de 
-  ciudades en \(S\), entonces la restriccion permite eliminar subciclos y se conoce como restricción de 
+  ciudades en \(S\), entonces la restricción permite eliminar subciclos y se conoce como restricción de 
   eliminación de subciclos y se expresa mediante la ecuación \ref{eq:tsp_subciclos_cap2}:
 
   \begin{equation}
@@ -197,7 +197,7 @@
   y se adapten distintas variantes del TSP; algunas variantes conocidas son:
 
   \begin{itemize}
-    \item TSP simétrico (STSP): La distancia ente la ciudad \(i\) y 
+    \item TSP simétrico (STSP): La distancia entre la ciudad \(i\) y 
       la ciudad \(j\) es la misma en ambos sentidos, es decir, \(d_{ij} = d_{ji}\).
 
     \item TSP asimétrico (ATSP): La distancia entre la ciudad \(i\) y 
@@ -406,7 +406,7 @@
 
   \citet{wilbaut2008survey} y \citet{jin2023small} presentan que el problema de la mochila
   se ha usado como base en distintas aplicaciones como son el empaquetado de productos, 
-  presupuestos y asignacion de recursos, selección de actividades en proyectos, etc., 
+  presupuestos y asignación de recursos, selección de actividades en proyectos, etc., 
   debido a todas la aplicaciones que se puede usar el problema de la mochila, se han
   desarrollado y adaptado distintas variantes del problema; una de ellas
   es el \textit{``Problema de la mochila cuadrática (QKP)''}.\\
@@ -485,10 +485,10 @@
 
 
 	La función de Rastrigin es usada muy a menudo para evaluar el rendimiento de algoritmos de optimización,
-	dado por su complejidad de tener numerosos minimos locales los cuales, pueden confundir al 
-  algoritmo con el minimo global. 
-  La forma en como se crean los numerosos minimos locales se debe al termino $-A\cos(2\pi x_i)$
-  el cual esta produciendo diferente oscilaciones periódicas con amplitud $A$
+	dado por su complejidad de tener numerosos mínimos locales los cuales pueden confundir al 
+  algoritmo con el mínimo global. 
+  La forma en como se crean los numerosos mínimos locales se debe al término $-A\cos(2\pi x_i)$,
+  el cual está produciendo diferente oscilaciones periódicas con amplitud $A$
   dentro del espacio de búsqueda \citep{omeradzic2022progress}.
 
 	Por lo tanto, la función de Rastrigin representa un gran reto para saber si un algoritmo es capaz 
@@ -881,7 +881,7 @@
 	
 	\citet{yang2010introduction} propone una taxonomía de problemas de optimización, la cual se puede observar en la figura \ref{fig_ch2:taxonomia}, donde se puede clasificar 
 	un cierto problema de optimización en base a seis factores principales, los cuales son: \textit{Objetivo}, \textit{Restricción}, \textit{Paisaje}, \textit{Función}, 
-	\textit{Tipo de variable} y \textit{Determinismo}. Por lo tanto, la imagen de la figura \ref{fig_ch2:taxonomia} se obeservan estos factores y sus subfactores,
+	\textit{Tipo de variable} y \textit{Determinismo}. Por lo tanto, la imagen de la figura \ref{fig_ch2:taxonomia} se observan estos factores y sus subfactores,
 	los cuales permiten clasificar un problema de optimización en base a sus características.\\ 
 
 
@@ -965,7 +965,7 @@
 
 
 	\citet{siew2017crossover} y \citet{ma2026review} establecen que las generaciones de soluciones deben de seguir 
-	un proceso para garantizar una solución global en lugar de estancarse en una solución local, el cual, diversos operadores
+	un proceso para garantizar una solución global en lugar de estancarse en una solución local, el cual diversos operadores
 	deben de ser aplicados a la población de soluciones para cada generación, los cuales son:
 
 	\begin{itemize}
@@ -1043,10 +1043,92 @@ generación y se registra la mejor solución encontrada entre todas las generaci
 
 \section*{Configuración experimental}                                                                                                                                                                                                                                                                          
 
-Se realizaron distintos experimento para evaluar el desempeno del algoritmo
-genetico a traves de los distintos problemas de optimizacion discretos y continuo,
-donde 
+  Se realizaron distintos experimentos para evaluar el desempeño del algoritmo
+  genético a través de los distintos problemas de optimización propuestos, dentro
+  de un ambiente controlado, el cual pertenece a una computadora con características de:
+
+  \begin{itemize}
+    \item Modelo: HP ZBook Fury 15.6 G8.
+    \item Procesador: Intel Core i7-11850H, 2.50 GHz, 8 núcleos y 16 hilos.
+    \item RAM: 32 GB DDR4.
+    \item Sistema: Windows 11 de 64 bits.
+    \item Gráficos: Intel UHD Graphics y NVIDIA T1200 Laptop GPU.
+  \end{itemize}
+
+  Mientras que para el ambiente de desarrollo del algoritmo genético, se usó 
+  Python v3.12 como lenguaje de programación con el uso de las siguientes librerías:
+  
+  \begin{itemize}
+    \item NumPy v2.5.5
+    \item Pandas v3.1.1
+    \item Matplotlib v3.11.2
+  \end{itemize}
+
+  El código fuente de los experimentos y el algoritmo genético se encuentra 
+  disponible en el repositorio de GitHub Metaheuristics\_Algorithms \cite{gomez2026metaheuristics}.
+
+  Para cada problema se propuso un conjunto de parámetros propios del algoritmo genético, 
+  los cuales son: 
+
+  \begin{itemize}
+    \item Tamaño de la población $N$ = 1000
+    \item Número de generaciones $G$ = 1000
+    \item Tasa de cruza $p_c$ = 0.8
+    \item Tasa de mutación $p_m$ = 0.1
+    \item Escala de mutación $\sigma$ = 0.1
+    \item Semilla inicial $seed$ = 42
+  \end{itemize}
+
+  Usando estos parámetros, se ejecutó el algoritmo genético 50 veces por cada problema 
+  de optimización, para así asegurarse de obtener resultados estadísticos confiables, como 
+  lo son la media, la desviación estándar y el mejor y peor resultado obtenido.
 
 
-El repositorio de las implementaciones de los algoritmos está disponible en
-\cite{gomez2026metaheuristics}.
+  Se estableció una configuración y un conjunto de datos 
+  para cada problema de optimización, tomando como 
+  referencia los trabajos previos de diferentes autores,
+  los cuales se describen en las subsecciones siguientes.
+
+  \subsection*{TSP}
+  Gerhard Reinelt \cite{reinelt1991tsplib} propone diferentes conjuntos de datos de prueba que permite 
+  evaluar el rendimiento del algoritmo genético y permitiendo comparar los resultados 
+  obtenidos con la mejor solución que Gerhard propone. El conjunto de datos se compone de diferentes
+  lugares en una ciudad establecida; cada lugar contiene las coordenadas geográficas para que así
+  se pueda realizar el cálculo euclidiano en dos dimensiones de las distancias 
+  entre los diferentes lugares. \\
+
+  Entre la lista de datos, el mejor conjunto de prueba se compone de la ciudad de Berlín,
+  que contiene 52 lugares distintos. Gerhard proporciona el óptimo global conocido para
+  ese conjunto de datos, el cual equivale a una distancia total mínima de 7542 unidades.  
+  
+
+
+  \subsection*{Problema de la mochila cuadrática}
+  Alain Billionnet y Eric Soutif recopilaron diferentes conjuntos de datos para el problema
+  de la mochila cuadrática \cite{billionnet2004using,billionnet2004lagrangian,billionnetSoutifQkpInstances}.
+  Los datos van desde configuración de 100 a 300 objetos y un porcentaje de 25\% a 100\%
+  de objetos que, al seleccionarlos en parejas, ofrecen un beneficio; por lo tanto, 
+  se decidió utilizar el conjunto de datos \texttt{jeu\_100\_25\_1.txt} (100 objetos, un porcentaje
+  de 25\% y capacidad 669 unidades). Este conjunto de datos seleccionado
+  permite tener una mejor evaluación del algoritmo genético,
+  buscando que el máximo global pueda ser alcanzado. Alain y Eric proponen un valor
+  global de 18558.
+
+
+  \subsection*{Función de Rastrigin}
+
+  Seyyedabbasi y cols. \cite{seyyedabbasi2024effective} y
+  Mirjalili y cols. \cite{mirjalili2014grey} proponen el uso de la función 
+  de Rastrigin debido a su paisaje multimodal, teniendo un único
+  mínimo global en 0, lo que hace que el algoritmo genético pueda 
+  converger rápidamente en un mínimo local. Para probar la eficiencia 
+  del GA, se utiliza una función de 30 dimensiones y un espacio de búsqueda 
+  de $[-5.12, 5.12]$. 
+
+
+
+
+
+
+
+

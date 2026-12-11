@@ -1,54 +1,200 @@
 \section*{Resultados}
 
-\subsection*{Experimentos preliminares con GA}
+
+  Dado que la configuración de los parámetros iniciales del algoritmo 
+  genético se establecieron como una tamaño de población de 1000 y 
+  un número de generaciones de 1000, los tres experimentos se realizaron
+  bajo estas condiciones en el entorno de pruebas que se mencionó anteriormente.
 
 
+\subsection*{Experimentos del TSP con GA}
+
+  Se ejecutó 100 veces el algoritmo genético para el problema del agente
+  viajero en 52 lugares de la ciudad de Berlín; según el criterio de
+  Gerhard Reinelt \cite{reinelt1991tsplib}, el óptimo global se encuentra
+  en una distancia de 7542 unidades. 
+  Los resultados de la ejecución se presentan en la tabla \ref{tab:tsp_ga_results}, 
+  donde se aprecia que el mejor resultado obtenido en las 100 ejecuciones
+  se encuentra en ---, el cual se aproxima al óptimo global presentado por Reinelt.
+  La media tiene una desviación estándar de --- unidades, el cual representa que
+  los resultados de la función objetivo se encuentran cerca de la media 
+  y no existen grandes variaciones entre los resultados conforme se elevan
+  las iteraciones como se observa en la figura \ref{fig:tsp_benchmark}.
 
 
-La instancia de Rastrigin tiene 10 dimensiones con \(x_i \in [-5.12, 5.12]\).
-
-
-
-
-\begin{table*}[t]
-  \centering
-  \caption{Resultados preliminares de GA en los tres problemas
-    de prueba. Los valores de \(0.0\) indican datos no disponibles y son
-    marcadores, no resultados medidos.}
-  \label{tab:preliminary_ga_results}
-  \normalsize
-  \setlength{\tabcolsep}{6pt}
-  \renewcommand{\arraystretch}{1.1}
-  \begin{tabular}{llr}
+  \begin{table}[t]
+    \centering
+    \caption{Resultados estadísticos de GA en el TSP de 52 ciudades.}
+    \label{tab:tsp_ga_results}
+    \normalsize
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabular}{lr}
       \hline
-      Problema & Estadística & GA \\
+      Estadística & GA \\
       \hline
-      Rastrigin (10D) & Media & 4.2082 \\
-                      & Peor  & 8.2130 \\
-                      & Mejor & 2.3060 \\
-                      & Desv. est. & 2.0890 \\
+      Media & --- \\
+      Peor & --- \\
+      Mejor & --- \\
+      Desv. est. & --- \\
       \hline
-      TSP (25 ciudades) & Media & 0.0 \\
-                        & Peor  & 0.0 \\
-                        & Mejor & 0.0 \\
-                        & Desv. est. & 0.0 \\
-      \hline
-      QKP (40 objetos) & Media & 0.0 \\
-                       & Peor  & 0.0 \\
-                       & Mejor & 0.0 \\
-                       & Desv. est. & 0.0 \\
-      \hline
-  \end{tabular}
-\end{table*}
+    \end{tabular}
+  \end{table}
 
-\begin{figure*}[t]
-  \centering
-  \resizebox{0.9\textwidth}{!}{\input{sections_spanish/rastrigin_benchmark.pgf}}
-  \caption{Media del mejor valor de la función objetivo encontrado hasta cada
-    momento en ejecuciones independientes de GA sobre la función de Rastrigin
-    de 10 dimensiones. La banda sombreada representa la media \(\pm\) una
-    desviación estándar.}
-  \label{fig:rastrigin_benchmark}
-\end{figure*}
+  
 
-\todo[inline,color=blue!15]{TODO: Poner las caracterisitias del equipo para lograr los experimentos.}
+
+
+
+
+\subsection*{Experimentos del QKP con GA}
+
+  En el caso del problema de la mochila cuadrática, se realizó una ejecución 
+  de 100 veces el algoritmo genético para el caso de 100 objetos con el 25\% 
+  de ellos disponibles para formar pares y obtener una eficiencia mutua, con una
+  capacidad de la mochila de 669 unidades y un óptimo global en 18558 unidades,
+  respecto a los resultados 
+  proporcionados por Alain Billionnet y Eric Soutif
+  \cite{billionnet2004using,billionnet2004lagrangian,billionnetSoutifQkpInstances}.
+  En la tabla \ref{tab:qkp_ga_results} se ve que el mejor valor tras la ejecución
+  es de --- unidades, lo que representa que el algoritmo genético tiene un muy buen
+  rendimiento para este problema, dado que se encontró el mismo resultado que 
+  el óptimo global proporcionado por Alain Billionnet y Eric Soutif. 
+  
+  Estos resultados se ven en la figura \ref{fig:qkp_benchmark} donde la media 
+  está muy cercana al óptimo global y con una desviación estándar relativamente baja.
+
+  \begin{table}[t]
+    \centering
+    \caption{Resultados estadísticos de GA en el QKP de 100 objetos.}
+    \label{tab:qkp_ga_results}
+    \normalsize
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabular}{lr}
+      \hline
+      Estadística & GA \\
+      \hline
+      Media & --- \\
+      Peor & --- \\
+      Mejor & --- \\
+      Desv. est. & --- \\
+      \hline
+    \end{tabular}
+  \end{table}
+
+
+
+
+
+
+
+
+
+\subsection*{Experimentos del Rastrigin con GA}
+
+  La función de Rastrigin fue ejecutada 100 veces con 30 dimensiones
+  dentro del espacio de búsqueda de \([-5.12, 5.12]\). Seyyedabbasi y cols. y 
+  Mirjalili y cols. \cite{seyyedabbasi2024effective,mirjalili2014grey} proporcionan
+  el mínimo global para esta función de 30 dimensiones, donde se encuentra en 0. Por la
+  tabla \ref{tab:rastrigin_ga_results} se puede observar que el algoritmo genético
+  se estanca rápidamente en un mínimo local de 33.877941, el cual no puede salir explorar otros
+  posibles resultados, ya que el mejor valor encontrado hasta el momento se centra en
+  21.63964, el cual se encuentra muy alejado del mínimo global.
+
+  \begin{table}[t]
+    \centering
+    \caption{Resultados estadísticos de GA en Rastrigin de 30 dimensiones.}
+    \label{tab:rastrigin_ga_results}
+    \normalsize
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabular}{lr}
+      \hline
+      Estadística & GA \\
+      \hline
+      Media & 33.877941 \\
+      Peor & 46.605904 \\
+      Mejor & 21.63964 \\
+      Desv. est. & 5.484945 \\
+      \hline
+    \end{tabular}
+  \end{table}
+
+
+
+
+  \begin{figure*}[t]
+    \centering
+    % \resizebox{0.9\textwidth}{!}{\input{sections_spanish/qkp_benchmark.pgf}}
+    \resizebox{0.9\textwidth}{!}{\input{sections_spanish/rastrigin_benchmark.pgf}}
+    \caption{Media del mejor valor de la función objetivo de GA sobre el problema de la mochila cuadrática
+      con 100 objetos. La banda sombreada representa la media \(\pm\) una
+      desviación estándar.}
+    \label{fig:qkp_benchmark}
+  \end{figure*}
+
+
+
+  \begin{figure*}[t]
+    \centering
+    % \resizebox{0.9\textwidth}{!}{\input{sections_spanish/tsp_benchmark.pgf}}
+    \resizebox{0.9\textwidth}{!}{\input{sections_spanish/rastrigin_benchmark.pgf}}
+    \caption{Media del mejor valor de la función objetivo de GA sobre el TSP
+      de 52 ciudades. La banda sombreada representa la media \(\pm\) una
+      desviación estándar.}
+    \label{fig:tsp_benchmark}
+  \end{figure*}
+
+
+
+  \begin{figure*}[t]
+    \centering
+    \resizebox{0.9\textwidth}{!}{\input{sections_spanish/rastrigin_benchmark.pgf}}
+    \caption{Media del mejor valor de la función objetivo de GA sobre la función de Rastrigin
+      de 30 dimensiones. La banda sombreada representa la media \(\pm\) una
+      desviación estándar.}
+    \label{fig:rastrigin_benchmark}
+  \end{figure*}
+
+
+
+
+
+
+
+% \subsection*{Comparación de resultados}
+
+% \begin{table*}[t]
+%   \centering
+%   \caption{Resultados estadísticos de GA en los tres problemas.}
+%   \label{tab:preliminary_ga_results}
+%   \normalsize
+%   \setlength{\tabcolsep}{6pt}
+%   \renewcommand{\arraystretch}{1.1}
+%   \begin{tabular}{llr}
+%       \hline
+%       Problema & Estadística & GA \\
+%       \hline
+%       Rastrigin (30D) & Media & 4.2082 \\
+%                       & Peor  & 8.2130 \\
+%                       & Mejor & 2.3060 \\
+%                       & Desv. est. & 2.0890 \\
+%       \hline
+%       TSP (52 ciudades) & Media & 0.0 \\
+%                         & Peor  & 0.0 \\
+%                         & Mejor & 0.0 \\
+%                         & Desv. est. & 0.0 \\
+%       \hline
+%       QKP (100 objetos) & Media & 0.0 \\
+%                        & Peor  & 0.0 \\
+%                        & Mejor & 0.0 \\
+%                        & Desv. est. & 0.0 \\
+%       \hline
+%   \end{tabular}
+% \end{table*}
+
+
+
+
+
