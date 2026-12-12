@@ -15,8 +15,8 @@
   en una distancia de 7542 unidades. 
   Los resultados de la ejecución se presentan en la tabla \ref{tab:tsp_ga_results}, 
   donde se aprecia que el mejor resultado obtenido en las 100 ejecuciones
-  se encuentra en ---, el cual se aproxima al óptimo global presentado por Reinelt.
-  La media tiene una desviación estándar de --- unidades, el cual representa que
+  se encuentra en 8471, el cual se aproxima al óptimo global presentado por Reinelt.
+  La media tiene una desviación estándar de 280.081949 unidades, el cual representa que
   los resultados de la función objetivo se encuentran cerca de la media 
   y no existen grandes variaciones entre los resultados conforme se elevan
   las iteraciones como se observa en la figura \ref{fig:tsp_benchmark}.
@@ -33,10 +33,10 @@
       \hline
       Estadística & GA \\
       \hline
-      Media & --- \\
-      Peor & --- \\
-      Mejor & --- \\
-      Desv. est. & --- \\
+      Media & 9228.040000 \\
+      Peor & 10195 \\
+      Mejor & 8471 \\
+      Desv. est. & 280.081949 \\
       \hline
     \end{tabular}
   \end{table}
@@ -57,7 +57,7 @@
   proporcionados por Alain Billionnet y Eric Soutif
   \cite{billionnet2004using,billionnet2004lagrangian,billionnetSoutifQkpInstances}.
   En la tabla \ref{tab:qkp_ga_results} se ve que el mejor valor tras la ejecución
-  es de --- unidades, lo que representa que el algoritmo genético tiene un muy buen
+  es de 18558 unidades, lo que representa que el algoritmo genético tiene un muy buen
   rendimiento para este problema, dado que se encontró el mismo resultado que 
   el óptimo global proporcionado por Alain Billionnet y Eric Soutif. 
   
@@ -75,10 +75,10 @@
       \hline
       Estadística & GA \\
       \hline
-      Media & --- \\
-      Peor & --- \\
-      Mejor & --- \\
-      Desv. est. & --- \\
+      Media & 18417.110000 \\
+      Peor & 18072 \\
+      Mejor & 18558 \\
+      Desv. est. & 107.775683 \\
       \hline
     \end{tabular}
   \end{table}
@@ -127,7 +127,7 @@
   \begin{figure*}[t]
     \centering
     % \resizebox{0.9\textwidth}{!}{\input{sections_spanish/qkp_benchmark.pgf}}
-    \resizebox{0.9\textwidth}{!}{\input{sections_spanish/rastrigin_benchmark.pgf}}
+    \includegraphics[width=0.9\textwidth]{figures/qkp_benchmark_results.pdf}
     \caption{Media del mejor valor de la función objetivo de GA sobre el problema de la mochila cuadrática
       con 100 objetos. La banda sombreada representa la media \(\pm\) una
       desviación estándar.}
@@ -139,7 +139,7 @@
   \begin{figure*}[t]
     \centering
     % \resizebox{0.9\textwidth}{!}{\input{sections_spanish/tsp_benchmark.pgf}}
-    \resizebox{0.9\textwidth}{!}{\input{sections_spanish/rastrigin_benchmark.pgf}}
+    \includegraphics[width=0.9\textwidth]{figures/tsp_benchmark_results.pdf}
     \caption{Media del mejor valor de la función objetivo de GA sobre el TSP
       de 52 ciudades. La banda sombreada representa la media \(\pm\) una
       desviación estándar.}
@@ -150,7 +150,7 @@
 
   \begin{figure*}[t]
     \centering
-    \resizebox{0.9\textwidth}{!}{\input{sections_spanish/rastrigin_benchmark.pgf}}
+    \includegraphics[width=0.9\textwidth]{figures/rastrigin_benchmark_results.pdf}
     \caption{Media del mejor valor de la función objetivo de GA sobre la función de Rastrigin
       de 30 dimensiones. La banda sombreada representa la media \(\pm\) una
       desviación estándar.}
