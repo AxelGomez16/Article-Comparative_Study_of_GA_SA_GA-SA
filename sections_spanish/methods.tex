@@ -2,47 +2,37 @@
 
 \subsection{Problemas de optimización considerados}
 
-	Siguiendo la taxonomía de \textcite{yang2010introduction}, esta investigación se centra en el
-	uso de variables discretas y continuas. 
-	Por lo tanto, \textcite{yang2010introduction} sugiere validar cualquier algoritmo metaheurístico
-  con un conjunto de problemas para someter al algoritmo a ciertas pruebas de estrés y así
-  determinar si el rendimiento y eficiencia es aceptable.
+	Siguiendo la taxonomía de \textcite{yang2010introduction}, esta investigación considera
+	variables discretas y continuas. Para comparar GA, SA y GA-SA en problemas con
+	características distintas, se seleccionaron el TSP, el QKP y la función de Rastrigin.
 
-  De este modo, se selecciona un conjunto de tres problemas de optimización 
-	para medir el rendimiento del algoritmo metaheurístico propuesto en esta investigación,
-	los cuales 	son:
+	El TSP requiere encontrar la mejor ruta entre ciudades, mientras que el QKP requiere seleccionar
+	objetos mediante variables binarias, considerando una restricción de capacidad y las
+	interacciones entre pares de objetos \parencite{bellmore1968traveling,galli2025quadratic}.
+	La función de Rastrigin complementa estos problemas con un espacio continuo y multimodal
+	\parencite{rastrigin1974extremal}. En conjunto, estos problemas permiten analizar rutas,
+	seleccionar objetos y buscar el mínimo global en un paisaje con múltiples óptimos locales.
 
-	\begin{itemize}
-		\item Discreto:
-      \begin{enumerate}
-        \item El \textit{``Problema del viajante de comercio (TSP)''} es usado por su
-        naturaleza discreta y combinatoria para medir el rendimiento de los algoritmos
-        en su capacidad de exploración y explotación. Además, el paisaje de soluciones
-        puede presentar múltiples óptimos locales y está sujeto a diferentes
-        restricciones. Asimismo, el TSP es un problema altamente estudiado en la
-        literatura, lo cual permite comparar fácilmente los resultados obtenidos
-        con los reportados en la literatura \parencite{bellmore1968traveling}.
+  La tabla \ref{tab:problemas-estudio} muestra un resumen de los problemas considerados 
+  en este estudio, incluyendo diversas características de los problemas, para facilitar 
+  su comparación.
+  
 
-        \item El \textit{``Problema de la mochila cuadrática (QKP)''} consiste
-        en seleccionar objetos mediante variables binarias, considerando una
-        restricción de capacidad y las interacciones entre pares de objetos
-        \parencite{galli2025quadratic}.
-      \end{enumerate}
-
-
-    \item Continuo: El \textit{``Problema de la función de Rastrigin''} es ampliamente
-      usado para evaluar el rendimiento de algoritmos metaheurísticos debido
-      a la naturaleza continua y multimodal y así conocer la capacidad
-      de reconocer y escapar los óptimos locales, buscando en el espacio 
-      de soluciones el óptimo global \parencite{rastrigin1974extremal}.
-
-
-	\end{itemize}
-
-  Aunque el TSP y el QKP son discretos, su naturaleza combinatoria es distinta,
-  dado que el TSP requiere ordenar ciudades en una ruta, mientras que
-  el QKP requiere seleccionar objetos. La función de Rastrigin complementa
-  la evaluación con un problema continuo.\\
+	\begin{table*}[t]
+		\centering
+		\caption{Problemas de optimización considerados y su relación con el estudio.}
+		\label{tab:problemas-estudio}
+		\small
+		\begin{tabular}{p{0.12\textwidth}p{0.17\textwidth}p{0.37\textwidth}p{0.23\textwidth}}
+			\hline
+			Problema & Variables & Objetivo y restricciones & Aspecto que permite estudiar \\
+			\hline
+			TSP & Binarias \(x_{ij}\) & Minimizar la distancia total de un recorrido y visitar cada ciudad una vez, regresando a la ciudad inicial, sin formar subciclos. & Ordenar ciudades para formar la ruta óptima. \\
+			QKP & Binarias \(x_i\) & Maximizar beneficios individuales y por pares, sin exceder la capacidad. & Seleccionar objetos considerando sus interacciones. \\
+			Rastrigin & Continuas \(x_i \in [-5.12,5.12]\) & Minimizar la función en un espacio multimodal. & Buscar el mínimo global entre distintos mínimos locales. \\
+			\hline
+		\end{tabular}
+	\end{table*}
 
 
 
@@ -191,30 +181,11 @@
 
   \paragraph*{Variantes de TSP}
 
-
-  \textcite{osaba2021tspreview} y \textcite{davendra2020tspoverview} exponen que el
-  problema del viajante de comercio se ha usado de base en distintas aplicaciones
-  como la planificación de rutas, la logística de empresas de transporte, el diseño
-  de placas de circuitos, entre otros, ocasionando que se desarrollen
-  y se adapten distintas variantes del TSP; algunas variantes conocidas son:
-
-  \begin{itemize}
-    \item TSP simétrico (STSP): La distancia entre la ciudad \(i\) y 
-      la ciudad \(j\) es la misma en ambos sentidos, es decir, \(d_{ij} = d_{ji}\).
-
-    \item TSP asimétrico (ATSP): La distancia entre la ciudad \(i\) y 
-      la ciudad \(j\) puede ser diferente en cada sentido, es decir, \(d_{ij} \neq d_{ji}\).
-    
-    
-    \item TSP Múltiple (MTSP): Múltiples agentes deben visitar un conjunto de ciudades,
-      optimizando la ruta total o individual de cada agente
-    
-    
-    \item TSP Generalizado (GTSP): Distintas ciudades se agrupan en clusters o grupos,
-      donde el objetivo es recorrer una ciudad de cada grupo, optimizando la ruta total.
-    
-  \end{itemize}
-  
+  \textcite{osaba2021tspreview} y \textcite{davendra2020tspoverview} describen distintas
+  variantes del TSP. En el TSP simétrico (STSP), la distancia entre las ciudades \(i\) y
+  \(j\) es la misma en ambos sentidos, es decir, \(d_{ij}=d_{ji}\). En el TSP asimétrico
+  (ATSP), la distancia puede ser diferente, es decir, \(d_{ij}\neq d_{ji}\). La variante
+  utilizada en este estudio se especifica junto con la instancia en la metodología.
 
 
   \paragraph*{Complejidad computacional y métodos de solución}
@@ -241,42 +212,11 @@
   \end{equation}
 
 
-  Por ejemplo, para un grafo de \(n = 20\) ciudades, la cantidad de 
-  soluciones posibles sería:
-  
-  \begin{equation*}
-    N(20) =
-    \begin{cases}
-      \dfrac{(20-1)!}{2} = 6.08 \cdot 10^{16}, & \text{(STSP)}, \\[4pt]
-      (20-1)! = 1.216 \cdot 10^{17}, & \text{(ATSP)}.
-    \end{cases}
-  \end{equation*}
-  
-  Siendo poco factible el hecho de recorrer todas las posibles rutas
-  una por una para el caso de fuerza bruta; es por ello que se recurren a
-  diferentes métodos para solucionar el TSP. 
-
-  \begin{enumerate}
-    \item \textbf{Algoritmos exactos}: Exploran el espacio de soluciones tratando de encontrar
-      la solución óptima con la limitante de que el tiempo de solución aumenta
-      exponencialmente. Algunos ejemplos de algoritmos exactos son el método 
-      de fuerza bruta, la programación dinámica y la programación lineal 
-      entera \parencite{alkhalifa2025paralleltspreview}.
-
-    \item \textbf{Algoritmos heurísticos y metaheurísticos}: No garantizan una solución óptima
-      global; sin embargo, una solución cercana a la óptima puede ser encontrada en un tiempo
-      razonable. Algunos ejemplos 
-      de algoritmos heurísticos son el algoritmo del vecino más cercano, inserción, etc., 
-      mientras que para los algoritmos metaheurísticos se incluyen el algoritmo genético,
-      el recocido simulado, la optimización por enjambre de partículas, 
-      entre otros \parencite{reinelt1994traveling}.
-    
-    \item \textbf{Algoritmos metaheurísticos híbridos}: Se combina diferentes partes de los 
-      algoritmos metaheurísticos para lograr un equilibrio entre la calidad de la solución,
-      el tiempo de ejecución y la eficiencia computacional.  Un ejemplo de la 
-      hibridación de metaheurísticas es la combinación entre el algoritmo genético y
-      el recocido simulado, como se menciona en \textcite{bouketta2026dats}.
-  \end{enumerate}
+  El número de rutas posibles crece rápidamente con \(n\), por lo que probarlas todas
+  puede resultar poco factible. Por esta razón, se utilizan métodos exactos, métodos
+  heurísticos, metaheurísticos e híbridos para resolver el TSP \parencite{alkhalifa2025paralleltspreview,
+  reinelt1994traveling}. La combinación de GA y SA es una de las formas de hibridación
+  consideradas en este trabajo \parencite{bouketta2026dats}.
 
 
 
@@ -291,7 +231,7 @@
   
   La metáfora del KP01 consiste en una mochila con una capacidad limitada y un conjunto
   de objetos, donde cada objeto tiene una importancia y un peso; el problema se centra en
-  seleccionar un subconjunto de objetos que maximice la importancia total pero
+  seleccionar un subconjunto de objetos que maximice la importancia total, pero
   sin exceder el peso máximo que puede soportar la mochila \parencite{pisinger2005hard}. \\
 
   Matemáticamente, esta metáfora se puede modelar con un conjunto de objetos
@@ -341,79 +281,11 @@
   \end{equation}
 
 
-  Para un ejemplo básico, se puede considerar una mochila con una capacidad
-  máxima de \(C_{max} = 5\), donde se busca encontrar qué objetos más importantes
-  pueden estar dentro de la mochila pero sin exceder su capacidad máxima. \\
-
-  La tabla \ref{tab:ejemplo_mochila_caso1} muestra un ejemplo de un caso de la combinatoria 
-  de la selección de 3 objetos:
-
-  \begin{table}[htbp]
-    \centering
-    \caption[Ejemplo de la selección factible de los objetos 1 y 2 para la mochila 0-1.]{Ejemplo de la selección factible de los objetos 1 y 2 para la mochila 0-1. Elaboración propia.}
-    \label{tab:ejemplo_mochila_caso1}
-    \resizebox{0.95\columnwidth}{!}{\begin{tabular}{cccc}
-      \hline
-      Objeto \(i\) & Selección \(x_i\) & Importancia \(p_i\) & Peso \(w_i\) \\
-      \hline
-      1 & 1 & 3 & 2 \\
-      2 & 1 & 4 & 3 \\
-      3 & 0 & 5 & 4 \\
-      \hline
-    \end{tabular}}
-  \end{table}
-
-  Los objetos seleccionados son el 1 y 2; el peso total de estos produce un
-  peso total de:
-  \[
-    2(1) + 3(1) + 4(0) = 5 \leq C_{max}
-  \]
-
-  Por lo tanto, se cumple la restricción de capacidad y proporciona un beneficio
-  total de:
-  \[
-    3(1) + 4(1) + 5(0) = 7
-  \]
-
-  Sin embargo, en otro caso de la combinatoria donde se seleccionan los objetos 2 y 3, que
-  se representa mediante la tabla \ref{tab:ejemplo_mochila_caso2}.
-  
-  
-  \begin{table}[htbp]
-    \centering
-    \caption[Ejemplo de selección no factible de objetos 2 y 3 para la mochila 0-1.]{Ejemplo de selección no factible de objetos 2 y 3 para la mochila 0-1. Elaboración propia.}
-    \label{tab:ejemplo_mochila_caso2}
-    \resizebox{0.95\columnwidth}{!}{\begin{tabular}{cccc}
-      \hline
-      Objeto \(i\) & Selección \(x_i\) & Importancia \(p_i\) & Peso \(w_i\) \\
-      \hline
-      1 & 0 & 3 & 2 \\
-      2 & 1 & 4 & 3 \\
-      3 & 1 & 5 & 4 \\
-      \hline
-    \end{tabular}}
-  \end{table}
-
-
-  El peso total de los objetos 2 y 3 es:
-  \[
-    3(1) + 4(1) = 7 > C_{max}
-  \]
-
-  Teniendo que los objetos 2 y 3 superan el peso máximo que puede aguantar la mochila, por lo tanto,
-  esta solución se desecha ya que no satisface la restricción impuesta.
-
-
   \subsubsection{Problema de la mochila cuadrática (QKP)}
 
-  \paragraph*{Variantes del problema de la mochila}
-
-  \textcite{wilbaut2008survey} y \textcite{jin2023small} presentan que el problema de la mochila
-  se ha usado como base en distintas aplicaciones como son el empaquetado de productos, 
-  presupuestos y asignación de recursos, selección de actividades en proyectos, etc., 
-  debido a todas la aplicaciones que se puede usar el problema de la mochila, se han
-  desarrollado y adaptado distintas variantes del problema; una de ellas
-  es el \textit{``Problema de la mochila cuadrática (QKP)''}.\\
+  El problema de la mochila se ha usado en distintas aplicaciones, como el empaquetado de
+  productos y la asignación de recursos \parencite{wilbaut2008survey,jin2023small}. Una de
+  sus variantes es el problema de la mochila cuadrática (QKP).
 
   El QKP considera una importancia adicional al seleccionar dos objetos
   conjuntamente, es decir, depende de la interacción entre objetos. Matemáticamente,
@@ -448,18 +320,9 @@
 
   \paragraph*{Complejidad computacional}
 
-  Para \textcite{taylor2016approximation}, los problemas KP01 y QKP son problemas NP-Hard
-  ya que no se conoce algún algoritmos capaz de resolverlos en tiempo polinomial, 
-  además que depende del número de objetos que se vayan a probar, para el ejemplo
-  de la tabla \ref{tab:ejemplo_mochila_caso1}, donde hay 3 objetos posibles,
-  la cantidad de combinaciones posibles son \(2^3 = 8\). Otro ejemplo son
-  \(n = 100\) objetos, donde la cantidad de combinaciones es
-  \(2^{100} \approx 1.27 \times 10^{30}\).
-  
-  Si se escala a \(n\) objetos,
-  la cantidad de combinaciones posibles será \(2^n\), 
-  lo que crece exponencialmente y hace que la resolución
-  sea computacionalmente costosa o imposible de probar todos los casos posibles.
+  Para \textcite{taylor2016approximation}, el KP01 y el QKP son problemas NP-Hard.
+  Con \(n\) objetos existen \(2^n\) posibles selecciones, por lo que probar todas las
+  combinaciones puede resultar costoso cuando aumenta el número de objetos.
 
 
 
@@ -489,7 +352,7 @@
 
 
 	La función de Rastrigin es usada muy a menudo para evaluar el rendimiento de algoritmos de optimización,
-	dado por su complejidad de tener numerosos mínimos locales los cuales pueden confundir al 
+	dado por su complejidad de tener numerosos mínimos locales, los cuales pueden confundir al 
   algoritmo con el mínimo global. 
   La forma en como se crean los numerosos mínimos locales se debe al término $-A\cos(2\pi x_i)$,
   el cual está produciendo diferente oscilaciones periódicas con amplitud $A$
@@ -498,230 +361,24 @@
 	Por lo tanto, la función de Rastrigin representa un gran reto para saber si un algoritmo es capaz 
 	de identificar mínimos locales y no caer en ellos, para así poder encontrar el mínimo global \parencite{benhamou2019bcma}.
 
-  \paragraph*{Representación en una y dos dimensiones}
+\paragraph*{Paisaje de búsqueda}
 
-	La ecuación \ref{eq:Rastrigin} se puede simplificar para una dimensión $n=1$ y dos dimensiones, $n=2$, como se observa
-	en las ecuaciones \ref{eq:Rastrigin_1D} y \ref{eq:Rastrigin_2D} y las figuras 
-  \ref{fig_ch2:FuncionRastrigin1D} y \ref{fig_ch2:FuncionRastrigin2D}, respectivamente.
+La figura \ref{fig_ch2:FuncionRastrigin2D} muestra la función en dos dimensiones y permite
+observar sus mínimos locales. La instancia utilizada en los experimentos tiene 30 dimensiones;
+su configuración se describe en la metodología.
 
-	\begin{equation}
-		\label{eq:Rastrigin_1D}
-		f(x) = A + x^2 - A\cos(2\pi x)
-	\end{equation}
-	
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/rastrigin_2d.png}
+  \caption[Función Rastrigin en dos dimensiones con superficie y curvas de nivel.]
+  {Función Rastrigin en dos dimensiones con superficie y curvas de nivel. Elaboración propia.}
+  \label{fig_ch2:FuncionRastrigin2D}
+\end{figure}
 
-	\begin{equation}
-		\label{eq:Rastrigin_2D}
-		f(x, y) = 2A + x^2 - A\cos(2\pi x) + y^2 - A\cos(2\pi y)
-	\end{equation}
-
-
-  Para el caso de una dimensión, el mínimo global se encuentra en $x=0$ y $f(x) = 0$;
-  la figura \ref{fig_ch2:FuncionRastrigin1D} representa la oscilación de la función de Rastrigin,
-  donde se confirma que alrededor del mínimo global existen diferentes mínimos locales con separación
-  de un ciclo de la función coseno de la ecuación \ref{eq:Rastrigin_1D}. \\
-
-  Siendo dos dimensiones, el mínimo global se ubica en $(x, y) = (0, 0)$ y $f(x, y) = 0$,
-  del lado derecho de la figura \ref{fig_ch2:FuncionRastrigin2D} muestra la 
-  superficie tridimensional de la función de Rastrigin donde se aprecia la forma no convexa de la función y 
-  la cantidad de mínimos locales que pueden generarse, mientras que el lado izquierdo de la
-  figura \ref{fig_ch2:FuncionRastrigin2D} representa las curvas de nivel, donde el punto  $(x, y) = (0, 0)$
-  ilustra el mínimo global; de forma similar, alrededor de este, se puede observar la separación entre
-  el mínimo global y los mínimos locales con la separación de un ciclo del coseno de la 
-  ecuación \ref{eq:Rastrigin_2D}.
-
-	\begin{figure}[htbp]
-		\centering
-		\includegraphics[width=\linewidth]{figures/rastrigin_1d.png}
-		\caption[Función Rastrigin $f(x)$ en una dimensión.]{Función Rastrigin $f(x)$ en una dimensión. Elaboración propia.}
-		\label{fig_ch2:FuncionRastrigin1D}
-	\end{figure}
-
-
-	\begin{figure}[htbp]
-		\centering
-		\includegraphics[width=\linewidth]{figures/rastrigin_2d.png}
-		\caption[Función Rastrigin $f(x, y)$ en dos dimensiones con la superficie 3D y curvas de nivel.]
-    {Función Rastrigin $f(x, y)$ en dos dimensiones con la superficie 3D y curvas de nivel. Elaboración propia.}
-		\label{fig_ch2:FuncionRastrigin2D}
-	\end{figure}
-
-
-  \paragraph*{Análisis del mínimo global}
-
-  Debido a la naturaleza de la función de Rastrigin, es posible calcular de forma analítica
-  el mínimo global de la función, únicamente usando la primer y segunda derivada.\\
-  
-  \textcite{shimamoto2019multivariable} define un punto \textbf{a} como \textit{``punto crítico''} de una
-  función si:
-
-  \begin{equation}
-    \frac{\partial f}{\partial x_i}(\mathbf{a}) = 0 \quad \text{para todo } i = 1, 2, \ldots, n
-  \end{equation}
-
-  o similarmente a 
-
-  \begin{equation}
-    \nabla f(\mathbf{a}) = \mathbf{0}
-  \end{equation}
-
-
-  Por consiguiente, la primer derivada parcial de la función \ref{eq:Rastrigin} 
-  respecto al conjunto de variables de $\mathbf{x} = (x_1, x_2, \ldots, x_n)$ es:
-
-  \begin{equation}
-    \label{eq:Rastrigin_gradiente}
-    \frac{\partial f}{\partial x_i} = 2x_i + 2\pi A \sin(2\pi x_i), \quad i = 1, 2, \ldots, n
-  \end{equation}
-
-  Para encontrar el punto crítico, se puede resolver:
-
-  \begin{equation}
-    \label{eq:Rastrigin_gradiente_0}
-    \frac{\partial f}{\partial x_i} = 2x_i + 2\pi A \sin(2\pi x_i) = 0, \quad i = 1, 2, \ldots, n
-  \end{equation}
-
-  Dado que $\sin(0) = 0$, la ecuación \ref{eq:Rastrigin_gradiente_0} se satisface para $x_i = 0$, 
-  obteniendo que el punto crítico se encuentra en $\mathbf{x} = (0, 0, \ldots, 0)$.
-
-  \textcite{shimamoto2019multivariable} clasifica un punto crítico con ayuda de la segunda derivada,
-  que es usada por la \textit{``matriz Hessiana''}, la cual es una matriz cuadrada de segundo orden;
-  para el caso de dos variable, se denota por:
-
-  \begin{equation}
-    \label{eq:MatrizHessiana2D}
-    H(\mathbf{a}) = 
-    \begin{bmatrix}
-    \dfrac{\partial^2 f}{\partial x^2}(\mathbf{a}) & \dfrac{\partial^2 f}{\partial y \partial x}(\mathbf{a}) \\[2ex]
-    \dfrac{\partial^2 f}{\partial x \partial y}(\mathbf{a}) & \dfrac{\partial^2 f}{\partial y^2}(\mathbf{a})
-    \end{bmatrix}
-  \end{equation}
-
-  Si se expande a n dimensiones, la matriz Hessiana se denota por la ecuación \ref{eq:MatrizHessianaN},
-  siendo $x_i = 1, 2, \ldots, n$:
-
-  \begin{equation}
-    \label{eq:MatrizHessianaN}
-  \resizebox{0.95\columnwidth}{!}{$\displaystyle H(\mathbf{a}) = 
-    \begin{bmatrix}
-    \dfrac{\partial^2 f}{\partial x_1^2}(\mathbf{a}) & \dfrac{\partial^2 f}{\partial x_2 \partial x_1}(\mathbf{a}) & \cdots & \dfrac{\partial^2 f}{\partial x_n \partial x_1}(\mathbf{a}) \\[2ex]
-    \dfrac{\partial^2 f}{\partial x_1 \partial x_2}(\mathbf{a}) & \dfrac{\partial^2 f}{\partial x_2^2}(\mathbf{a}) & \cdots & \dfrac{\partial^2 f}{\partial x_n \partial x_2}(\mathbf{a}) \\[2ex]
-    \vdots & \vdots & \ddots & \vdots \\[2ex]
-    \dfrac{\partial^2 f}{\partial x_1 \partial x_n}(\mathbf{a}) & \dfrac{\partial^2 f}{\partial x_2 \partial x_n}(\mathbf{a}) & \cdots & \dfrac{\partial^2 f}{\partial x_n^2}(\mathbf{a})
-    \end{bmatrix}$}
-\end{equation}
-
-
-
-  Con ayuda del criterio de la segunda derivada de funciones de varias variables,
-  se puede clasificar un punto crítico como un mínimo o un máximo local e inclusive
-  un punto de silla.\\
-  Si se tiene un punto crítico $\mathbf{a}$ de una función $f$, tal que el determinante
-  de la matriz Hessiana $H(\mathbf{a})$ es diferente de cero, entonces, en la tabla
-  \ref{tabla:criterio_segunda_derivada} se observan los posibles casos de clasificación de un
-  punto crítico.
-  
-
-
-
-  \begin{table}[htp]
-  \begin{center}
-  \caption[Criterio de la segunda derivada para la clasificación de puntos críticos.]{Criterio de la segunda derivada para la clasificación de puntos críticos. Elaboración propia.}
-  \label{tabla:criterio_segunda_derivada}
-  \resizebox{0.95\columnwidth}{!}{\begin{tabular}{clclc}
-  \hline
-  $\det H(\mathbf{a})$ &  & Condición &  & Clasificación de $\mathbf{a}$ \\ \hline
-  \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} \\
-
-  $> 0$ & & $\dfrac{\partial^2 f}{\partial x_i^2}(\mathbf{a}) > 0$ & & Mínimo local \\
-
-  \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} \\
-
-  $> 0$ & & $\dfrac{\partial^2 f}{\partial x_i^2}(\mathbf{a}) < 0$ & & Máximo local \\
-
-  \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} \\
-
-  $< 0$ & & N/A & & Punto de silla \\
-
-  \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} \\
-
-  $= 0$ & & N/A & & El criterio no se puede aplicar \\
-
-  \hline
-  \end{tabular}}
-  \end{center}
-  \end{table}
-
-
-  Por lo tanto, las derivadas que contiene la matriz Hessiana de la ecuación \ref{eq:MatrizHessianaN} son:
-
-  \begin{equation}
-    \frac{\partial^2 f}{\partial x_j \partial x_i}(\mathbf{a}) = \frac{\partial^2 f}{\partial x_i \partial x_j}(\mathbf{a}) = 0, \quad i \neq j, \quad i, j = 1, 2, \ldots, n
-  \end{equation}
-
-  \begin{equation}
-    \frac{\partial^2 f}{\partial x_i^2}(\mathbf{a}) = 2 + 4\pi^2 A \cos(2\pi a_i), \quad i = 1, 2, \ldots, n
-  \end{equation}
-
-
-  Quedando la matriz Hessiana de la ecuación \ref{eq:MatrizHessianaN}:
-
-  \begin{equation}
-    \label{eq:MatrizHessianaNsolve}
-  \resizebox{0.95\columnwidth}{!}{$\displaystyle H(\mathbf{a}) = 
-    \begin{bmatrix}
-    c_1 & 0 & \cdots & 0 \\
-    0 & c_2 & \cdots & 0 \\
-    \vdots & \vdots & \ddots & \vdots \\
-    0 & 0 & \cdots & c_n
-    \end{bmatrix},
-    \quad \text{donde} \quad c_i = 2 + 4\pi^2 A \cos(2\pi a_i)$}
-\end{equation}
-
-  Evaluando en el punto crítico de $\mathbf{a} = (0, 0, \ldots, 0)$, se genera:
-
-
-\begin{equation}
-  \label{eq:MatrizHessianaPuntoCritico}
-  \resizebox{0.95\columnwidth}{!}{$\displaystyle H(\mathbf{0}) = 
-  \begin{bmatrix}
-  2 + 4\pi^2 A & 0 & \cdots & 0 \\[2ex]
-  0 & 2 + 4\pi^2 A & \cdots & 0 \\[2ex]
-  \vdots & \vdots & \ddots & \vdots \\[2ex]
-  0 & 0 & \cdots & 2 + 4\pi^2 A
-  \end{bmatrix}
-  = (2 + 4\pi^2 A) \, I_n$}
-\end{equation}
-
-
-  Aplicando el determinante a la matriz Hessiana, queda de la forma:
-
-  \begin{equation}
-    \label{eq:detHessianaPuntoCritico}
-    \det H(\mathbf{0}) = \det\left[(2 + 4\pi^2 A) \, I_n\right] = (2 + 4\pi^2 A)^n
-  \end{equation}
-
-
-  Se tiene que $2 + 4\pi^2 A > 0$; por lo tanto:
-
-  \begin{equation}
-    \label{eq:DetHessino}
-    \det H(\mathbf{0}) = (2 + 4\pi^2 A)^n > 0
-  \end{equation}
-
-  La segunda derivada parcial respecto a $x_i$ en el punto crítico es:
-
-  \begin{equation}
-    \label{eq:SegundaDerivadaHessiano}
-    \frac{\partial^2 f}{\partial x_i^2}(\mathbf{0}) = 2 + 4\pi^2 A > 0, \quad i = 1, 2, \ldots, n
-  \end{equation}
-
-
-  Siguiendo la clasificación de la tabla \ref{tabla:criterio_segunda_derivada}, 
-  las ecuaciones \ref{eq:detHessianaPuntoCritico} y \ref{eq:SegundaDerivadaHessiano}
-  ayudan a establecer que el punto crítico $\mathbf{a} = (0, 0, \ldots, 0)$ es un mínimo local; sin embargo,
-  dado que cada dimensión tiene su propio mínimo local, entonces se concluye que el punto crítico 
-  $\mathbf{a} = (0, 0, \ldots, 0)$ es el mínimo global de la función de Rastrigin.
+El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
+\(f(\mathbf{x})=0\). Esto se observa al expresar cada término de la función como
+\(x_i^2 + A[1-\cos(2\pi x_i)]\): cada término es no negativo y vale cero cuando
+\(x_i=0\).
 
 
 
@@ -739,61 +396,18 @@
 \subsection{Metaheurísticas comparadas}
 
 
-	El término \textit{``Metaheurística''} se puede ver como una conjunto de palabras, donde \textit{``Meta''} significa \textit{``Más allá''} y \textit{``Heurística''}
-	significa \textit{``Método de resolución de problemas''}; por lo tanto, una metaheurística es un método de resolución de problemas que va más allá de los métodos tradicionales
-	a prueba y error~\parencite{almufti2023overview}.\\
+	Las metaheurísticas son métodos que exploran el espacio de soluciones para encontrar
+	soluciones aceptables en problemas de optimización \parencite{almufti2023overview,
+	almufti2017using}. El algoritmo genético (GA) pertenece a los métodos evolutivos,
+	mientras que el recocido simulado (SA) se inspira en procesos físicos. La hibridación
+	GA-SA combina partes de ambos métodos \parencite{garg2010evolutionary,
+	agrawal2021metaheuristic}.
 
-	Estos algoritmos sirven para resolver problemas muy complicados, particularmente problemas no lineales, no convexos, discontinuos, alta dimensionalidad, 
-	problemas de combinatoria y cualquier problema que se catalogue como \textit{``NP-Hard''}, que la traducción se entiende como problemas difíciles 
-	\textit{``No deterministas - Polinómicos''}, donde la solución no se encuentra dentro de un tiempo polinómico razonable~\parencite{almufti2017using}.\\
-
-
-	La principal diferencia entre un algoritmos tradicional y un algoritmo metaheurísticos se centra en la calidad de la solución, dado que
-	un algoritmo tradicional puede encontrar una solución exacta y óptima, mientras que un algoritmo metaheurísticos encuentra una solución aproximada
-	y aceptable. 
-
-	Al momento de resolver un problema con un algoritmo metaheurístico se tiene que tomar en cuenta los siguientes factores:
-	\begin{enumerate}
-		\item No se garantiza que se obtenga un solución óptima, pero sí se obtiene una solución aceptable, cercana a la óptima
-      en un tiempo razonable.
-		\item Una mal arquitectura del algoritmo puede llevar a una convergencia prematura, lo que significa una solución errónea y pérdida de tiempo  
-		computacional.
-		\item El rendimiento de cualquier algoritmo metaheurístico es demasiado sensible a la configuración de él.
-		\item Puede ser computacionalmente costoso, dado que requiere de un gran número de iteraciones.
-	\end{enumerate}
-
-	Por lo tanto, se requiere un análisis previo del tipo de algoritmo a usar y el problema que se pretende resolver \parencite{aribowo2026conceptual}, dado que
-	por el teorema \textit{``No Free Lunch''}, mencionado por \textcite{almufti2022lion}, no se puede asumir que un algoritmo metaheurístico tenga mejor 
-	rendimiento que otro para un problema en particular; se requiere de una valoración del tipo de naturaleza del problema y probar distintos
-	algoritmos metaheurísticos para encontrar el que mejor se adapte al problema.\\
-
-	\textcite{almufti2022lion} y \textcite{agrawal2021metaheuristic} clasifican los algoritmos metaheurísticos en cuatro grandes categorías; en el
-	diagrama de la figura \ref{fig:metaheuristic-classification} se puede observa cómo se distribuyen los algoritmos en diferentes
-	fuentes de inspiración.
-
-  \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\linewidth]{figures/diagram_MA_Classification_spanish.pdf}
-      \caption[Clasificación de algoritmos metaheurísticos]{Clasificación de algoritmos metaheurísticos \parencite{almufti2022lion,agrawal2021metaheuristic}}
-    \label{fig:metaheuristic-classification}
-  \end{figure}
-
-
-
-\begin{itemize}
-	\item Algoritmos Evolutivos: La teoría de la evolución de Darwin menciona que los organismos más aptos pueden sobrevivir 
-		y reproducirse, mientras que los organismos menos débiles desaparecen \parencite{garg2010evolutionary}.
-
-	\item Procesos F\'isicos: Las reglas de la naturaleza y la física se usan como punto de partida para la resolución de 
-		problemas, donde la gravedad, temperatura, la radiación, etc., son usados como inspiración \parencite{agrawal2021metaheuristic}.
-	
-
-	\item Inteligencia de Enjambre: Se basa en la naturaleza y el comportamiento de los animales, donde imita la forma de actuar 
-		y sobrevivir de ellos, para lograr la supervivencia de la especie; algunos ejemplos suele ser las hormigas, lobos, abejas, etc. \parencite{almufti2022lion}.
-
-	\item Comportamiento Humano: La forma en como se comporta el ser humano a través de la sociedad sirve como fuente para diseñar
-		algoritmos capaces de resolver problemas complejos \parencite{agrawal2021metaheuristic}.
-\end{itemize}
+	Estos métodos no garantizan encontrar el óptimo global y su rendimiento depende del
+	problema y de la configuración utilizada. Por el teorema \textit{``No Free Lunch''},
+	no se puede asumir que un algoritmo sea mejor para todos los problemas
+	\parencite{aribowo2026conceptual,almufti2022lion}. Por ello, en este trabajo se
+	compara GA, SA y GA-SA en problemas discretos y continuos.
 
 
 
@@ -849,16 +463,8 @@
 		\end{equation}
 	\end{itemize}
 
-	En algunas ocasiones, el problema a optimizar puede resultar más complejo y requiere diferentes funciones objetivo al mismo tiempo,
-	llamándose un problema de \textit{``Optimización multiobjetivo''}.
-	
-	En la vida real se encuentras distintos problemas multiobjetivo, un ejemplo básico resulta en
-	en la ruta del trabajo a la casa, donde se busca minimizar el tiempo de viaje, maximizar la eficiencia de combustible y minimizando la cantidad de 
-	tráfico, donde cada objetivo puede entrar en conflicto con otro, haciendo mejor un objetivo pero otro resulta peor; por lo tanto, se requiere un
-	compromiso entre los objetivos, lo que se conoce como \textit{``Frente de Pareto''}~\parencite{yang2010introduction}. \\
-
-	Dado una función objetivo o multiobjetivo, se puede caer en la trampa de encontrar soluciones falsas o locales, ya que una función puede contener múltiples 
-	máximos y mínimos locales, haciendo que el algoritmo se atasque en un óptimo local impidiendo que converga en el máximo o mínimo global. 
+	Algunas funciones pueden contener varios máximos o mínimos locales, lo que dificulta
+	que el algoritmo encuentre el óptimo global.
 	
 	
 
@@ -876,74 +482,16 @@
 
 
 
-	De forma similar, \textcite{Ovidiu2023} menciona que los problemas de la vida diaria solo se puede conocer muy pocos parámetros dado que diversos factores externos
-	siempre influyen en el resultado final; por lo tanto, se requiere un algoritmo capaz de adaptarse a los cambios y encontrar la mejor solución posible. El ejemplo previo de
-	la ruta del trabajo a la casa puede verse afectado por el clima, algún accidente de tránsito, etc. Estos parámetros afectan severamente la solución. El nombre que recibe
-	estos problemas es \textit{``Problemas de optimización estocásticos''}, donde la solución óptima puede cambiar con el tiempo o los cambios en los parámetros.\\
-
-
-	
-	\textcite{yang2010introduction} propone una taxonomía de problemas de optimización, la cual se puede observar en la figura \ref{fig_ch2:taxonomia}, donde se puede clasificar 
-	un cierto problema de optimización en base a seis factores principales, los cuales son: \textit{Objetivo}, \textit{Restricción}, \textit{Paisaje}, \textit{Función}, 
-	\textit{Tipo de variable} y \textit{Determinismo}. Por lo tanto, la imagen de la figura \ref{fig_ch2:taxonomia} se observan estos factores y sus subfactores,
-	los cuales permiten clasificar un problema de optimización en base a sus características.\\ 
+	\textcite{yang2010introduction} clasifica los problemas de optimización según sus
+	características. En este trabajo se consideran principalmente el tipo de variable y
+	el paisaje de búsqueda, que distinguen los problemas discretos de los continuos y
+	permiten describir la presencia de óptimos locales.
 
 
   
 
 
 
-	\begin{figure}[htbp]
-		\centering
-		\resizebox{0.95\columnwidth}{!}{$\displaystyle 
-			\text{\textbf{Optimización}} 
-			\left\{
-				\begin{array}{l}
-					\textbf{Objetivo} \left\{
-					\begin{array}{l}
-						\text{Un objetivo} \\
-						\text{Múltiples objetivos}
-					\end{array}
-					\right. \\[5ex]
-					\textbf{Restricción} \left\{
-					\begin{array}{l}
-						\text{Sin restricciones} \\
-						\text{Con restricciones}
-					\end{array}
-					\right. \\[5ex]
-					\textbf{Paisaje} \left\{
-					\begin{array}{l}
-						\text{Unimodal} \\
-						\text{Multimodal}
-					\end{array}
-					\right. \\[5ex]
-					\textbf{Función} \left\{
-					\begin{array}{l}
-						\text{Lineal} \\
-						\text{No lineal} \\
-						\text{Cuadrática}
-					\end{array}
-					\right. \\[5ex]
-					\textbf{Tipo de variable} \left\{
-					\begin{array}{l}
-						\text{Discreta} \\
-						\text{Continua} \\
-						\text{Mixta}
-					\end{array}
-					\right. \\[5ex]
-					\textbf{Determinismo} \left\{
-					\begin{array}{l}
-						\text{Determinístico} \\
-						\text{Estocástico}
-					\end{array}
-				\right.
-				\end{array}
-			\right.
-			$}
-
-		\caption[Taxonomía de problemas de optimización]{Taxonomía de problemas de optimización  \parencite{yang2010introduction}}
-		\label{fig_ch2:taxonomia}
-	\end{figure}
 
 
 
@@ -959,122 +507,42 @@
 	\label{sec:AlgoritmoGenetico}
 
 
-	La idea base de un algoritmo genético es la adaptación de un ser vivo en su entorno, que Charles Darwin introdujo 
-	en su libro \textit{``El origen de las especies''} en 1859, donde menciona que los organismos más aptos sobreviven
-	y se reproducen, mientras que los organismos menos aptos se extinguen \parencite{darwin1859origin}. 
-
-	Esta idea fue clave para \textcite{holland1975adaptation} y con ayuda de sus estudiantes y colegas de la Universidad de
-	Michigan (MIT), introdujeron el concepto de algoritmos genéticos como una novedosa forma de resolver problemas basándose 
-	en los principios de la evolución y la selección natural.
+	El algoritmo genético se basa en los principios de evolución y selección natural.
+	Esta idea fue desarrollada por \textcite{holland1975adaptation} a partir de los
+	principios descritos por Darwin \parencite{darwin1859origin}.
 
 
-	\textcite{siew2017crossover} y \textcite{ma2026review} establecen que las generaciones de soluciones deben de seguir 
-	un proceso para garantizar una solución global en lugar de estancarse en una solución local, el cual diversos operadores
-	deben de ser aplicados a la población de soluciones para cada generación, los cuales son:
+	En cada generación se aplican distintos operadores a la población de soluciones
+	\parencite{siew2017crossover,ma2026review}:
 
 	\begin{itemize}
-		\item Selección: Se asigna una probabilidad dependiendo de la función objetivo para cada individuo, donde los 
-			individuos con mejor puntaje se consideran como padres y los de peor puntaje se descartan.
-		\item Cruza: Agrupa distintos segmentos de los genes de los padres para generar un nuevo descendiente,
-			que buscará alcanzar una mejor solución global.
-		\item Mutación: Se realiza una pequeña alteración aleatoria hacia los genes del descendiente para ampliar la diversidad de la población
-			para evitar alcanzar una posible solución local y tratando que con la diversidad de genes se pueda encontrar una
-			solución global.
+		\item Selección: Se eligen padres de acuerdo con el valor de la función objetivo.
+		\item Cruza: Se combinan partes de los padres para generar nuevos descendientes.
+		\item Mutación: Se modifican algunos genes para mantener la diversidad de la población.
 	\end{itemize}
-
-El pseudocódigo \ref{alg:algoritmo-genetico} presenta la implementación del
-algoritmo genético utilizada en esta investigación.
-
-\input{figures/algorithms/algoritmo_genetico.tex}
 
 \subsubsection{Recocido simulado (SA)}
   \label{sec:RecocidoSimulado}
 
-	En la metalurgia existen diferentes tratamientos termicos que se aplican 
-  a los aceros, algunos de ellos son: el normalizado, el templado, el revenido y el recocido.
-  Estos tratamientos hacen uso de ciclos de calentamiento y enfriamiento 
-  en tiempos y temperaturas controladas, buscando alterar sus propiedades mecanicas 
-  y mejorar el desempeno del acero \parencite{diazdelcastillo2012aceros}. 
+	El recocido simulado se inspira en el proceso de recocido de los metales, en el que
+	el enfriamiento controlado modifica sus propiedades \parencite{diazdelcastillo2012aceros}.
+	En el algoritmo, una temperatura alta permite explorar más soluciones, mientras que
+	una temperatura baja favorece la búsqueda local.
 
-  \textcite{ledesma2008practical} menciona que para aplicar este tratamiento
-  se deben de seguir estos pasos: 
-  \begin{enumerate}
-    \item Calentar el material hasta antes de alcanzar su punto de fusion
-    \item Enfriar el material de forma controlada \label{itm:sa-enfriamiento}
-  \end{enumerate}
-
-  En el paso~\ref{itm:sa-enfriamiento}, se debe de tener cuidado de enfriar el amterial controladamente dado que si se enfria 
-  rapidamente, el material puede sufrir alteraciones indeseadas en su estructura
-  ocasionando que se rompa o se debilite. 
-
-  Si se aplica esta analogia al proceso de optimizacion para
-  encontrar el maximo o minimo de un problema en especifico, se puede decir
-  que el nivel de temperatura representa:
-
-  \begin{itemize}
-    \item Altas temperaturas: El algoritmo explora ampliamente el espacio de soluciones
-    \item Bajas temperaturas: El algoritmo explota localmente el espacio de soluciones
-  \end{itemize}
-
-  Por lo tanto, el nivel de temperatura inflencia directamente la calidad de la
-  solucion generada en cada iteracion \(x^k\). Si se busca enfriar la temperatura
-  gradualmente es necesario introducir un factor de enfriamiento que controle
-  cómo disminuye la temperatura desde una temperatura inicial \(T_{ini}\)
-  hasta una temperatura final \(T_{fin}\).
-  
-  \textcite{peprah2017optimal} muestra que existen distintas formas de enfriamiento,
-  como lo es el enfriamiento lineal y el enfriamiento geométrico.
-
-  El enfriamiento lineal decrece de forma constante en cada iteracion, matematicamente 
-  es expresado de la forma
-  \begin{equation}
-    T_{k+1} = T_k - \Delta T
-    \label{eq:enfriamiento-lineal}
-  \end{equation}
-
-  Donde:
-  \begin{itemize}
-    \item \(T_{k+1}\) es la nueva temperatura en la iteración \(k+1\)
-    \item \(T_k\) es la temperatura en la iteración \(k\)
-    \item \(\Delta T\) es la cantidad de temperatura constante que se reduce en cada iteración, generalmente 
-      el intervalo es [0.1, 0.2]
-  \end{itemize}
-
-
-  El enfriamiento geometrico decrece de una forma proporcional a 
-  la temperatura registrada en cada iteracion por el factor de enfriamiento
-  se modela de la forma de la ecuacion \ref{eq:enfriamiento-geometrico}
+  \textcite{peprah2017optimal} describe distintos esquemas de enfriamiento. En el esquema
+  geométrico, la temperatura se reduce de forma proporcional:
 
   \begin{equation}
-    T_{k+1} = \beta^k T_k
+    T_{k+1} = \beta T_k
     \label{eq:enfriamiento-geometrico}
   \end{equation}
 
-  Donde:
-  \begin{itemize}
-    \item \(T_{k+1}\) es la nueva temperatura en la iteración \(k+1\)
-    \item \(T_k\) es la temperatura en la iteración \(k\)
-    \item \(\beta\) es el factor de enfriamiento geométrico, generalmente en el intervalo [0.8, 0.99]
-  \end{itemize}
+  Donde \(T_k\) es la temperatura actual y \(\beta\) es el factor de enfriamiento.
 
-  En la investigacion de \textcite{andresen2008open} se analiza el comportamiento
-  de ambos esquemas de enfriamiento, tanto la lineal como la geométrica, 
-  mostrando una superioridad en el enfriamiento geometrico en diversos
-  problemas de optimización dado que permite que la temperatura
-  tienda a cero \(T \rightarrow 0 \) cuando el numero de iteraciones
-  crezca indefinidamente o tienda a infinito \(T \rightarrow \infty\).
-
-  Esta superioridad en el enfriamiento geometrico se debe al factor
-  geométrico \(\beta\), dado que en cada iteracion si se escoje un factor
-  cercano a 1, la temperatura disminuye de manera muy lentamente dado que en cada
-  iteracion se queda con la misma temperatura, por ejemplo con \(\beta\)=0.1
-  queda el 10 \% de la temperatura anterior y con \(\beta\)=0.95 queda el 95 \% 
-  de la temperatura.
-
-  Por lo tanto, la nueva solucion puede tener dos posibilidades, una mejoria en la solucion 
-  y una peor solucion que la actual, donde se toma en cuenta si se esta buscando 
-  maximizar o minimizar la funcion objetivo. En el caso de obtener una peor solucion, 
-  se ocupa una probabilidad de forma de la ecuacion \ref{eq:probabilidad-peor-solucion}: 
+  Por lo tanto, la nueva solución puede tener dos posibilidades: una mejoría en la solución 
+  y una peor solución que la actual, donde se toma en cuenta si se está buscando 
+  maximizar o minimizar la función objetivo. En el caso de obtener una peor solución, 
+  se ocupa una probabilidad de forma de la ecuación \ref{eq:probabilidad-peor-solucion}: 
   \begin{equation}
     P_{\text{aceptar}} = e^{\dfrac{\Delta f}{T}}
     \label{eq:probabilidad-peor-solucion}
@@ -1092,20 +560,20 @@ algoritmo genético utilizada en esta investigación.
     \item \(T\) es la temperatura actual
   \end{itemize}
 
-  Esta probabilidad de aceptacion se introduce debido a que permite que el 
-  recocido simulado pueda salir de optimos locales y explorar nuevas regiones
+  Esta probabilidad de aceptación se introduce debido a que permite que el 
+  recocido simulado pueda salir de óptimos locales y explorar nuevas regiones
   del espacio de soluciones.
 
   Sin embargo, para que no se vuelva dependiente del factor de enfriamiento, 
-  al recocido simulado integra una pequena perturbacion aleatoria \(\Delta x\),
-  el cual permite que en las primeras iteraciones pueda explorar libremente
-  mas regiones del espacio de soluciones y cuando se encuentre en las ultimas
-  iteraciones, la perturbacion se vuelve mas pequena para que se enfoque en 
-  la explotacion del espacio de soluciones. Esta perturbacion \(\Delta x\)
-  se calcula mediante un distribucion Gaussiana lo que permite 
+  al recocido simulado integra una pequeña perturbación aleatoria \(\Delta x\),
+  el cual permite que, en las primeras iteraciones, pueda explorar libremente
+  más regiones del espacio de soluciones y, cuando se encuentre en las últimas
+  iteraciones, la perturbación se vuelve más pequeña para que se enfoque en 
+  la explotación del espacio de soluciones. Esta perturbación \(\Delta x\)
+  se calcula mediante una distribución gaussiana, lo que permite 
   generar perturbaciones aleatorias con una desviación estándar controlada 
-  y cercanas a la solucion que actualmente este siendo evaluada, esta perturbaccion
-  tiene la forma de la ecuacion \ref{eq:perturbacion-aleatoria}
+  y cercanas a la solución que actualmente esté siendo evaluada. Esta perturbación
+  tiene la forma de la ecuación \ref{eq:perturbacion-aleatoria}:
   
   \begin{equation}
     \Delta x_i \sim \mathcal{N}\left(0,\sigma T\right)
@@ -1121,84 +589,210 @@ algoritmo genético utilizada en esta investigación.
   \end{itemize}
 
 
-  El comportamiento del recocido simiulado que se usa en esta investigacion,
-  se presenta en el pseudocódigo \ref{alg:recocido-simulado} que se basa en el 
-  algoritmo de \textcite{cuevas2020metaheuristic}. La implementación completa
-  del algoritmo de recocido simulado se encuentra en la versión 1.0.0 del
-  repositorio desarrollado por \textcite{gomez2026metaheuristics}.
-
-  \input{figures/algorithms/recocido_simulado.tex}
 
 \subsubsection{Hibridación GA-SA}
 \label{sec:HibridacionGASA}
 
-  El algoritmo genetico tiene buenas caracteristicas al momento de explorar
-  en el espacio de busqueda, sin embargo al momento de explotar soluciones 
-  cercanas a una vecindad, su rendimiento puede ser en algunos casos no 
-  tan eficiente \parencite{ma2026review}. 
-  El recocido simulado, tiene una gran capacidad para explotar soluciones cercanas
-  a una vecindad, el cual permite salir de optimos locales debido 
-  al factor de enfriamiento \parencite{anghinolfi2008intensification}.
-  Por lo tanto, si dos algoritmos tienen caracteristicas que se pueden complementar
-  uno con el otro, resulta en una buena idea combinar ambos algoritmos para 
-  aprovechar las fortalezas de ambos algoritmos y reducir sus debilidades. 
-  Esta estrategia de combinacion se conoce como hibridacion de metaheurísticas, 
-  donde se busca combinar ciertas partes de los algoritmos para obtener un 
-  modelo hibrido mas robusto y eficiente. La combinacion es posible de mas de dos algoritmos,
-  sin embargo, se debe de tener en cuenta que al momento de combinar varios algoritmos, el 
-  coste computacional puede aumentar significativamente, lo que podria hacer inviable 
-  el uso de la hibridacion \parencite{blum2008hybrid}.
+  El GA permite explorar el espacio de búsqueda mediante una población de soluciones,
+  mientras que el SA permite explotar soluciones cercanas a una solución actual
+  \parencite{ma2026review,anghinolfi2008intensification}. La hibridación GA-SA combina
+  ambos métodos, aunque puede aumentar el costo computacional \parencite{blum2008hybrid}.
 
-  En el caso de esta investigacion, se propone hacer uno de la combinacion del
-  algoritmo genetico con el recocido simulado, donde el algoritmo comienza
-  con el algoritmo genetico generando una poblacion inicial donde se enfoca en 
-  explorar el espacio de soluciones, mientras que el recocido simulado
-  en una iteracion determinada se encarga tomar uno o varios individuos elites de la
-  poblacion donde su valor de aptitud sea alto o bajo, respectivamente el problema a optimizar,
-  para que se puedan explotar y verificar soluciones vecinas a dichos elites seleccionados, esto
-  permite el escape de optimos locales y mejorar la calidad de las soluciones 
-  obtenidas \parencite{sedoud2025comparative}. El pseudocódigo correspondiente se presenta 
-  en el algoritmo \ref{alg:hibridacion-ga-sa}.
+  En este trabajo, el GA genera la población y el SA mejora uno o varios individuos élite.
+  Las soluciones refinadas se reincorporan a la población para continuar con la evolución
+  \parencite{sedoud2025comparative,ariyani2018hybrid}. Esta forma de combinación se
+  describe con más detalle en el pseudocódigo del algoritmo \ref{alg:hibridacion-ga-sa}
+  que se presenta en la metodología.
 
-  La desicion de combinar estos dos algoritmos de esta forma radica en la 
-  investigacion de \textcite{ariyani2018hybrid}, donde compara 4 formas distintas 
-  de combinar ambos algoritmos, los cuales son:
 
-  \begin{itemize}
-    \item GA + SA version 1: Se ejecuta GA y se selecciona el mejor y peor individuo 
-      de la poblacion para aplicar SA.
-    
-    \item GA + SA version 2: Se ejecuta GA primero y luego se selecciona aleatoriamente un individuo
-      aleatorio para aplicar SA
 
-    \item GA + SA version 3: Se ejecuta SA primero y luego se selecciona aleatoriamente
-      los mejores individuos de diferentes ejecuciones para aplicar GA.
 
-    \item GA + SA version 4: Se ejecuta GA, en una iteracion determinada se ejecuta SA
-      sobre uno o varios individuos elite de la poblacion, los individuos afinados por
-      SA son reincorporados a la poblacion para continuar con la evolución del algoritmo.
-  \end{itemize}
 
-  Por lo tanto, los resultados de las investigaciones de \textcite{ariyani2018hybrid}
-  y de \textcite{smaili2024hybrid} muestran que la mejor combinacion que se puede 
-  usar resulta ser GA + SA version 4, dado que se permite afinar los mejores
-  individuos de cada generacion antes de continuar con la evolución del algoritmo.
 
-  \input{figures/algorithms/hibridacion_ga_sa.tex}
+
 
 \section{Estado del arte}
 
 \subsection{Estudios comparativos de GA, SA y GA-SA}
-blabla
 
-\subsection{Antecedentes en problemas de rutas y TSP}
-blabla
+  La comparación de algoritmos metaheurísticos es un paso fundamental al momento de
+  resolver un problema mediante metaheurísticas. Dado por el teorema \textit{No Free Lunch},
+  es requerido hacer una comparación cuidadosa de distintos algoritmos metaheurísticos 
+  \parencite{aribowo2026conceptual,almufti2022lion}. Por lo tanto, en este trabajo 
+  se analiza cómo en estudios previos se han comparado el algoritmo genético (GA),
+  el recocido simulado (SA) y la combinación de ambos mediante un algoritmo híbrido GA-SA
+  para resolver distintos tipos de problemas.
 
-\subsection{Antecedentes en QKP y optimización continua}
-blabla
+  \textcite{sedoud2025comparative} realiza un estudio comparativo entre el GA, SA y GA-SA
+  para la resolución del problema de programación \textit{flow shop}, el cual consiste
+  en encontrar la secuencia óptima de diversas tareas que se deben de ejecutar en distintas
+  máquinas. \textcite{sedoud2025comparative} compara el desempeño del GA, SA y GA-SA a través
+  de distintos tamaños de instancias del problema, tomando en cuenta el tiempo de ejecución
+  y la calidad de las soluciones obtenidas. Sin embargo, esta investigación corresponde a un
+  problema de programación de tareas y no permite determinar si el mismo comportamiento
+  registrado por \textcite{sedoud2025comparative} se mantiene en problemas como TSP, QKP o Rastrigin.
+
+  De forma similar, \textcite{ariyani2018hybrid} compararon el desempeño de cuatro formas
+  distintas de hibridar GA-SA para un problema de ruteo de vehículos con múltiples viajes
+  y ventanas de tiempo. Sus resultados muestran que la forma en como se realiza la combinación
+  entre GA y SA afecta demasiado a los resultados en términos de la calidad de las soluciones. 
+  Obteniendo que la hibridación que se propone en este trabajo resulta tener mejores resultados
+  frente a las otras tres formas de hibridación que comparan.
+  
+  Estos estudios demuestran que existen distintas formas de aplicar GA, SA y GA-SA en distintos problemas;
+  sin embargo, no consideran problemas como TSP, QKP o Rastrigin. Por ellos, es necesario revisar
+  la literatura existente para los casos en específico de TSP, QKP y Rastrigin.
+
+
+\subsection{Antecedentes en problemas TSP}
+
+  El conjunto de datos que se propone a usar en este trabajo para el TSP corresponde
+  a la ciudad de Berlín, el cual contiene 52 lugares de interés. Este conjunto de datos
+  es proporcionado por \textcite{reinelt1991tsplib} y es analizado en la sección de metodología.
+
+  En la investigación de \textcite{botsali2020analysis} compara el GA contra SA en el mismo
+  conjunto de datos proporcionado por \textcite{reinelt1991tsplib}, además de usar 
+  conjunto de datos adicionales para completar la evaluación de los algoritmos y determinar
+  que conforme aumenta los lugares de interés, el desempeño de los algoritmos se ve afectado.
+  Además, la influencia de la configuración de los algoritmos afecta en la calidad de las soluciones.
+  La investigación de \textcite{botsali2020analysis} resulta relevante porque compara
+  dos algoritmos, GA y SA, que son usados en esta investigación con el mismo conjunto de datos.
+
+  \textcite{contreras2015automatic} aborda cómo la combinación de los operadores de 
+  cruza y mutación pueden mejorar las soluciones obtenidas en el conjunto de datos de Berlín.
+  A su vez, \textcite{hussain2022genetic} evalúa el método de selección por torneo en el mismo 
+  conjunto de datos, permitiendo observar que los operadores de GA son un punto clave al momento
+  de implementar el GA para la resolución de problemas.
+
+
+
+
+\subsection{Antecedentes en QKP}
+
+  \textcite{billionnet2004using,billionnet2004lagrangian,billionnetSoutifQkpInstances} 
+  recopilan distintos conjuntos de datos para el QKP, el cual contiene el conjunto de datos
+  denominado \textit{jeu\_100\_25\_1.txt}, el cual se muestra a detalle en la sección de metodología.
+
+  \textcite{li2019angle} hace uso del GA convencional para comparar su rendimiento contra
+  algoritmos genéticos basados en computación cuántica. Encontrando que, para el mismo conjunto 
+  de datos, \textit{jeu\_100\_25\_1.txt}, el óptimo global se encuentra en 18,558 unidades. Permitiendo
+  identificar el antecedente de GA en la misma instancia que se usará en esta investigación.
+
+  El estudio de \textcite{bontekoe2023translating} compara los datos \textit{jeu\_100\_25\_1.txt} contra
+  diversos conjunto de datos bajo el algoritmo de SA, encontrando que la forma en como se 
+  representa las restricciones afectan el desempeño del algoritmo.
+
+  Estas investigaciones consultadas demuestran que el tipo de algoritmo, junto con la 
+  correcta configuración tanto de los operadores como de los parámetros y restricciones, afectan de manera
+  significativa a los algoritmos empleados. 
+
+
+
+\subsection{Antecedentes en la función de Rastrigin}
+
+
+  \textcite{xiang2013generalized} presenta una implementación del algoritmo SA para evaluar
+  distintas funciones de prueba, incluyendo la función de Rastrigin en 30 dimensiones. Este
+  estudio se vuelve relevante dado que en la presente investigación se propone hacer uso 
+  de las mismas dimensiones para evaluar esta función continua descrita en la sección de metodología.
+
+  \textcite{ling2007improved} analiza la importancia de los operadores de cruza y mutación en
+  funciones de prueba continuas para evaluar el desempeño de GA en dichas funciones,
+  siendo relevante las 30 dimensiones para la función de Rastrigin. Con ayuda de la
+  investigación de \textcite{aivaliotisapostolopoulos2022swarming} se compara el GA contra un 
+  algoritmo híbrido que combina GA con el algoritmo de optimización por enjambre de partículas (PSO),
+  mostrando así la relevancia de probar nuevos enfoques de hibridación en la optimización 
+  de funciones continuas.
+
+
+
+
 
 \subsection{Síntesis crítica y brecha de investigación}
-blabla
+
+
+  Los trabajos citados en esta sección se resumen en la tabla \ref{tab:estado-arte-ga-sa},
+  donde se muestran los autores, el problema que se abordó junto con el 
+  algoritmo metaheurístico estudiado.
+  En la tabla \ref{tab:estado-arte-ga-sa} se muestran que GA, SA, GA-SA se han usado en 
+  diversas aplicaciones de optimización para problemas de rutas, selección de objetos y 
+  optimización continua. El desempeño depende estrictamente de los operadores de GA, la 
+  configuración de los parámetros y cómo se manejan las restricciones.
+
+  Estos estudios evidencian que el uso del mismo conjunto de datos, ya sea para TSP o QKP, 
+  pueden arrojar resultados distintos dependiendo la configuración. Por ello, no permite
+  establecer cómo se comporta GA, SA y GA-SA al momento de evaluar conjuntamente dichos
+  algoritmos para problemas como TSP, QKP o Rastrigin.
+  La comparación propuesta en esta investigación busca identificar las diferencias entre
+  las soluciones obtenidas bajo las mismas condiciones de experimentación, sin asumir 
+  que un algoritmo tenga mejor rendimiento que otro.
+
+
+  \begin{table*}[t]
+    \centering
+    \caption{Estudios sobre metaheurísticas citados en el estado del arte.}
+    \label{tab:estado-arte-ga-sa}
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{p{0.27\textwidth}p{0.33\textwidth}p{0.36\textwidth}}
+      \hline
+      Estudio & Problema & Algoritmos \\
+      \hline
+      Sedoud y Hassam \parencite{sedoud2025comparative}
+        & Programación del flujo de tareas en distintas máquinas para minimizar el tiempo total de finalización.
+        & GA, SA y GA-SA. \\
+      Ariyani et al. \parencite{ariyani2018hybrid}
+        & Ruteo de vehículos con múltiples viajes y ventanas de tiempo
+        & Variantes híbridas de GA-SA. \\
+      Botsali y Alaykiran \parencite{botsali2020analysis}
+        & TSP con berlin52 y otras instancias de TSPLIB
+        & GA y SA. \\
+      Contreras-Bolton y Parada \parencite{contreras2015automatic}
+        & TSP con berlin52 y otras instancias de TSPLIB
+        & GA con combinación de operadores. \\
+      Hussain et al. \parencite{hussain2022genetic}
+        & TSP con berlin52 y otras instancias de TSPLIB
+        & GA con selección por torneo. \\
+      Li \parencite{li2019angle}
+        & QKP con \textit{jeu\_100\_25\_1.txt} y otras instancias de referencia
+        & GA y algoritmo evolutivo inspirado en computación cuántica. \\
+      Bontekoe et al. \parencite{bontekoe2023translating}
+        & QKP con \textit{jeu\_100\_25\_1.txt} y otras instancias de referencia
+        & SA. \\
+      Xiang et al. \parencite{xiang2013generalized}
+        & Función de Rastrigin y otras aplicaciones
+        & SA generalizado. \\
+      Ling y Leung \parencite{ling2007improved}
+        & Funciones de prueba continuas
+        & GA con operadores de cruza y mutación. \\
+      Aivaliotis-Apostolopoulos y\newline Loukidis \parencite{aivaliotisapostolopoulos2022swarming}
+        & Funciones de prueba continuas y TSP
+        & GA, PSO y su hibridación. \\
+      \hline
+    \end{tabular}
+  \end{table*}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 \section{Metodología}
 
@@ -1216,7 +810,7 @@ blabla
     \item Gráficos: Intel UHD Graphics y NVIDIA T1200 Laptop GPU.
   \end{itemize}
 
-  Mientras que para el ambiente de desarrollo del algoritmo genético, se usó 
+  Mientras que para el ambiente de desarrollo del algoritmo genético se usó 
   Python v3.12 como lenguaje de programación con el uso de las siguientes librerías:
   
   \begin{itemize}
@@ -1285,11 +879,27 @@ blabla
     \item Semilla inicial $seed$ = valor aleatorio entre 1 y 1000
   \end{itemize}
 
+  El pseudocódigo del algoritmo genético utilizado en esta investigación se presenta
+  en el algoritmo \ref{alg:algoritmo-genetico}.
+
+  \input{figures/algorithms/algoritmo_genetico.tex}
+
 \subsubsection{Configuración de SA}
 blabla
 
+  El pseudocódigo de SA se basa en el algoritmo de \textcite{cuevas2020metaheuristic}.
+  La implementación completa se encuentra en la versión 1.0.0 del repositorio de
+  \textcite{gomez2026metaheuristics}.
+
+  \input{figures/algorithms/recocido_simulado.tex}
+
 \subsubsection{Configuración de GA-SA}
 blabla
+
+  El pseudocódigo de la hibridación GA-SA se presenta en el algoritmo
+  \ref{alg:hibridacion-ga-sa}.
+
+  \input{figures/algorithms/hibridacion_ga_sa.tex}
 
 \subsection{Protocolo y métricas de evaluación}
 

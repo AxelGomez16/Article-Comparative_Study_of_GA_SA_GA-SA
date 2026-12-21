@@ -1,10 +1,10 @@
 \section{Introducción}
 
-  En el mundo real existen diversos problemas que no pueden ser resueltos mediante
+  En el mundo real existen diversos problemas que son difíciles de resolver mediante
   métodos exactos debido a diversas restricciones y un amplio espacio de búsqueda,
   lo que dificulta encontrar la solución óptima en problemas combinatorios
   como la mejor ruta en un sistema de transporte o la selección
-  de objetos, asi como en problemas continuos con paisajes multimodales.
+  de objetos, así como en problemas continuos con paisajes multimodales.
   Para mitigar estas dificultades, se han desarrollado
   distintos métodos para evaluar algunas soluciones presentes en el
   espacio de búsqueda sin tener que recurrir a la evaluación de todos
@@ -21,7 +21,7 @@
   No sería adecuado asumir que un solo algoritmo tendrá mejor rendimiento
   para todos los problemas de la misma clase \parencite{aribowo2026conceptual}.
   Por esto, resulta conveniente comparar algunos algoritmos bajo
-  las mismas condiciones de evaluación para resolver problemas
+  un protocolo de evaluación en común para resolver problemas
   que se pueden encontrar en la vida cotidiana \parencite{yang2010introduction}.
 
   Por lo tanto, en esta investigación se propone estudiar el problema
@@ -30,22 +30,38 @@
   regresando a la ciudad inicial \parencite{bellmore1968traveling}. El 
   problema de la mochila cuadrática (QKP) se estudia en esta investigación
   para determinar qué combinación de objetos maximiza el
-  valor total de la mochila sin exceder su capacidad \parencite{galli2025quadratic}.
-  Además de un problema continuo que es muy usado para evaluar
-  métodos de optimización debido a su cantidad de óptimos locales, el cual
-  se denomina la función Rastrigin \parencite{rastrigin1974extremal}.
+  valor total de la mochila considerando los beneficios individuales y por pares,
+  sin exceder la capacidad de la mochila \parencite{galli2025quadratic}.
+  Además, se considera la función de Rastrigin que es muy usada para evaluar
+  métodos de optimización debido a su cantidad de óptimos 
+  locales \parencite{rastrigin1974extremal}.
   Con este conjunto de problemas, se podrá analizar el comportamiento de
   GA, SA y GA-SA en espacios de búsqueda tanto discretos como continuos.
 
-  Los antecedentes de  GA, SA y la hibridación de GA-SA 
-  citados en estas investigaciones
-  \parencite{sedoud2025comparative, ariyani2018hybrid, smaili2024hybrid}
-  son utilizados en aplicaciones o configuraciones
-  específicas. Por lo tanto,
-  sus resultados no permiten establecer cómo se
-  compara GA, SA y GA-SA en los problemas combinatorios TSP y QKP,
-  asi como la función continua de Rastrigin bajo una experimentación en común. 
+  En estudios previos, se ha comparado el uso y desempeño de 
+  GA, SA y GA-SA en distintos problemas de optimización. 
+  \textcite{sedoud2025comparative} comparan estos algoritmos para resolver
+  el problema de programación del flujo de tareas en distintas máquinas, mientras
+  que \textcite{ariyani2018hybrid} estudian las distintas formas de hibridar
+  GA-SA para el ruteo de vehículos con múltiples viajes y ventanas de tiempo.
 
+  Para el TSP, \textcite{botsali2020analysis} comparan GA y SA utilizando el
+  conjunto de datos de la ciudad de Berlin entre otros conjuntos de instancias.
+  En el caso de QKP, \textcite{li2019angle} evalúa GA junto con otros algoritmos
+  genéticos inspirados en computación cuántica, mientras que para  
+  \textcite{bontekoe2023translating} estudia cómo se comporta SA 
+  en distintas formulaciones del QKP.
+  Para la función de Rastrigin, se han utilizado GA y SA en 30 dimensiones 
+  \parencite{xiang2013generalized,ling2007improved}.
+
+  A pesar de que los trabajos analizados hacen uso de algunos de los
+  algoritmos y problemas 
+  considerados en esta investigación, utilizan distintas configuraciones 
+  y condiciones de evaluación.
+  Por ello, sus resultados no permiten establecer cómo se comporta 
+  GA, SA y GA-SA al evaluar conjuntamente TSP, QKP y la función de Rastrigin
+  mediante un protocolo en común.
+  
   El objetivo de esta investigación es comparar el
   comportamiento de los algoritmos GA, SA y su hibridación GA-SA al
   resolver los problemas combinatorios TSP y el QKP
