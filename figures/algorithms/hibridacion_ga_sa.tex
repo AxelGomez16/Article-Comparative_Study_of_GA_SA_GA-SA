@@ -1,0 +1,53 @@
+\begin{algorithm}[htbp]
+  \floatname{algorithm}{Algoritmo}
+  \algrenewcommand\algorithmicrequire{\textbf{Entrada:}}
+  \algrenewcommand\algorithmicensure{\textbf{Salida:}}
+  \algrenewcommand\algorithmicwhile{\textbf{mientras}}
+  \algrenewcommand\algorithmicdo{\textbf{hacer}}
+  \algrenewcommand\algorithmicend{\textbf{fin}}
+  \algrenewcommand\algorithmicfor{\textbf{para}}
+  \algrenewcommand\algorithmicif{\textbf{si}}
+  \algrenewcommand\algorithmicthen{\textbf{entonces}}
+  \algrenewcommand\algorithmicreturn{\textbf{devolver}}
+  \algrenewcommand\algorithmicfunction{\textbf{función}}
+  \caption{Hibridación del algoritmo genético y recocido simulado}
+  \label{alg:hibridacion-ga-sa}
+  \footnotesize
+  \begin{algorithmic}[1]
+    \Require Función objetivo, límites, dirección de optimización y parámetros de GA y SA;
+      tamaño de población \(M\), máximo de generaciones \(G\), presupuesto de
+      evaluaciones \(N\), intervalo \(I\), número de élites \(K\) y límite de SA \(L\)
+    \Ensure Mejor solución encontrada \(x^\ast\) y su valor \(f^\ast\)
+    \State Inicializar \(n \gets 0\) y la mejor solución global
+    \State En cada evaluación, incrementar \(n\) y registrar la mejor solución global
+    \State Generar y evaluar una población inicial de \(M\) individuos
+    \For{\(g = 1,\ldots,G\)}
+      \If{\(g\) es múltiplo de \(I\)}
+        \State Seleccionar los \(K\) mejores individuos de la población actual
+        \For{cada individuo seleccionado mientras \(n < N\)}
+          \State \Call{Refinar}{individuo}
+        \EndFor
+      \EndIf
+      \If{\(g = G\) o \(N-n < M\)}
+        \While{\(n < N\)}
+          \State \Call{Refinar}{mejor individuo de la población actual}
+        \EndWhile
+      \EndIf
+      \State Registrar la población y sus valores
+      \If{\(n = N\)}
+        \State \textbf{Salir del ciclo}
+      \EndIf
+      \State Crear la siguiente población con elitismo, selección, cruza y mutación
+      \State Evaluar toda la nueva población
+    \EndFor
+    \State \Return estado que contiene \(x^\ast\) y \(f^\ast\)
+    \Function{Refinar}{individuo}
+      \State Reiniciar la temperatura de SA
+      \State Aplicar SA al individuo con hasta \(\min(L,N-n)\) evaluaciones
+      \State Contar la reevaluación del individuo dentro de ese límite
+      \If{la mejor solución de SA mejora estrictamente al individuo}
+        \State Reemplazar el individuo y su valor por los obtenidos con SA
+      \EndIf
+    \EndFunction
+  \end{algorithmic}
+\end{algorithm}

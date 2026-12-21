@@ -276,6 +276,8 @@
 % %% bibliography
 \RequirePackage{chapterbib}
 \RequirePackage[sectionbib,numbers,sort&compress,merge,round]{natbib}
+\providecommand{\parencite}[1]{\citep{#1}}
+\providecommand{\textcite}[1]{\citet{#1}}
 \setlength{\bibsep}{0.0pt}
 \bibliographystyle{style/axelgomez-bib}
 \renewcommand{\bibsection}{} % Remove header

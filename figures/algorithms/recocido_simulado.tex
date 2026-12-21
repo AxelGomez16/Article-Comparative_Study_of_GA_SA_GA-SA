@@ -1,0 +1,54 @@
+\begin{algorithm}[htbp]
+  \floatname{algorithm}{Algoritmo}
+  \algrenewcommand\algorithmicrequire{\textbf{Entrada:}}
+  \algrenewcommand\algorithmicensure{\textbf{Salida:}}
+  \algrenewcommand\algorithmicwhile{\textbf{mientras}}
+  \algrenewcommand\algorithmicdo{\textbf{hacer}}
+  \algrenewcommand\algorithmicend{\textbf{fin}}
+  \algrenewcommand\algorithmicfor{\textbf{para}}
+  \algrenewcommand\algorithmicif{\textbf{si}}
+  \algrenewcommand\algorithmicthen{\textbf{entonces}}
+  \algrenewcommand\algorithmicelse{\textbf{si no}}
+  \algrenewcommand\algorithmicrepeat{\textbf{repetir}}
+  \algrenewcommand\algorithmicuntil{\textbf{hasta que}}
+  \algrenewcommand\algorithmicreturn{\textbf{devolver}}
+  \caption{Recocido simulado}
+  \label{alg:recocido-simulado}
+  \footnotesize
+  \begin{algorithmic}[1]
+    \Require Función objetivo \(f\), límites \([\ell_i,u_i]\), máximo de evaluaciones \(N\),
+      temperaturas \(T_{\mathrm{ini}}\) y \(T_{\mathrm{fin}}\), factor de enfriamiento \(\beta\),
+      escala de perturbación \(\sigma\) y dirección de optimización
+    \Ensure Mejor solución encontrada \(x^\ast\) y su valor \(f^\ast\)
+    \State Elegir una solución inicial factible \(x\), dada o aleatoria
+    \State Evaluar \(f(x)\); asignar \(x^\ast \gets x\), \(f^\ast \gets f(x)\)
+    \State \(T \gets T_{\mathrm{ini}}\), \(n \gets 1\); registrar el estado inicial
+    \While{\(n < N\)}
+      \For{cada dimensión \(i\)}
+        \If{\(\ell_i = u_i\)}
+          \State \(y_i \gets \ell_i\)
+        \Else
+          \State \(j \gets 0\)
+          \Repeat
+            \State Muestrear \(y_i\) de una normal con media \(x_i\) y desviación estándar \(\sigma T\)
+            \State \(j \gets j+1\)
+          \Until{\(\ell_i \leq y_i \leq u_i\) o \(j = 10000\)}
+          \If{\(y_i\) está fuera de \([\ell_i,u_i]\)}
+            \State \textbf{Error:} no se pudo generar una coordenada factible
+          \EndIf
+        \EndIf
+      \EndFor
+      \State Evaluar \(f(y)\)
+      \State \(\Delta \gets f(y)-f(x)\) para maximizar; \(\Delta \gets f(x)-f(y)\) para minimizar
+      \If{\(\Delta \geq 0\) o un valor uniforme \(r \in [0,1)\) cumple \(r < e^{\Delta/T}\)}
+        \State \(x \gets y\), \(f(x) \gets f(y)\)
+      \EndIf
+      \If{\(f(x)\) mejora estrictamente \(f^\ast\)}
+        \State \(x^\ast \gets x\), \(f^\ast \gets f(x)\)
+      \EndIf
+      \State Registrar el estado de la iteración
+      \State \(T \gets \max(T_{\mathrm{fin}}, \beta T)\), \(n \gets n+1\)
+    \EndWhile
+    \State \Return estado que contiene \(x^\ast\) y \(f^\ast\)
+  \end{algorithmic}
+\end{algorithm}

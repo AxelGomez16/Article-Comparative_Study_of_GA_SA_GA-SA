@@ -1,0 +1,51 @@
+\begin{algorithm}[htbp]
+  \floatname{algorithm}{Algoritmo}
+  \algrenewcommand\algorithmicrequire{\textbf{Entrada:}}
+  \algrenewcommand\algorithmicensure{\textbf{Salida:}}
+  \algrenewcommand\algorithmicwhile{\textbf{mientras}}
+  \algrenewcommand\algorithmicdo{\textbf{hacer}}
+  \algrenewcommand\algorithmicend{\textbf{fin}}
+  \algrenewcommand\algorithmicfor{\textbf{para}}
+  \algrenewcommand\algorithmicif{\textbf{si}}
+  \algrenewcommand\algorithmicthen{\textbf{entonces}}
+  \algrenewcommand\algorithmicelse{\textbf{si no}}
+  \algrenewcommand\algorithmicreturn{\textbf{devolver}}
+  \caption{Algoritmo genético}
+  \label{alg:algoritmo-genetico}
+  \footnotesize
+  \begin{algorithmic}[1]
+    \Require Función objetivo \(f\), límites \([\ell_i,u_i]\), tamaño de población \(M\),
+      máximo de generaciones \(G\), tasas de cruza \(p_c\) y mutación \(p_m\),
+      escala de mutación \(\sigma\) y dirección de optimización
+    \Ensure Mejor solución encontrada \(x^\ast\) y su valor \(f^\ast\)
+    \State Generar \(M\) individuos aleatorios dentro de los límites y evaluar la población
+    \State Inicializar \(x^\ast\) sin definir y \(f^\ast\) en \(-\infty\) al maximizar o \(+\infty\) al minimizar
+    \For{\(g = 1,\ldots,G\)}
+      \State Identificar el mejor individuo de la población actual
+      \If{su valor mejora estrictamente \(f^\ast\)}
+        \State Guardar el individuo y su valor en \(x^\ast\) y \(f^\ast\)
+      \EndIf
+      \State Registrar la población, sus valores y el mejor valor encontrado
+      \If{\(g < G\)}
+        \State Iniciar la nueva población con una copia del mejor individuo actual
+        \While{la nueva población tenga menos de \(M\) individuos}
+          \State Seleccionar cada padre mediante un torneo de tres individuos distintos
+          \If{se aplica cruza con probabilidad \(p_c\)}
+            \State Interpolar los padres con un factor aleatorio por dimensión
+          \Else
+            \State Copiar el primer padre como descendiente
+          \EndIf
+          \For{cada dimensión \(i\) del descendiente}
+            \If{se aplica mutación con probabilidad \(p_m\)}
+              \State Sumar ruido normal de media cero y desviación \(\sigma(u_i-\ell_i)\)
+            \EndIf
+            \State Ajustar la coordenada al intervalo \([\ell_i,u_i]\)
+          \EndFor
+          \State Agregar el descendiente a la nueva población
+        \EndWhile
+        \State Reemplazar y evaluar toda la población
+      \EndIf
+    \EndFor
+    \State \Return estado que contiene \(x^\ast\) y \(f^\ast\)
+  \end{algorithmic}
+\end{algorithm}

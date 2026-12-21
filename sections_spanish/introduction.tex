@@ -1,32 +1,54 @@
 \section*{Introducción}
 
-En el mundo real existen diversos problemas que no pueden ser resueltos mediante
-métodos exactos debido a restricciones como tiempo, dinero, recursos y
-complejidad. Estos problemas se pueden encontrar en casi todos los campos,
-como la ingeniería, la economía, las redes y las aplicaciones médicas. Por
-ello, deben tratarse con cuidado para obtener la mejor solución y la más
-eficiente. También depende del tipo de problema que se pretende resolver,
-considerando que algunos deben maximizarse o minimizarse
-\cite{talbi2009metaheuristics}.
+  En el mundo real existen diversos problemas que no pueden ser resueltos mediante
+  métodos exactos debido a diversas restricciones y un amplio espacio de búsqueda,
+  lo que dificulta encontrar la solución óptima en problemas combinatorios
+  como la mejor ruta en un sistema de transporte o la selección
+  de objetos, asi como en problemas continuos con paisajes multimodales.
+  Para mitigar estas dificultades, se han desarrollado
+  distintos métodos para evaluar algunas soluciones presentes en el
+  espacio de búsqueda sin tener que recurrir a la evaluación de todos
+  los posibles casos \parencite{talbi2009metaheuristics, almufti2017using}.
 
-Estos algoritmos sirven para resolver problemas muy complicados, particularmente
-problemas no lineales, no convexos, discontinuos, alta dimensionalidad,
-problemas de combinatoria y cualquier problema que se catalogue como
-\textit{``NP-Hard''}, que la traducción se entiende como problemas difíciles
-\textit{``No deterministas - Polinómicos''}, donde la solución no se encuentra
-dentro de un tiempo polinómico razonable~\cite{almufti2017using}.
+  Estos métodos se conocen como algoritmos metaheurísticos, donde
+  algunos ejemplos incluyen el algoritmo genético (GA),
+  recocido simulado (SA) y la combinación de ambos
+  (GA-SA) \parencite{almufti2022lion}. A pesar
+  de que existen diversos algoritmos, se debe de analizar y probar previamente
+  distintos algoritmos para resolver un problema en específico dado que
+  cada algoritmo resulta ser muy sensible a la configuración inicial
+  de sus parámetros y el tipo de problema que se desea resolver.
+  No sería adecuado asumir que un solo algoritmo tendrá mejor rendimiento
+  para todos los problemas de la misma clase \parencite{aribowo2026conceptual}.
+  Por esto, resulta conveniente comparar algunos algoritmos bajo
+  las mismas condiciones de evaluación para resolver problemas
+  que se pueden encontrar en la vida cotidiana \parencite{yang2010introduction}.
 
-Cada año se desarrollan numerosos algoritmos metaheurísticos (MA), inspirados en
-algoritmos evolutivos (EA), procesos físicos (PP), inteligencia de enjambre (SI)
-y comportamiento humano (HB) \cite{almufti2022lion,agrawal2021metaheuristic}.
-Sin embargo, el más popular y estudiado es el algoritmo genético (GA).
+  Por lo tanto, en esta investigación se propone estudiar el problema
+  del agente viajero (TSP), el cual consiste en encontrar la ruta
+  más corta entre un conjunto de ciudades, visitando cada ciudad una vez y
+  regresando a la ciudad inicial \parencite{bellmore1968traveling}. El 
+  problema de la mochila cuadrática (QKP) se estudia en esta investigación
+  para determinar qué combinación de objetos maximiza el
+  valor total de la mochila sin exceder su capacidad \parencite{galli2025quadratic}.
+  Además de un problema continuo que es muy usado para evaluar
+  métodos de optimización debido a su cantidad de óptimos locales, el cual
+  se denomina la función Rastrigin \parencite{rastrigin1974extremal}.
+  Con este conjunto de problemas, se podrá analizar el comportamiento de
+  GA, SA y GA-SA en espacios de búsqueda tanto discretos como continuos.
 
-La idea base de un algoritmo genético es la adaptación de un ser vivo en su
-entorno, que Charles Darwin introdujo en su libro \textit{``El origen de las
-especies''} en 1859, donde menciona que los organismos más aptos sobreviven
-y se reproducen, mientras que los organismos menos aptos se extinguen
-\cite{darwin1859origin}. 
+  Los antecedentes de  GA, SA y la hibridación de GA-SA 
+  citados en estas investigaciones
+  \parencite{sedoud2025comparative, ariyani2018hybrid, smaili2024hybrid}
+  son utilizados en aplicaciones o configuraciones
+  específicas. Por lo tanto,
+  sus resultados no permiten establecer cómo se
+  compara GA, SA y GA-SA en los problemas combinatorios TSP y QKP,
+  asi como la función continua de Rastrigin bajo una experimentación en común. 
 
-Por lo tanto, este artículo presenta la metodología del algoritmo genético, una
-descripción de los problemas propuestos, la configuración experimental, el
-análisis de los resultados y finalmente las conclusiones.
+  El objetivo de esta investigación es comparar el
+  comportamiento de los algoritmos GA, SA y su hibridación GA-SA al
+  resolver los problemas combinatorios TSP y el QKP
+  y la función continua de Rastrigin, utilizando condiciones
+  experimentales controladas y analizando las diferencias en
+  la calidad de las soluciones de cada algoritmo al resolver el mismo problema.
