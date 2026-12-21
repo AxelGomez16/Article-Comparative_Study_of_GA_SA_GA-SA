@@ -8,6 +8,13 @@
 \providecommand{\mathdefault}[1]{#1}
 \usepackage[disable]{todonotes}
 
+\titleformat{\section}
+  {\large\sffamily\bfseries}
+  {\thesection}
+  {0.5em}
+  {#1}
+  []
+
 \graphicspath{{figures/}}
 \journalname{Preprint}
 \leadauthor{Gomez}
@@ -54,9 +61,9 @@ axel.gomez\at gmail.com
 
 \input{sections_spanish/introduction}
 \input{sections_spanish/methods}
-% \input{sections_spanish/results}
-% \input{sections_spanish/discussion}
-% \input{sections_spanish/conclusions}
+\input{sections_spanish/results}
+\input{sections_spanish/discussion}
+\input{sections_spanish/conclusions}
 
 \clearpage
 \section*{Bibliografía}
@@ -65,3 +72,7 @@ axel.gomez\at gmail.com
 \onecolumn
 \newpage
 \end{document}
+
+
+
+- Introduction: Agregar mas estado del arte

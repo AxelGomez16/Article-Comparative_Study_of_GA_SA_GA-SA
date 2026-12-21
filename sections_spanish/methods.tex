@@ -1,4 +1,6 @@
-\section*{Criterios de selección de problemas de optimización}
+\section{Marco teórico}
+
+\subsection{Problemas de optimización considerados}
 
 	Siguiendo la taxonomía de \textcite{yang2010introduction}, esta investigación se centra en el
 	uso de variables discretas y continuas. 
@@ -54,7 +56,7 @@
 
 
 
-\subsection*{Problema del viajante de comercio (TSP)}
+\subsubsection{Problema del viajante de comercio (TSP)}
 
   El Problema del Viajante de Comercio (TSP, por sus siglas en inglés), \textcite{bouketta2026dats}
   lo clasifica como un problema de optimización combinatoria muy usado en la literatura de 
@@ -187,7 +189,7 @@
   este subciclo no es permitido por la ecuación \ref{eq:tsp_subciclos_cap2}.
 
 
-  \subsubsection*{Variantes de TSP}
+  \paragraph*{Variantes de TSP}
 
 
   \textcite{osaba2021tspreview} y \textcite{davendra2020tspoverview} exponen que el
@@ -215,7 +217,7 @@
   
 
 
-  \subsubsection*{Complejidad computacional y métodos de solución}
+  \paragraph*{Complejidad computacional y métodos de solución}
   \label{complejidad_tsp}
 
   Dado que el problema del viajante de comercio es un problema NP-Hard, no existe
@@ -280,7 +282,7 @@
 
 
 
-\subsection*{Problema de la mochila 0-1 (KP01)}
+\subsubsection{Problema de la mochila 0-1 (KP01)}
 
   El problema de la mochila 0-1 (KP01, por sus siglas en inglés) se considera uno de los problemas
   clásicos en la optimización combinatoria, muy estudiado debido a su complejidad, ya que pertenece
@@ -402,7 +404,9 @@
   esta solución se desecha ya que no satisface la restricción impuesta.
 
 
-  \subsubsection*{Variantes del problema de la mochila}
+  \subsubsection{Problema de la mochila cuadrática (QKP)}
+
+  \paragraph*{Variantes del problema de la mochila}
 
   \textcite{wilbaut2008survey} y \textcite{jin2023small} presentan que el problema de la mochila
   se ha usado como base en distintas aplicaciones como son el empaquetado de productos, 
@@ -442,7 +446,7 @@
   objetos \(i\) y \(j\) de forma conjunta.
 
 
-  \subsubsection*{Complejidad computacional}
+  \paragraph*{Complejidad computacional}
 
   Para \textcite{taylor2016approximation}, los problemas KP01 y QKP son problemas NP-Hard
   ya que no se conoce algún algoritmos capaz de resolverlos en tiempo polinomial, 
@@ -463,7 +467,7 @@
 
 
 
-\subsection*{Problema de la función de Rastrigin}
+\subsubsection{Función de Rastrigin}
 
 	\textcite{rastrigin1974extremal} propone una función no convexa, no lineal y multimodal, siendo n dimensional denotada
 	en la ecuación \ref{eq:Rastrigin}:
@@ -494,7 +498,7 @@
 	Por lo tanto, la función de Rastrigin representa un gran reto para saber si un algoritmo es capaz 
 	de identificar mínimos locales y no caer en ellos, para así poder encontrar el mínimo global \parencite{benhamou2019bcma}.
 
-  \subsubsection*{Representación en una y dos dimensiones}
+  \paragraph*{Representación en una y dos dimensiones}
 
 	La ecuación \ref{eq:Rastrigin} se puede simplificar para una dimensión $n=1$ y dos dimensiones, $n=2$, como se observa
 	en las ecuaciones \ref{eq:Rastrigin_1D} y \ref{eq:Rastrigin_2D} y las figuras 
@@ -543,7 +547,7 @@
 	\end{figure}
 
 
-  \subsubsection*{Análisis del mínimo global}
+  \paragraph*{Análisis del mínimo global}
 
   Debido a la naturaleza de la función de Rastrigin, es posible calcular de forma analítica
   el mínimo global de la función, únicamente usando la primer y segunda derivada.\\
@@ -732,7 +736,7 @@
 
 
 
-\section*{Algoritmos Metaheurísticos}
+\subsection{Metaheurísticas comparadas}
 
 
 	El término \textit{``Metaheurística''} se puede ver como una conjunto de palabras, donde \textit{``Meta''} significa \textit{``Más allá''} y \textit{``Heurística''}
@@ -805,7 +809,7 @@
 
 
 
-\subsection*{Conceptos básicos}
+\subsubsection{Conceptos básicos}
 
 	Para~\textcite{blum2008hybrid}, la base de un problema de optimización $\mathcal{P}$ contiene tres elementos principales, los
 	cuales son:
@@ -951,7 +955,7 @@
 
 
 
-\subsection*{Algoritmo Genético (GA)}
+\subsubsection{Algoritmo genético (GA)}
 	\label{sec:AlgoritmoGenetico}
 
 
@@ -983,7 +987,7 @@ algoritmo genético utilizada en esta investigación.
 
 \input{figures/algorithms/algoritmo_genetico.tex}
 
-\subsection*{Recocido Simulado (SA)}
+\subsubsection{Recocido simulado (SA)}
   \label{sec:RecocidoSimulado}
 
 	En la metalurgia existen diferentes tratamientos termicos que se aplican 
@@ -1125,7 +1129,7 @@ algoritmo genético utilizada en esta investigación.
 
   \input{figures/algorithms/recocido_simulado.tex}
 
-\subsection*{Hibridación: GA + SA}
+\subsubsection{Hibridación GA-SA}
 \label{sec:HibridacionGASA}
 
   El algoritmo genetico tiene buenas caracteristicas al momento de explorar
@@ -1182,7 +1186,23 @@ algoritmo genético utilizada en esta investigación.
 
   \input{figures/algorithms/hibridacion_ga_sa.tex}
 
-\section*{Configuración experimental}                                                                                                                                                                                                                                                                          
+\section{Estado del arte}
+
+\subsection{Estudios comparativos de GA, SA y GA-SA}
+blabla
+
+\subsection{Antecedentes en problemas de rutas y TSP}
+blabla
+
+\subsection{Antecedentes en QKP y optimización continua}
+blabla
+
+\subsection{Síntesis crítica y brecha de investigación}
+blabla
+
+\section{Metodología}
+
+\subsection{Diseño experimental y selección de instancias}
 
   Se realizaron distintos experimentos para evaluar el desempeño del algoritmo
   genético a través de los distintos problemas de optimización propuestos, dentro
@@ -1208,29 +1228,12 @@ algoritmo genético utilizada en esta investigación.
   El código fuente de los experimentos y el algoritmo genético se encuentra 
   disponible en el repositorio de GitHub Metaheuristics\_Algorithms \parencite{gomez2026metaheuristics}.
 
-  Para cada problema se propuso un conjunto de parámetros propios del algoritmo genético, 
-  los cuales son: 
-
-  \begin{itemize}
-    \item Tamaño de la población $N$ = 1000
-    \item Número de generaciones $G$ = 1000
-    \item Tasa de cruza $p_c$ = 0.8
-    \item Tasa de mutación $p_m$ = 0.1
-    \item Escala de mutación $\sigma$ = 0.1
-    \item Semilla inicial $seed$ = valor aleatorio entre 1 y 1000
-  \end{itemize}
-
-  Usando estos parámetros, se ejecutó el algoritmo genético 100 veces por cada problema 
-  de optimización, para así asegurarse de obtener resultados estadísticos confiables, como 
-  lo son la media, la desviación estándar y el mejor y peor resultado obtenido.
-
-
   Se estableció una configuración y un conjunto de datos 
   para cada problema de optimización, tomando como 
   referencia los trabajos previos de diferentes autores,
   los cuales se describen en las subsecciones siguientes.
 
-  \subsection*{TSP}
+  \subsubsection{TSP}
   Gerhard Reinelt \parencite{reinelt1991tsplib} propone diferentes conjuntos de datos de prueba que permite 
   evaluar el rendimiento del algoritmo genético y permitiendo comparar los resultados 
   obtenidos con la mejor solución que Gerhard propone. El conjunto de datos se compone de diferentes
@@ -1244,7 +1247,7 @@ algoritmo genético utilizada en esta investigación.
   
 
 
-  \subsection*{Problema de la mochila cuadrática}
+  \subsubsection{Problema de la mochila cuadrática}
   Alain Billionnet y Eric Soutif recopilaron diferentes conjuntos de datos para el problema
   de la mochila cuadrática \parencite{billionnet2004using,billionnet2004lagrangian,billionnetSoutifQkpInstances}.
   Los datos van desde configuración de 100 a 300 objetos y un porcentaje de 25\% a 100\%
@@ -1256,7 +1259,7 @@ algoritmo genético utilizada en esta investigación.
   global de 18558.
 
 
-  \subsection*{Función de Rastrigin}
+  \subsubsection{Función de Rastrigin}
 
   Seyyedabbasi y cols. \parencite{seyyedabbasi2024effective} y
   Mirjalili y cols. \parencite{mirjalili2014grey} proponen el uso de la función 
@@ -1265,6 +1268,34 @@ algoritmo genético utilizada en esta investigación.
   converger rápidamente en un mínimo local. Para probar la eficiencia 
   del GA, se utiliza una función de 30 dimensiones y un espacio de búsqueda 
   de $[-5.12, 5.12]$. 
+
+\subsection{Representación y configuración de los algoritmos}
+
+\subsubsection{Configuración de GA}
+
+  Para cada problema se propuso un conjunto de parámetros propios del algoritmo genético, 
+  los cuales son: 
+
+  \begin{itemize}
+    \item Tamaño de la población $N$ = 1000
+    \item Número de generaciones $G$ = 1000
+    \item Tasa de cruza $p_c$ = 0.8
+    \item Tasa de mutación $p_m$ = 0.1
+    \item Escala de mutación $\sigma$ = 0.1
+    \item Semilla inicial $seed$ = valor aleatorio entre 1 y 1000
+  \end{itemize}
+
+\subsubsection{Configuración de SA}
+blabla
+
+\subsubsection{Configuración de GA-SA}
+blabla
+
+\subsection{Protocolo y métricas de evaluación}
+
+  Usando estos parámetros, se ejecutó el algoritmo genético 100 veces por cada problema 
+  de optimización, para así asegurarse de obtener resultados estadísticos confiables, como 
+  lo son la media, la desviación estándar y el mejor y peor resultado obtenido.
 
 
 
