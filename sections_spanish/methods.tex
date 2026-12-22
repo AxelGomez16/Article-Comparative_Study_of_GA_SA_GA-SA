@@ -28,7 +28,9 @@
 			Problema & Variables & Objetivo y restricciones & Aspecto que permite estudiar \\
 			\hline
 			TSP & Binarias \(x_{ij}\) & Minimizar la distancia total de un recorrido y visitar cada ciudad una vez, regresando a la ciudad inicial, sin formar subciclos. & Ordenar ciudades para formar la ruta óptima. \\
+			\noalign{\vskip 10pt}
 			QKP & Binarias \(x_i\) & Maximizar beneficios individuales y por pares, sin exceder la capacidad. & Seleccionar objetos considerando sus interacciones. \\
+			\noalign{\vskip 10pt}
 			Rastrigin & Continuas \(x_i \in [-5.12,5.12]\) & Minimizar la función en un espacio multimodal. & Buscar el mínimo global entre distintos mínimos locales. \\
 			\hline
 		\end{tabular}
@@ -332,7 +334,7 @@
 
 \subsubsection{Función de Rastrigin}
 
-	\textcite{rastrigin1974extremal} propone una función no convexa, no lineal y multimodal, siendo n dimensional denotada
+	\textcite{rastrigin1974extremal} propone una función no convexa, no lineal y multimodal, siendo n-dimensional denotada
 	en la ecuación \ref{eq:Rastrigin}:
 
 		\begin{equation}
@@ -354,7 +356,7 @@
 	La función de Rastrigin es usada muy a menudo para evaluar el rendimiento de algoritmos de optimización,
 	dado por su complejidad de tener numerosos mínimos locales, los cuales pueden confundir al 
   algoritmo con el mínimo global. 
-  La forma en como se crean los numerosos mínimos locales se debe al término $-A\cos(2\pi x_i)$,
+  La forma en cómo se crean los numerosos mínimos locales se debe al término $-A\cos(2\pi x_i)$,
   el cual está produciendo diferente oscilaciones periódicas con amplitud $A$
   dentro del espacio de búsqueda \parencite{omeradzic2022progress}.
 
@@ -634,13 +636,13 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
 
   De forma similar, \textcite{ariyani2018hybrid} compararon el desempeño de cuatro formas
   distintas de hibridar GA-SA para un problema de ruteo de vehículos con múltiples viajes
-  y ventanas de tiempo. Sus resultados muestran que la forma en como se realiza la combinación
+  y ventanas de tiempo. Sus resultados muestran que la forma en cómo se realiza la combinación
   entre GA y SA afecta demasiado a los resultados en términos de la calidad de las soluciones. 
   Obteniendo que la hibridación que se propone en este trabajo resulta tener mejores resultados
   frente a las otras tres formas de hibridación que comparan.
   
   Estos estudios demuestran que existen distintas formas de aplicar GA, SA y GA-SA en distintos problemas;
-  sin embargo, no consideran problemas como TSP, QKP o Rastrigin. Por ellos, es necesario revisar
+  sin embargo, no consideran problemas como TSP, QKP o Rastrigin. Por ello, es necesario revisar
   la literatura existente para los casos en específico de TSP, QKP y Rastrigin.
 
 
@@ -679,11 +681,11 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   identificar el antecedente de GA en la misma instancia que se usará en esta investigación.
 
   El estudio de \textcite{bontekoe2023translating} compara los datos \textit{jeu\_100\_25\_1.txt} contra
-  diversos conjunto de datos bajo el algoritmo de SA, encontrando que la forma en como se 
+  diversos conjunto de datos bajo el algoritmo de SA, encontrando que la forma en cómo se 
   representa las restricciones afectan el desempeño del algoritmo.
 
   Estas investigaciones consultadas demuestran que el tipo de algoritmo, junto con la 
-  correcta configuración tanto de los operadores como de los parámetros y restricciones, afectan de manera
+  correcta configuración tanto de los operadores como de los parámetros y restricciones afectan de manera
   significativa a los algoritmos empleados. 
 
 
@@ -741,30 +743,39 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
       Sedoud y Hassam \parencite{sedoud2025comparative}
         & Programación del flujo de tareas en distintas máquinas para minimizar el tiempo total de finalización.
         & GA, SA y GA-SA. \\
+      \noalign{\vskip 10pt}
       Ariyani et al. \parencite{ariyani2018hybrid}
         & Ruteo de vehículos con múltiples viajes y ventanas de tiempo
         & Variantes híbridas de GA-SA. \\
+      \noalign{\vskip 10pt}
       Botsali y Alaykiran \parencite{botsali2020analysis}
         & TSP con berlin52 y otras instancias de TSPLIB
         & GA y SA. \\
+      \noalign{\vskip 10pt}
       Contreras-Bolton y Parada \parencite{contreras2015automatic}
         & TSP con berlin52 y otras instancias de TSPLIB
         & GA con combinación de operadores. \\
+      \noalign{\vskip 10pt}
       Hussain et al. \parencite{hussain2022genetic}
         & TSP con berlin52 y otras instancias de TSPLIB
         & GA con selección por torneo. \\
+      \noalign{\vskip 10pt}
       Li \parencite{li2019angle}
         & QKP con \textit{jeu\_100\_25\_1.txt} y otras instancias de referencia
         & GA y algoritmo evolutivo inspirado en computación cuántica. \\
+      \noalign{\vskip 10pt}
       Bontekoe et al. \parencite{bontekoe2023translating}
         & QKP con \textit{jeu\_100\_25\_1.txt} y otras instancias de referencia
         & SA. \\
+      \noalign{\vskip 10pt}
       Xiang et al. \parencite{xiang2013generalized}
         & Función de Rastrigin y otras aplicaciones
         & SA generalizado. \\
+      \noalign{\vskip 10pt}
       Ling y Leung \parencite{ling2007improved}
         & Funciones de prueba continuas
         & GA con operadores de cruza y mutación. \\
+      \noalign{\vskip 10pt}
       Aivaliotis-Apostolopoulos y\newline Loukidis \parencite{aivaliotisapostolopoulos2022swarming}
         & Funciones de prueba continuas y TSP
         & GA, PSO y su hibridación. \\
@@ -796,11 +807,78 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
 
 \section{Metodología}
 
-\subsection{Diseño experimental y selección de instancias}
+\subsection{Enfoque y diseño de la investigación}
 
-  Se realizaron distintos experimentos para evaluar el desempeño del algoritmo
-  genético a través de los distintos problemas de optimización propuestos, dentro
-  de un ambiente controlado, el cual pertenece a una computadora con características de:
+  En este trabajo de investigación se generan datos experimentales, los cuales
+  sirven para evaluar y comparar el desempeño de algoritmos metaheurísticos.
+  Por lo tanto, el enfoque que se le da a esta investigación corresponde al 
+  enfoque cuantitativo.
+  Se realizan experimentos controlados con el algoritmo genético
+  (GA), el recocido simulado (SA) y su hibridación (GA-SA) en el TSP, el QKP y la
+  función de Rastrigin. Para cada problema se utiliza el mismo número 
+  de evaluaciones de la función objetivo en los tres algoritmos.
+  En cada ejecución se mide el error respecto al valor de
+  referencia y el tiempo de ejecución, con el fin de obtener resultados comparables 
+  entre los algoritmos.
+  
+
+\subsection{Selección de problemas e instancias}
+
+  Para cada problema de optimización, se selecciona una instancia de prueba 
+  de los conjuntos de datos que cada autor propone como representativas, tomando
+  como referencia el análisis y resultados de cada uno de los trabajos previamente
+  citados en el estado del arte.
+
+  \subsubsection{TSP}
+
+  \textcite{reinelt1991tsplib} propone diferentes conjuntos de datos de prueba
+  que permiten evaluar el rendimiento de los algoritmos propuestos en esta investigación.
+  El conjunto de datos contienen diversas instancias diferentes que varían en tamaño y
+  complejidad, dado que cada instancia representa una ciudad con un conjunto de lugares
+  cada uno con sus respectivas coordenadas geográficas, tanto en dos como en tres dimensiones.
+  lo que permite realizar el cálculo euclidiano de las distancias entre los diferentes lugares
+  de cada instancia.
+  
+  La instancia que se selecciona para este trabajo corresponde a la ciudad de Berlín, que 
+  contiene 52 lugares distintos, al igual \textcite{reinelt1991tsplib} propone un óptimo global
+  para esta instancia, la cual equivale a una distancia total mínima de 7542 unidades, permitiendo
+  comparar los resultados obtenidos por los algoritmos con el óptimo global conocido.
+
+
+
+  \subsubsection{Problema de la mochila cuadrática}
+
+  \textcite{billionnet2004using,billionnet2004lagrangian,billionnetSoutifQkpInstances} 
+  recopilan diferentes conjuntos de datos para el problema de la mochila cuadrática. Estos
+  datos proporcionan distintas configuraciones de prueba para evaluar. Las configuraciones 
+  varían en el número de objetos yendo desde 100 hasta 300 objetos y con diferentes
+  porcentajes de beneficio yendo de 25\% a 100\% de objetos que, al ser seleccionados en
+  parejas, ofrecen distintos beneficios. 
+
+  La instancia que se selecciona corresponde al conjunto de datos \texttt{jeu\_100\_25\_1.txt},
+  el cual contiene 100 objetos con un porcentaje de beneficio del 25\% y una capacidad de 669 unidades.
+  \textcite{billionnet2004using,billionnet2004lagrangian,billionnetSoutifQkpInstances} propone
+  un valor de referencia de 18558 unidades.
+
+
+
+
+  \subsubsection{Función de Rastrigin}
+
+  En las investigaciones de \textcite{seyyedabbasi2024effective} y \textcite{mirjalili2014grey}
+  hacen uso de la función de Rastrigin con 30 dimensiones y un espacio de búsqueda de $[-5.12, 5.12]$,
+  lo que permite evaluar el rendimiento de los algoritmos, dado que por la cantidad de dimensiones
+  y la complejidad del paisaje de la función, es un desafío encontrar el mínimo global en 
+  \textbf{x} = 0.
+
+
+
+\subsection{Instrumentos y entorno experimental}
+
+\subsubsection{Equipo y software}
+
+  Los experimentos se realizaron en una computadora
+  con las siguientes características:
 
   \begin{itemize}
     \item Modelo: HP ZBook Fury 15.6 G8.
@@ -810,102 +888,302 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
     \item Gráficos: Intel UHD Graphics y NVIDIA T1200 Laptop GPU.
   \end{itemize}
 
-  Mientras que para el ambiente de desarrollo del algoritmo genético se usó 
-  Python v3.12 como lenguaje de programación con el uso de las siguientes librerías:
-  
+  Para el ambiente de desarrollo de los algoritmos se usó Python v3.12
+  como lenguaje de programación, con las siguientes librerías:
+
   \begin{itemize}
     \item NumPy v2.5.5
     \item Pandas v3.1.1
     \item Matplotlib v3.11.2
   \end{itemize}
 
-  El código fuente de los experimentos y el algoritmo genético se encuentra 
-  disponible en el repositorio de GitHub Metaheuristics\_Algorithms \parencite{gomez2026metaheuristics}.
+  El código fuente de los experimentos y de los algoritmos metaheurísticos se encuentra
+  disponible en el repositorio de GitHub Metaheuristics\_Algorithms de
+  \textcite{gomez2026metaheuristics}.
+  En este repositorio se encuentra el archivo \textit{``requirements.txt''}
+  que especifica las versiones de las librerías usadas en los experimentos, mientras
+  que el archivo \textit{``README.md''} explica cómo instalar las dependencias en ambientes
+  virtuales de Anaconda, micromamba y Python.
 
-  Se estableció una configuración y un conjunto de datos 
-  para cada problema de optimización, tomando como 
-  referencia los trabajos previos de diferentes autores,
-  los cuales se describen en las subsecciones siguientes.
+\subsubsection{Validación de las implementaciones}
 
-  \subsubsection{TSP}
-  Gerhard Reinelt \parencite{reinelt1991tsplib} propone diferentes conjuntos de datos de prueba que permite 
-  evaluar el rendimiento del algoritmo genético y permitiendo comparar los resultados 
-  obtenidos con la mejor solución que Gerhard propone. El conjunto de datos se compone de diferentes
-  lugares en una ciudad establecida; cada lugar contiene las coordenadas geográficas para que así
-  se pueda realizar el cálculo euclidiano en dos dimensiones de las distancias 
-  entre los diferentes lugares. \\
+  Para validar que las implementaciones de los algoritmos metaheurísticos desarrollados
+  por \textcite{gomez2026metaheuristics}, se realizaron comprobaciones de las 
+  funciones objetivo y de las soluciones generadas por cada problema. Algunas de las validaciones
+  hechas son:
 
-  Entre la lista de datos, el mejor conjunto de prueba se compone de la ciudad de Berlín,
-  que contiene 52 lugares distintos. Gerhard proporciona el óptimo global conocido para
-  ese conjunto de datos, el cual equivale a una distancia total mínima de 7542 unidades.  
+  \begin{itemize}
+    \item TSP: Verificar que el recorrido generado incluya una sola vez cada lugar y que la distancia
+      total del recorrido incluya la distancia de regreso al punto de partida.
+    \item Rastrigin: Comprobar que la función devuelve cero cuando todas las variables son cero.
+    \item QKP: Revisar que los objetos seleccionados no superen la capacidad total de la mochila.
+    \item GA, SA, GA-SA: Comprobar que se respete correctamente el número de ejecuciones y evaluaciones
+      a la función objetivo.
+  \end{itemize}
+
+
+
+
+\subsection{Configuración de los algoritmos}
+
+  Dado que los algoritmos metaheurísticos son de carácter estocástico, conviene 
+  ejecutar cada algoritmo varias veces para obtener resultados estadísticamente 
+  significativos \parencite{aivaliotisapostolopoulos2022swarming}. Por lo tanto, para definir la cantidad de
+  ejecuciones y evaluaciones que cada algoritmo debe de realizar, se tomó como
+  referencia la experimentación propuesta de los trabajos citados en el estado
+  del arte, lo que permite establece un punto de partida para conocer la
+  configuración adecuada para los algoritmos. 
   
+  En las tablas \ref{tab:configuraciones_referencia} y
+  \ref{tab:configuraciones_referencia_sa} se muestran las configuraciones utilizadas
+  en trabajos previos revisados en el estado del arte para GA y SA.
 
 
-  \subsubsection{Problema de la mochila cuadrática}
-  Alain Billionnet y Eric Soutif recopilaron diferentes conjuntos de datos para el problema
-  de la mochila cuadrática \parencite{billionnet2004using,billionnet2004lagrangian,billionnetSoutifQkpInstances}.
-  Los datos van desde configuración de 100 a 300 objetos y un porcentaje de 25\% a 100\%
-  de objetos que, al seleccionarlos en parejas, ofrecen un beneficio; por lo tanto, 
-  se decidió utilizar el conjunto de datos \texttt{jeu\_100\_25\_1.txt} (100 objetos, un porcentaje
-  de 25\% y capacidad 669 unidades). Este conjunto de datos seleccionado
-  permite tener una mejor evaluación del algoritmo genético,
-  buscando que el máximo global pueda ser alcanzado. Alain y Eric proponen un valor
-  global de 18558.
+  Teniendo de base las investigaciones revisadas, se definen las configuraciones
+  a usar en esta investigación para GA, SA y GA-SA. La tabla
+  \ref{tab:configuraciones_propuestas} resume estas configuraciones; de igual forma,
+  se pueden encontrar en el repositorio de esta investigación \parencite{gomez2026metaheuristics}.
 
 
-  \subsubsection{Función de Rastrigin}
+  Con base a las configuraciones de la tabla \ref{tab:configuraciones_propuestas},
+  cada algoritmo dispone de un presupuesto de 20000 evaluaciones de la función objetivo
+  por ejecución. Esta decisión se debe a la necesidad de mantener un presupuesto de 
+  evaluaciones entre GA y SA, dado que ambos algoritmos evalúan la función objetivo 
+  de forma distinta en cada iteración. 
+  Para el caso las configuraciones a usar en la investigación de
+  la tabla \ref{tab:configuraciones_propuestas}, una generación 
+  de GA evalúa la función objetivo 50 veces, dado que la población es de 50 individuos; sin embargo,
+  para SA una iteración corresponde a una evaluación de la función objetivo.
 
-  Seyyedabbasi y cols. \parencite{seyyedabbasi2024effective} y
-  Mirjalili y cols. \parencite{mirjalili2014grey} proponen el uso de la función 
-  de Rastrigin debido a su paisaje multimodal, teniendo un único
-  mínimo global en 0, lo que hace que el algoritmo genético pueda 
-  converger rápidamente en un mínimo local. Para probar la eficiencia 
-  del GA, se utiliza una función de 30 dimensiones y un espacio de búsqueda 
-  de $[-5.12, 5.12]$. 
+  El presupuesto de 20000 evaluaciones se atribuye a la manera en cómo \textcite{li2019angle}
+  usa una población de 20 individuos y realiza 1000 iteraciones; por lo tanto, su producto
+  da un total de 20000 evaluaciones de la función objetivo.
+  Esta operación se contrasta con \cite{seyyedabbasi2024effective}, donde 
+  usan 30 individuos y realizan 500 iteraciones, lo que da un total de 15000 evaluaciones,
+  cuyo valor es cercano al propuesto en la investigación.
+  Además, se realiza 30 ejecuciones por cada algoritmo y problema como lo representa 
+  los estudios de \textcite{hussain2022genetic} y \cite{seyyedabbasi2024effective}.
 
-\subsection{Representación y configuración de los algoritmos}
+  Para garantizar que los resultados sean comparables entre algoritmos, se usa
+  la misma configuración de parámetros en los tres problemas, TSP, QKP y Rastrigin, para
+  que los resultados dependan del problema y no de los parámetros elegidos para los 
+  algoritmos.
+
+
+
+
+
+  \begin{table*}[p]
+    \centering
+    \caption{Configuraciones de referencia del estado del arte para GA.}
+    \label{tab:configuraciones_referencia}
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{p{0.25\textwidth}p{0.22\textwidth}p{0.32\textwidth}p{0.14\textwidth}}
+      \hline
+      Trabajo & Problema & Configuración de GA & Número de ejecuciones \\
+      \hline
+      Hussain y cols. \parencite{hussain2022genetic}
+        & TSP (berlin52) & $N=150$ \newline 5000 generaciones \newline cruza: 0.8 \newline
+        mutación: 0.05 & 30 \\
+      \noalign{\vskip 10pt}
+      Li \parencite{li2019angle}
+        & QKP (100 objetos, 25\%) & $N=20$ \newline 1000 iteraciones \newline
+        tasas de cruza y mutación no especificadas para GA & 50 \\
+      \noalign{\vskip 10pt}
+      Aivaliotis-Apostolopoulos y Loukidis \parencite{aivaliotisapostolopoulos2022swarming}
+        & Rastrigin (30 dimensiones, $[-10,10]$)
+        & $N=100$ \newline parada al superar 40020 evaluaciones \newline
+        10\% de la población para mutación \newline 60\% para cruza \newline
+        30\% para cruza élite & 100 \\
+      \hline
+    \end{tabular}
+  \end{table*}
+
+
+  \begin{table*}[p]
+    \centering
+    \caption{Configuraciones de referencia del estado del arte para SA.}
+    \label{tab:configuraciones_referencia_sa}
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{p{0.25\textwidth}p{0.22\textwidth}p{0.32\textwidth}p{0.14\textwidth}}
+      \hline
+      Trabajo & Problema & Configuración de SA & Número de ejecuciones \\
+      \hline
+      Botsali y Alaykiran \parencite{botsali2020analysis}
+        & TSP (berlin52) & temperatura inicial $T_0=110$ \newline 60 disminuciones de temperatura \newline
+        80 ciclos por temperatura \newline temperatura final $T_f$ y tasa de enfriamiento
+        $\alpha$ no especificadas & 50 \\
+      \noalign{\vskip 10pt}
+      Bontekoe y cols. \parencite{bontekoe2023translating}
+        & QKP (100 objetos, 25\%, entre otras instancias)
+        & SA de una biblioteca de Python de D-Wave \newline valores de los parámetros
+        de SA no especificados & 200000 por formulación y penalización \\
+      \noalign{\vskip 10pt}
+      Xiang y cols. \parencite{xiang2013generalized}
+        & Rastrigin (30 dimensiones) & 
+        parámetro de salto $q_v=2.62$ \newline
+        parámetro de aceptación $q_a=-5$ \newline
+        valores de temperatura no especificados & No indicado \\
+      \hline
+    \end{tabular}
+  \end{table*}
+
+
+  \begin{table*}[p]
+    \centering
+    \caption{Configuraciones propuestas para los algoritmos de este trabajo.}
+    \label{tab:configuraciones_propuestas}
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{p{0.12\textwidth}p{0.54\textwidth}p{0.13\textwidth}p{0.14\textwidth}}
+      \hline
+      Algoritmo & Configuración & Evaluaciones por ejecución & Número de ejecuciones \\
+      \hline
+      GA & Población $N$: 50 \newline generaciones $G$: 400 \newline tasa de cruza $p_c$: 0.8 \newline
+        tasa de mutación $p_m$: 0.1 \newline escala de mutación $\sigma$: 0.1 & 20000 & 30 \\
+      \noalign{\vskip 10pt}
+      SA & Iteraciones: 20000 \newline temperatura inicial $T_0$: 1.0 \newline
+        temperatura final $T_f$: $10^{-10}$ \newline tasa de enfriamiento $\alpha$: 0.99885 \newline
+        escala de perturbación: 2.5 & 20000 & 30 \\
+      \noalign{\vskip 10pt}
+      GA-SA & Parámetros de GA y SA, salvo los límites de generaciones e iteraciones \newline
+        Uso de SA cada 10 generaciones sobre 1 individuo
+        élite, con 100 iteraciones de SA por búsqueda local & 20000 & 30 \\
+      \hline
+    \end{tabular}
+  \end{table*}
+
+
+
+
+
 
 \subsubsection{Configuración de GA}
 
-  Para cada problema se propuso un conjunto de parámetros propios del algoritmo genético, 
-  los cuales son: 
-
-  \begin{itemize}
-    \item Tamaño de la población $N$ = 1000
-    \item Número de generaciones $G$ = 1000
-    \item Tasa de cruza $p_c$ = 0.8
-    \item Tasa de mutación $p_m$ = 0.1
-    \item Escala de mutación $\sigma$ = 0.1
-    \item Semilla inicial $seed$ = valor aleatorio entre 1 y 1000
-  \end{itemize}
-
-  El pseudocódigo del algoritmo genético utilizado en esta investigación se presenta
-  en el algoritmo \ref{alg:algoritmo-genetico}.
-
-  \input{figures/algorithms/algoritmo_genetico.tex}
+  El algoritmo genético comienza con una población de soluciones aleatorias, 
+  donde cada generación se seleccionan individuos mediante el operador de 
+  torneo para después cruzar y mutar los individuos seleccionados. El proceso
+  se repite hasta completar el número de generaciones que se haya definido.
+  El pseudocódigo del GA utilizado en esta investigación se presenta
+  en el algoritmo \ref{alg:algoritmo-genetico}; el algoritmo completo se encuentra
+  en el repositorio de GitHub de \textcite{gomez2026metaheuristics}.
+  La configuración usada en esta investigación se encuentra especificada 
+  en la tabla \ref{tab:configuraciones_propuestas}.
 
 \subsubsection{Configuración de SA}
-blabla
 
-  El pseudocódigo de SA se basa en el algoritmo de \textcite{cuevas2020metaheuristic}.
-  La implementación completa se encuentra en la versión 1.0.0 del repositorio de
-  \textcite{gomez2026metaheuristics}.
+  El recocido simulado inicia con una solución aleatoria inicial que se va mejorando
+  mediante una pequeña perturbación, evaluando si la nueva solución 
+  es mejor que la actual; en caso contrario, si evalúa la aceptación de esa solución
+  mediante una probabilidad que depende de la temperatura actual y de la diferencia
+  de calidad entre la nueva solución y la actual.
+  
+  La tasa de enfriamiento elegida para esta investigación se calculó 
+  mediante la fórmula $\alpha = (T_f / T_0)^{1/(20000-1)} \approx 0.99885$,
+  debido a que si se usa algún valor propuesto por las investigaciones previas, 
+  la temperatura final alcanzaría el valor $T_f$ antes de completar las 20000 iteraciones y no 
+  aportaría significativamente a la búsqueda de soluciones óptimas.
 
-  \input{figures/algorithms/recocido_simulado.tex}
+  El pseudocódigo de SA se basa en el algoritmo de \textcite{cuevas2020metaheuristic} y
+  la implementación completa se encuentra en el repositorio
+  de GitHub de \textcite{gomez2026metaheuristics}.
 
 \subsubsection{Configuración de GA-SA}
-blabla
 
+  La hibridación GA-SA utiliza los mismos parámetros del algoritmo genético y
+  del recocido simulado, mostrados en la tabla \ref{tab:configuraciones_propuestas}. 
+  GA es usado para generar la población para que SA se use como búsqueda local sobre
+  los individuos élite de la población.
+  Las evaluaciones de SA se descuentan del mismo presupuesto de 20000 evaluaciones totales.
+  En cada ejecución de SA, la temperatura inicial se restablece y el mejor candidato calculado por 
+  SA es reemplazado en la población solo si mejora la solución actual.
+  
   El pseudocódigo de la hibridación GA-SA se presenta en el algoritmo
-  \ref{alg:hibridacion-ga-sa}.
+  \ref{alg:hibridacion-ga-sa} y la implementación completa se encuentra en el repositorio
+  de GitHub de \textcite{gomez2026metaheuristics}.
 
+  \input{figures/algorithms/algoritmo_genetico.tex}
+  \input{figures/algorithms/recocido_simulado.tex}
+  \clearpage
   \input{figures/algorithms/hibridacion_ga_sa.tex}
 
-\subsection{Protocolo y métricas de evaluación}
 
-  Usando estos parámetros, se ejecutó el algoritmo genético 100 veces por cada problema 
-  de optimización, para así asegurarse de obtener resultados estadísticos confiables, como 
-  lo son la media, la desviación estándar y el mejor y peor resultado obtenido.
+
+
+
+
+
+  
+\subsection{Procedimiento experimental}
+
+  Usando el ambiente virtual de Anaconda con las librerías instaladas
+  del repositorio de GitHub de \textcite{gomez2026metaheuristics}, se creó el entorno
+  para ejecutar GA, SA y GA-SA para cada problema, TSP, QKP y Rastrigin.
+  Cada algoritmo se ejecuta 30 veces por cada problema de optimización; en cada ejecución
+  se establece una semilla inicial aleatoria entre un valor de 1 y 100000000 para que 
+  cada ejecución contenga datos aleatorios diferentes y no se repitan entre sí.
+  Los resultados de cada ejecución se registran y almacenan para su posterior análisis,
+  incluyendo la semilla usada, el mejor valor obtenido, la mejor solución,
+  el historial de convergencia, el número de evaluaciones y el tiempo de ejecución.
+  
+
+
+
+\subsection{Métricas y técnicas de análisis}
+
+  Para comparar los resultados obtenidos tras las 30 ejecuciones por cada
+  algoritmo, se toma el óptimo global de referencia que propone cada autor
+  de las instancias usadas para calcular el error de la mejor solución 
+  obtenida en cada ejecución, donde $f$ refleja dicho mejor valor obtenido.
+  
+  \begin{itemize}
+    \item TSP: La instancia usada es \texttt{berlin52} con un 
+      óptimo global de 7542 proporcionado por \cite{reinelt1991tsplib}.
+    
+      \begin{equation}
+        E_{\mathrm{TSP}} = 100 \, \dfrac{f - 7542}{7542}
+      \end{equation}
+
+
+    \item QKP: La instancia utilizada \texttt{jeu\_100\_25\_1.txt} contiene un óptimo
+      global de 18558 proporcionado por
+      \textcite{billionnet2004using,billionnet2004lagrangian,billionnetSoutifQkpInstances}.
+      \begin{equation}
+        E_{\mathrm{QKP}} = 100 \, \dfrac{18558 - f}{18558}
+      \end{equation}
+
+    \item Rastrigin: Dada la naturaleza de la función Rastrigin, el óptimo global
+      se encuentra en $\mathbf{x}=\mathbf{0}$ con un valor óptimo de $f(\mathbf{0})=0$.
+      \begin{equation}
+        E_{\mathrm{Rastrigin}} = f - 0
+      \end{equation}
+  \end{itemize}
+
+  En el TSP y QKP el error se expresa como un porcentaje, mientras que en la función de 
+  Rastrigin se expresa como un error absoluto, dado que el óptimo global es 0.
+  Sin embargo, para los tres casos, si se obtiene un error menor indica una mejor solución.
+  Por ello, un menor valor de solución para TSP y Rastrigin indica una mejor solución,
+  mientras que un mayor valor de solución indica una mejor solución en el QKP.
+
+  En cada problema, los resultados de las 30 ejecuciones se analizan de forma
+  estadística dado que la comparación de los resultados se realiza de manera 
+  descriptiva dado a la naturaleza estocástica de los algoritmos.
+
+  Por cada problema se reporta la mediana, la media, la desviación estándar del error,
+  el rango intercuartílico ($Q_3 - Q_1$), el valor mejor y peor de las 30 ejecuciones,
+  el promedio del tiempo tomado por cada algoritmo y el número de evaluaciones 
+  por ejecución.
+
+  El análisis del error de las 30 ejecuciones se representa con diagramas de caja y
+  la convergencia se muestra con la mediana y una banda entre el primer
+  y el tercer cuartil del mejor error obtenido en función del número de evaluaciones.
+
+  Dada la naturaleza del problema de TSP, es posible visualizar el mejor recorrido
+  reportado por \textcite{reinelt1991tsplib} contra el mejor recorrido obtenido por cada algoritmo.
+
+
 
 
 
