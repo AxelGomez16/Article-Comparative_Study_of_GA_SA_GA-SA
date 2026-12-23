@@ -1,10 +1,30 @@
 \section{Conclusiones}
 
-  Pendiente
-  % Pendiente: redactar las conclusiones con los resultados finales de GA, SA y GA-SA.
+  En este trabajo, se comparó el comportamiento y desempeño de GA, SA
+  y GA-SA en el TSP, QKP y Rastrigin usando el mismo presupuesto de 20000
+  evaluaciones de la función objetivo con 30 ejecuciones por algoritmo en cada problema.
+  
+  Con la configuración usada, GA obtiene la menor mediana del error en los 
+  tres problemas, seguido de GA-SA y de SA. Por lo tanto, ningún algoritmo
+  alcanzó el valor de referencia; el resultado obtenido más cercano fue 
+  para   el algoritmo de GA en el QKP con un error de 0.26\,\%, mientras que para
+  el TSP la mejor ruta encontrada tuvo un error de 60.59\,\%.
 
+  SA obtuvo la mayor mediana de error para los tres problemas con la mayor dispersión
+  en QKP y Rastrigin. Obteniendo los mejores resultados en menos de un tercio del presupuesto 
+  manteniendo un desempeño relativamente estable después de ello para los tres problemas,
+  y no logró aprovechar la mayor parte del presupuesto asignado.
+  En cambio, GA y GA-SA obtuvieron mejores resultados hasta el final de las ejecuciones.
 
+  GA-SA obtuvo mejores resultados que SA, pero no logró superar a GA, debido a que la
+  búsqueda local solo logró mejorar al individuo élite en 3 ocasiones, haciendo uso 
+  de más tiempo sin obtener mejoras significativas. Por lo tanto, la configuración de 
+  SA dentro de GA no fue efectiva y no logró mejorar la calidad de las soluciones.
 
-\subsection{Trabajo futuro}
+  En resumen, el mismo número de evaluación no garantiza la misma calidad de las 
+  soluciones ni el mismo tiempo de ejecución. 
+  Por lo tanto, estos resultados reportados en esta investigación únicamente
+  corresponden a una instancia de cada problema y a una solo configuración de cada algoritmo
+  y a un análisis descriptivo. Por ello, no se debe de generalizar para otras
+  instancias, configuraciones o problemas diferentes.
 
-  Pendiente
