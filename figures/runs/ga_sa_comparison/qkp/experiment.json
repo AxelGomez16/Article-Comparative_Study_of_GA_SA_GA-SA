@@ -1,0 +1,55 @@
+{
+  "problem": "QKP",
+  "label": "QKP jeu_100_25_1",
+  "instance": {
+    "name": "r_100_25_1",
+    "file": {
+      "filename": "jeu_100_25_1.txt",
+      "sha256": "2a085d159e9164349adc0462df45674449d4b10e08f108142d3588f499b793f4"
+    },
+    "dimensions": 100,
+    "capacity": 669,
+    "constraint_type": 0,
+    "encoding": "random keys; threshold 0.5; remove lowest keys until feasible"
+  },
+  "mode": "maximize",
+  "reference_value": 18558,
+  "runs": 30,
+  "workers": 1,
+  "seed_range": [
+    1,
+    100000000
+  ],
+  "algorithms": {
+    "GA": {
+      "population_size": 50,
+      "max_iterations": 400,
+      "crossover_rate": 0.8,
+      "mutation_rate": 0.1,
+      "mutation_scale": 0.1
+    },
+    "SA": {
+      "max_iterations": 20000,
+      "initial_temperature": 1.0,
+      "final_temperature": 1e-10,
+      "cooling_rate": 0.99885,
+      "perturbation_scale": 2.5
+    },
+    "GA-SA": {
+      "local_search_interval": 10,
+      "elite_count": 1,
+      "sa_max_iterations": 100
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cpu_count": 16,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "matplotlib": "3.11.2"
+    }
+  }
+}

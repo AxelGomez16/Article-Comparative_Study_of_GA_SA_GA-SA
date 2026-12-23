@@ -1,0 +1,18 @@
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllrrrrrrrrrr}
+\hline
+Problema & Instancia & Algoritmo & Mediana & Media & RIQ & DE & Mejor & Peor & \shortstack[r]{Valor de\\referencia} & Tiempo (s) & \shortstack[r]{Error del\\mejor valor} & Evaluaciones \\
+\hline
+TSP & \shortstack[l]{berlin52\\\parencite{reinelt1991tsplib}} & GA & \textbf{98.66} & 101.20 & 23.69 & 19.06 & 12\,112 & 17\,943 & 7\,542 & 0.79 & 60.59\,\% & 20\,000 \\
+ & & SA & 157.91 & 151.88 & 27.28 & 20.76 & 16\,210 & 22\,986 & 7\,542 & 1.12 & 114.93\,\% & 20\,000 \\
+ & & GA-SA & 109.75 & 108.41 & 26.12 & 21.04 & 12\,439 & 18\,219 & 7\,542 & 1.47 & 64.93\,\% & 20\,000 \\
+\hline
+QKP & \shortstack[l]{jeu\_100\_25\_1\\\parencite{billionnet2004using,billionnet2004lagrangian,billionnetSoutifQkpInstances}} & GA & \textbf{3.21} & 3.34 & 3.10 & 1.77 & 18\,510 & 17\,343 & 18\,558 & 3.09 & 0.26\,\% & 20\,000 \\
+ & & SA & 15.64 & 15.94 & 8.46 & 4.59 & 16\,991 & 13\,996 & 18\,558 & 3.76 & 8.44\,\% & 20\,000 \\
+ & & GA-SA & 3.52 & 4.28 & 5.05 & 2.92 & 18\,444 & 16\,463 & 18\,558 & 3.84 & 0.61\,\% & 20\,000 \\
+\hline
+Rastrigin & \shortstack[l]{30D\\\parencite{rastrigin1974extremal}} & GA & \textbf{70.66} & 70.97 & 16.92 & 13.10 & 47.36 & 104.04 & 0 & 0.51 & 47.36 abs. & 20\,000 \\
+ & & SA & 125.36 & 127.69 & 45.02 & 29.81 & 66.66 & 185.06 & 0 & 0.59 & 66.66 abs. & 20\,000 \\
+ & & GA-SA & 72.22 & 73.21 & 18.63 & 13.23 & 50.93 & 107.87 & 0 & 0.53 & 50.93 abs. & 20\,000 \\
+\hline
+\end{tabular}

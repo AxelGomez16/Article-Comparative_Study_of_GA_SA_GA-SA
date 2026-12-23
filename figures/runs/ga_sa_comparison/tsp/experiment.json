@@ -1,0 +1,53 @@
+{
+  "problem": "TSP",
+  "label": "TSP berlin52",
+  "instance": {
+    "name": "berlin52",
+    "file": {
+      "filename": "berlin52.tsp",
+      "sha256": "1e2815c9b1f3a507e06d74e03b3a1bf3f66ae823d94d073aba9be333ffb44993"
+    },
+    "dimensions": 52,
+    "encoding": "random keys sorted by value, then city index"
+  },
+  "mode": "minimize",
+  "reference_value": 7542,
+  "runs": 30,
+  "workers": 1,
+  "seed_range": [
+    1,
+    100000000
+  ],
+  "algorithms": {
+    "GA": {
+      "population_size": 50,
+      "max_iterations": 400,
+      "crossover_rate": 0.8,
+      "mutation_rate": 0.1,
+      "mutation_scale": 0.1
+    },
+    "SA": {
+      "max_iterations": 20000,
+      "initial_temperature": 1.0,
+      "final_temperature": 1e-10,
+      "cooling_rate": 0.99885,
+      "perturbation_scale": 2.5
+    },
+    "GA-SA": {
+      "local_search_interval": 10,
+      "elite_count": 1,
+      "sa_max_iterations": 100
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "cpu_count": 16,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "matplotlib": "3.11.2"
+    }
+  }
+}
