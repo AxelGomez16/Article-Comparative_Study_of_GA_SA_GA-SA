@@ -93,9 +93,6 @@
   Para la función de Rastrigin, debido a que el óptimo global se encuentra en 
   $\mathbf{x}=\mathbf{0}$ con un valor óptimo de $f(\mathbf{0})=0$, el error es igual al mejor 
   valor encontrado, como se muestra en la ecuación \ref{eq:error_mejor_rastrigin}:
-  
-  dado que el óptimo global es 0, el error es igual
-  al mejor valor obtenido, 
 
   \begin{equation}
     \begin{aligned}
@@ -224,9 +221,9 @@
   1000, GA y GA-SA muestran una disminución marcada del error para los 
   tres problemas; sin embargo, para SA la disminución del error es más lenta. 
   Este mismo comportamiento sigue durante el resto del presupuesto de evaluación,
-  donde GA y GA-SA continúan mejorando, mientras que SA se estanca a partir de la evaluación 2500.
+  donde GA y GA-SA continúan mejorando, mientras que SA se estanca.
   Esto demuestra que, para SA en los tres problemas, la mejora del error
-  se concentra en las primeras evaluaciones o en menos de un tercio del presupuesto total.
+  se concentra en las primeras evaluaciones o en menos de la mitad del presupuesto total.
   A partir de la evaluación 10000, SA no reporta ninguna mejora en los tres problemas, 
   quedando de forma lineal y estancada; específicamente, para TSP la última mejora se reportó
   en la evaluación 7338 con valores entre 6147 y 9284, mientras que para QKP la última
@@ -246,7 +243,7 @@
   En QKP, en la evaluación 10000, GA-SA obtiene una mediana ligeramente menor
   con 4.38\,\% contra 4.62\,\% del GA.
   Para Rastrigin, GA-SA presentó un error absoluto de 140.19 contra 125.35 de GA, siendo
-  que al final de las evaluaciones la diferencia se reduce significativamente.
+  que al final de las evaluaciones la diferencia se reduce considerablemente.
   
 
 
@@ -270,17 +267,11 @@
   algún lugar, pero se intersectan. Una arista compartida se define como una conexión 
   entre dos lugares del recorrido obtenido y en el recorrido óptimo.
 
-  El recorrido óptimo no contiene cruces, mientras que para los tres algoritmos
-  reportan distintos cruces, como en GA con 36, SA con 69 y GA-SA con 25.
-  A su vez, cada algoritmo presenta distintas aristas que se comparten con el recorrido óptimo,
-  siendo 11 en GA, 8 en SA y 18 en GA-SA, mientras que la longitud de arista 
-  más larga es de 612 en GA, 1170 en SA y 742 en GA-SA.
-
   Se observa que la ruta óptima de la figura \ref{fig:tsp_best_routes}
   no contiene cruces y la longitud de su arista más larga es relativamente corta de 475.
-  En contraste con GA-SA, que fue el mejor de los tres algoritmos, este tiene menos cruces,
-  25, y una arista más larga de 742. Mientras que el peor resultó ser SA con 69 cruces
-  y una arista más larga de 1170.
+  En contraste con GA-SA, que fue el mejor de los tres algoritmos en cruces y aristas compartidas,
+  este tiene menos cruces, 25, y una arista más larga de 742, mientras que el peor resultó ser
+  SA con 69 cruces y una arista más larga de 1170.
   
 
 

@@ -902,6 +902,17 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   y la complejidad del paisaje de la función, es un desafío encontrar el mínimo global en 
   \textbf{x} = 0.
 
+\subsubsection{Representación de las soluciones}
+
+  Los problemas de TSP y QKP se formulan matemáticamente con variables binarias; sin embargo, en
+  esta investigación las soluciones de los algoritmos se representan con vectores de claves aleatorias reales \(k_i\in[0,1]\).
+  Por lo tanto, en TSP se ordenan las ciudades según sus claves para obtener la ruta
+  que se cierra al regresar a la ciudad inicial, mientras que en QKP se seleccionan los objetos con
+  \(k_i\geq0.5\); si el peso total excede la capacidad, entonces se eliminan repetidamente
+  los objetos seleccionados con menor clave hasta obtener una solución factible.
+  En Rastrigin se usa un vector de 30 componentes reales en el rango de \([-5.12,5.12]\).
+
+
 
 
 \subsection{Instrumentos y entorno experimental}
@@ -1045,7 +1056,7 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
       Botsali y Alaykiran \parencite{botsali2020analysis}
         & TSP (berlin52) & temperatura inicial $T_0=110$ \newline 60 disminuciones de temperatura \newline
         80 ciclos por temperatura \newline temperatura final $T_f$ y tasa de enfriamiento
-        $\alpha$ no especificadas & 50 \\
+        $R$ no especificada & 50 \\
       \noalign{\vskip 10pt}
       Bontekoe y cols. \parencite{bontekoe2023translating}
         & QKP (100 objetos, 25\%, entre otras instancias)
@@ -1077,7 +1088,7 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
         tamaño del torneo $t$: 3 \newline individuos élite: 1 & 20000 & 30 \\
       \noalign{\vskip 10pt}
       SA & Iteraciones: 20000 \newline temperatura inicial $T_0$: 1.0 \newline
-        temperatura final $T_f$: $10^{-10}$ \newline tasa de enfriamiento $\alpha$: 0.99885 \newline
+        temperatura final $T_f$: $10^{-10}$ \newline tasa de enfriamiento $\beta$: 0.99885 \newline
         escala de perturbación: 2.5 & 20000 & 30 \\
       \noalign{\vskip 10pt}
       GA-SA & Parámetros de GA y SA, salvo los límites de generaciones e iteraciones \newline
@@ -1115,12 +1126,15 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   de calidad entre la nueva solución y la actual.
   
   La tasa de enfriamiento elegida para esta investigación se calculó 
-  mediante la fórmula $\alpha = (T_f / T_0)^{1/(20000-1)} \approx 0.99885$,
-  debido a que si se usa algún valor propuesto por las investigaciones previas, 
+  mediante la fórmula $\beta = (T_f / T_0)^{1/(20000-1)} \approx 0.99885$,
+  debido a que si se usa algún valor propuesto por las investigaciones previas,
+  como $\beta = 0.95$ \parencite{cuevas2020metaheuristic}, 
   la temperatura final alcanzaría el valor $T_f$ antes de completar las 20000 iteraciones y no 
   aportaría significativamente a la búsqueda de soluciones óptimas.
+  Por lo tanto, los valores de $T_0$, $T_f$ y la escala de perturbación (2.5) se tomaron de
+  \textcite{cuevas2020metaheuristic}.
 
-  El pseudocódigo de SA se basa en el algoritmo de \textcite{cuevas2020metaheuristic} y
+  El pseudocódigo de SA del algoritmo \ref{alg:recocido-simulado} se basa en el algoritmo de \textcite{cuevas2020metaheuristic} y
   la implementación completa se encuentra en el repositorio
   de GitHub de \textcite{gomez2026metaheuristics}.
 
