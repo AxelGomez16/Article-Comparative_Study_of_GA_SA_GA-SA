@@ -23,7 +23,7 @@
 		\caption{Problemas de optimización considerados y su relación con el estudio.}
 		\label{tab:problemas-estudio}
 		\small
-		\begin{tabular}{p{0.12\textwidth}p{0.17\textwidth}p{0.37\textwidth}p{0.23\textwidth}}
+		\begin{tabular}{L{0.12\textwidth}L{0.17\textwidth}L{0.37\textwidth}L{0.23\textwidth}}
 			\hline
 			Problema & Variables & Objetivo y restricciones & Aspecto que permite estudiar \\
 			\hline
@@ -767,7 +767,7 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
     \label{tab:estado-arte-ga-sa}
     \small
     \setlength{\tabcolsep}{3pt}
-    \begin{tabular}{p{0.27\textwidth}p{0.33\textwidth}p{0.36\textwidth}}
+    \begin{tabular}{L{0.25\textwidth}L{0.35\textwidth}L{0.36\textwidth}}
       \hline
       Estudio & Problema & Algoritmos \\
       \hline
@@ -1010,7 +1010,7 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
     \label{tab:configuraciones_referencia}
     \small
     \setlength{\tabcolsep}{3pt}
-    \begin{tabular}{p{0.25\textwidth}p{0.22\textwidth}p{0.32\textwidth}p{0.14\textwidth}}
+    \begin{tabular}{L{0.25\textwidth}L{0.22\textwidth}L{0.32\textwidth}L{0.14\textwidth}}
       \hline
       Trabajo & Problema & Configuración de GA & Número de ejecuciones \\
       \hline
@@ -1038,7 +1038,7 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
     \label{tab:configuraciones_referencia_sa}
     \small
     \setlength{\tabcolsep}{3pt}
-    \begin{tabular}{p{0.25\textwidth}p{0.22\textwidth}p{0.32\textwidth}p{0.14\textwidth}}
+    \begin{tabular}{L{0.25\textwidth}L{0.22\textwidth}L{0.32\textwidth}L{0.14\textwidth}}
       \hline
       Trabajo & Problema & Configuración de SA & Número de ejecuciones \\
       \hline
@@ -1068,7 +1068,7 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
     \label{tab:configuraciones_propuestas}
     \small
     \setlength{\tabcolsep}{3pt}
-    \begin{tabular}{p{0.12\textwidth}p{0.54\textwidth}p{0.13\textwidth}p{0.14\textwidth}}
+    \begin{tabular}{L{0.12\textwidth}L{0.54\textwidth}L{0.13\textwidth}L{0.14\textwidth}}
       \hline
       Algoritmo & Configuración & Evaluaciones por ejecución & Número de ejecuciones \\
       \hline
@@ -1104,6 +1104,8 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   La configuración usada en esta investigación se encuentra especificada 
   en la tabla \ref{tab:configuraciones_propuestas}.
 
+  \input{figures/algorithms/algoritmo_genetico.tex}
+
 \subsubsection{Configuración de SA}
 
   El recocido simulado inicia con una solución aleatoria inicial que se va mejorando
@@ -1122,6 +1124,8 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   la implementación completa se encuentra en el repositorio
   de GitHub de \textcite{gomez2026metaheuristics}.
 
+  \input{figures/algorithms/recocido_simulado.tex}
+
 \subsubsection{Configuración de GA-SA}
 
   La hibridación GA-SA utiliza los mismos parámetros del algoritmo genético y
@@ -1136,9 +1140,6 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   \ref{alg:hibridacion-ga-sa} y la implementación completa se encuentra en el repositorio
   de GitHub de \textcite{gomez2026metaheuristics}.
 
-  \input{figures/algorithms/algoritmo_genetico.tex}
-  \input{figures/algorithms/recocido_simulado.tex}
-  \clearpage
   \input{figures/algorithms/hibridacion_ga_sa.tex}
 
 

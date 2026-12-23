@@ -108,17 +108,17 @@
 
 
 
-\begin{table*}[t]
+\begin{table*}[p]
   \centering
   \caption{Comparación de los resultados de GA, SA y GA-SA en TSP, QKP y Rastrigin,
   tras 30 ejecuciones.}
   \label{tab:results_summary}
-  \footnotesize
+  \small
   \setlength{\extrarowheight}{10pt}
   \input{figures/algorithms/results_summary_table.tex}
 \end{table*}
 
-\begin{figure*}[t]
+\begin{figure*}[p]
   \centering
   \includegraphics[width=\textwidth]{runs/ga_sa_comparison/combined/results_error_boxplots.pdf}
   \caption{Distribución del error de GA, SA y GA-SA en cada problema.}
@@ -127,7 +127,7 @@
 
 
 
-\begin{figure*}[t]
+\begin{figure*}[p]
   \centering
   \includegraphics[width=\textwidth]{runs/ga_sa_comparison/combined/results_convergence.pdf}
   \caption{Convergencia del mejor error encontrado en función del número de
@@ -135,6 +135,32 @@
   primer al tercer cuartil.}
   \label{fig:results_convergence}
 \end{figure*}
+
+\begin{table*}[t]
+  \centering
+  \caption{Mediana del mejor error encontrado según el número de evaluaciones.
+  El error es porcentual en TSP y QKP y absoluto en Rastrigin.}
+  \label{tab:convergencia_mediana}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lllrrrrrr}
+    \hline
+    Problema & Instancia & Algoritmo & 50 & 1000 & 2500 & 5000 & 10000 & 20000 \\
+    \hline
+    TSP & berlin52 & GA & 250.16 & 191.79 & 160.59 & 131.25 & 110.27 & 98.66 \\
+    & \parencite{reinelt1991tsplib} & SA & 248.35 & 223.42 & 217.60 & 172.81 & 157.91 & 157.91 \\
+    & & GA-SA & 247.75 & 192.97 & 156.84 & 137.02 & 119.70 & 109.75 \\
+    \hline
+    QKP & jeu\_100\_25\_1 & GA & 60.11 & 22.62 & 10.45 & 6.79 & 4.62 & 3.21 \\
+    & \parencite{billionnet2004using,billionnet2004lagrangian,billionnetSoutifQkpInstances} & SA & 60.35 & 53.72 & 37.60 & 15.64 & 15.64 & 15.64 \\
+    & & GA-SA & 61.37 & 25.02 & 14.10 & 8.19 & 4.38 & 3.52 \\
+    \hline
+    Rastrigin & 30D & GA & 425.18 & 171.91 & 125.35 & 104.78 & 88.56 & 70.66 \\
+    & \parencite{rastrigin1974extremal} & SA & 382.73 & 317.52 & 237.86 & 126.09 & 125.36 & 125.36 \\
+    & & GA-SA & 434.06 & 176.81 & 140.19 & 110.45 & 89.02 & 72.22 \\
+    \hline
+  \end{tabular}
+\end{table*}
 
 \subsection{Distribución del error}
 
@@ -223,32 +249,6 @@
   que al final de las evaluaciones la diferencia se reduce significativamente.
   
 
-  \begin{table*}[t]
-    \centering
-    \caption{Mediana del mejor error encontrado según el número de evaluaciones.
-    El error es porcentual en TSP y QKP y absoluto en Rastrigin.}
-    \label{tab:convergencia_mediana}
-    \footnotesize
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabular}{lllrrrrrr}
-      \hline
-      Problema & Instancia & Algoritmo & 50 & 1000 & 2500 & 5000 & 10000 & 20000 \\
-      \hline
-      TSP & \shortstack[l]{berlin52\\\parencite{reinelt1991tsplib}} & GA & 250.16 & 191.79 & 160.59 & 131.25 & 110.27 & 98.66 \\
-      & & SA & 248.35 & 223.42 & 217.60 & 172.81 & 157.91 & 157.91 \\
-      & & GA-SA & 247.75 & 192.97 & 156.84 & 137.02 & 119.70 & 109.75 \\
-      \hline
-      QKP & \shortstack[l]{jeu\_100\_25\_1\\\parencite{billionnet2004using,billionnet2004lagrangian,billionnetSoutifQkpInstances}} & GA & 60.11 & 22.62 & 10.45 & 6.79 & 4.62 & 3.21 \\
-      & & SA & 60.35 & 53.72 & 37.60 & 15.64 & 15.64 & 15.64 \\
-      & & GA-SA & 61.37 & 25.02 & 14.10 & 8.19 & 4.38 & 3.52 \\
-      \hline
-      Rastrigin & \shortstack[l]{30D\\\parencite{rastrigin1974extremal}} & GA & 425.18 & 171.91 & 125.35 & 104.78 & 88.56 & 70.66 \\
-      & & SA & 382.73 & 317.52 & 237.86 & 126.09 & 125.36 & 125.36 \\
-      & & GA-SA & 434.06 & 176.81 & 140.19 & 110.45 & 89.02 & 72.22 \\
-      \hline
-    \end{tabular}
-  \end{table*}
-
 
 
 \begin{figure}[t]
@@ -289,7 +289,7 @@
     \caption{Comparación de los mejores recorridos de GA, SA y GA-SA con el recorrido
     óptimo de berlin52.}
     \label{tab:tsp_recorridos}
-    \footnotesize
+    \small
     \begin{tabular}{lrrrr}
       \hline
       & & & Aristas & Arista \\
