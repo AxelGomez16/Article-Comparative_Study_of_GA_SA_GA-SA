@@ -20,7 +20,7 @@
   es menor, mientras que para SA la mediana del error para los tres problemas fue mucho
   mayor; del otro lado, la hibridación de GA-SA se ubicó entre ambos, con medianas del error
   menores que las de SA pero mayores que las de GA.
-  Si se compara GA que obtuvo las mejores medianas del error contra SA y GA-SA, se observa
+  Si se compara GA, que obtuvo las mejores medianas del error, contra SA y GA-SA, se observa
   que la mediana del error de SA es 1.60 veces la mediana de GA para TSP, 4.87 veces para QKP
   y 1.77 veces para Rastrigin.
   Por otro lado, la mediana del error de GA-SA contra GA es 1.11 veces para TSP, 1.10 veces para QKP
@@ -29,15 +29,15 @@
   que para GA y GA-SA la mayor diferencia se presentó en el TSP.
 
   La media y la mediana del error son parecidas para la mayoría de los casos; sin embargo, en el 
-  caso del TSP para SA, la media es de 151.88\,\% mientras que la mediana es de 157.91\,\%, lo que significa
+  caso del TSP para SA, la media es de 151.88\,\%, mientras que la mediana es de 157.91\,\%, lo que significa
   que la media es de 6.03 puntos porcentuales menor que la mediana; esto sugiere que algunas
   ejecuciones con errores bajos redujeron la media. 
 
-  En el caso del QKP, la media de GA-SA fue de 4.28\,\% mientras que la mediana fue de 3.52\,\%, lo que significa
+  En el caso del QKP, la media de GA-SA fue de 4.28\,\%, mientras que la mediana fue de 3.52\,\%, lo que significa
   que la media es de 0.76 puntos porcentuales mayor que la mediana; por lo tanto, algunos errores relativamente
   altos influyeron en la media.
 
-  Para el caso del rango intercuartílico (RIQ) y la desviación estándar (DE)
+  Para el caso del rango intercuartílico (RIQ) y la desviación estándar (DE),
   se observa que SA en el caso de Rastrigin obtuvo el mayor RIQ y el mayor DE
   con valores de RIQ de 45.02 y DE de 29.81, en comparación con GA y GA-SA, lo
   que demuestra que SA presenta una mayor dispersión de los resultados a través 
@@ -54,13 +54,13 @@
   de referencia.
   En el TSP, el mejor recorrido se atribuye a GA, siendo un 60.59 \% más largo 
   que el recorrido óptimo. Siguiendo esta tendencia, se observa que GA tiene mejores resultados 
-  en QKP, incluso el peor resultado de GA, con 17343 unidades, fue superior que el mejor resultado de SA,
+  en QKP; incluso el peor resultado de GA, con 17343 unidades, fue superior que el mejor resultado de SA,
   con 16991 unidades.
 
   Respecto al tiempo promedio por ejecución, GA fue el más rápido en los tres problemas con
   tiempos de 0.79 s en TSP, 3.09 s en QKP y 0.51 s en Rastrigin.
   El algoritmo de GA-SA presenta el mayor tiempo en TSP y QKP con 1.47 s y 3.84 s, respectivamente,
-  mientras que en Rastrigin, SA resultó ser más lento con 0.59 s. A pesar que cada algoritmo realiza 
+  mientras que en Rastrigin, SA resultó ser más lento con 0.59 s. A pesar de que cada algoritmo realiza 
   20000 evaluaciones por ejecución, sus tiempos promedio fueron distintos.
 
   Los errores obtenidos con respecto a la mejor solución encontrada se obtiene de las 
@@ -223,8 +223,8 @@
   se ve que desde el primer reporte del error, evaluación 50, hasta la evaluación
   1000, GA y GA-SA muestran una disminución marcada del error para los 
   tres problemas; sin embargo, para SA la disminución del error es más lenta. 
-  Este mismo comportamiento sigue durante el resto del presupuesto de evaluación
-  donde GA y GA-SA continúan mejorando mientras que SA se estanca a partir de la evaluación 2500.
+  Este mismo comportamiento sigue durante el resto del presupuesto de evaluación,
+  donde GA y GA-SA continúan mejorando, mientras que SA se estanca a partir de la evaluación 2500.
   Esto demuestra que, para SA en los tres problemas, la mejora del error
   se concentra en las primeras evaluaciones o en menos de un tercio del presupuesto total.
   A partir de la evaluación 10000, SA no reporta ninguna mejora en los tres problemas, 
@@ -239,10 +239,10 @@
 
   De forma similar, las curvas de GA y GA-SA se comportan de forma similar y sus bandas
   se superponen en la mayor parte de las evaluaciones. Sin embargo, la mediana de GA y GA-SA
-  cambian en función del número de evaluaciones.
+  cambia en función del número de evaluaciones.
   En el TSP, GA-SA tuvo una mediana menor que GA en la evaluación 2500 con un valor de 
   156.84\,\% contra 160.59\,\% del GA, pero conforme pasan las evaluaciones, GA obtiene un mejor
-  rendimiento con una diferencia de 11.09 puntos porcentuales en contra GA-SA.
+  rendimiento con una diferencia de 11.09 puntos porcentuales en contra de GA-SA.
   En QKP, en la evaluación 10000, GA-SA obtiene una mediana ligeramente menor
   con 4.38\,\% contra 4.62\,\% del GA.
   Para Rastrigin, GA-SA presentó un error absoluto de 140.19 contra 125.35 de GA, siendo
@@ -276,9 +276,9 @@
   siendo 11 en GA, 8 en SA y 18 en GA-SA, mientras que la longitud de arista 
   más larga es de 612 en GA, 1170 en SA y 742 en GA-SA.
 
-  Se observa que la ruta óptima de la figura \ref{fig:tsp_best_routes},
+  Se observa que la ruta óptima de la figura \ref{fig:tsp_best_routes}
   no contiene cruces y la longitud de su arista más larga es relativamente corta de 475.
-  En contraste con GA-SA que fue el mejor de los tres algoritmos, este tiene menos cruces,
+  En contraste con GA-SA, que fue el mejor de los tres algoritmos, este tiene menos cruces,
   25, y una arista más larga de 742. Mientras que el peor resultó ser SA con 69 cruces
   y una arista más larga de 1170.
   

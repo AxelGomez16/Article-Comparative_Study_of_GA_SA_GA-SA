@@ -48,9 +48,9 @@
 
 
 
-\subsubsection{Problema del viajante de comercio (TSP)}
+\subsubsection{Problema del agente viajero (TSP)}
 
-  El Problema del Viajante de Comercio (TSP, por sus siglas en inglés), \textcite{bouketta2026dats}
+  El problema del agente viajero (TSP, por sus siglas en inglés), \textcite{bouketta2026dats}
   lo clasifica como un problema de optimización combinatoria muy usado en la literatura de 
   problemas de tipo NP-Hard. \\
 
@@ -68,7 +68,7 @@
 
   La figura \ref{fig:grafo_tsp} representa el ejemplo de un grafo completo con sus respectivos 
   pesos que se asocian a la distancia entre cada ciudad, buscando encontrar el ciclo
-  hamiltoniano, para \textcite{karp1972reducibility} denomina ciclo hamiltoniano si existe un
+  hamiltoniano. Para \textcite{karp1972reducibility}, se denomina ciclo hamiltoniano si existe un
   recorrido que pasa por cada vértice exactamente una vez y regresa al vértice inicial; si el
   grafo cuenta con este ciclo, se denomina grafo hamiltoniano.
   Si el grafo es dirigido, se debe de considerar la dirección de las aristas al 
@@ -193,15 +193,15 @@
   \paragraph*{Complejidad computacional y métodos de solución}
   \label{complejidad_tsp}
 
-  Dado que el problema del viajante de comercio es un problema NP-Hard, no existe
+  Dado que el problema del agente viajero es un problema NP-Hard, no existe
   un algoritmo en tiempo polinómico que resuelva todos los casos o variantes del 
   problema, ya que, a medida que se aumenta una ciudad extra, va creciendo 
   las posibles soluciones. 
 
   Siendo \(n\) el número de ciudades o vértices, la cantidad de soluciones posibles 
-  (número de ciclos hamiltonianos \(N(n)\)),
+  (número de ciclos hamiltonianos \(N(n)\))
   que se pueden obtener a fuerza bruta para las variantes del TSP en un
-  grafo completo son representadas por la ecuación \ref{eq:complex} donde depende
+  grafo completo son representadas por la ecuación \ref{eq:complex}, donde depende
   si el TSP es simétrico o asimétrico \parencite{greco2008tsp}.
 
   \begin{equation}
@@ -348,7 +348,7 @@
 		\item $\mathbf{x} = (x_1, x_2, x_3, \ldots, x_n) \in \mathbb{R}^n$ es un vector de variables
 		\item $A$ es una constante, usualmente $A = 10$, denotando la amplitud de oscilación
 		\item $n$ es la dimensión del vector $\mathbf{x}$
-		\item $ -5.12 \leq x_i \leq 5.12$ es el espacio de búsqueda, comúnmente usado.
+		\item $ -5.12 \leq x_i \leq 5.12$ es el espacio de búsqueda, comúnmente usado
 		\item El mínimo global está en $\mathbf{x} = (0, 0, 0, \ldots, 0)$ con un valor de $f(\mathbf{x}) = 0$
 	\end{itemize}
 
@@ -406,7 +406,7 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
 	agrawal2021metaheuristic}.
 
 	Estos métodos no garantizan encontrar el óptimo global y su rendimiento depende del
-	problema y de la configuración utilizada. Por el teorema \textit{``No Free Lunch''},
+	problema y de la configuración utilizada. Por el teorema \textit{No Free Lunch},
 	no se puede asumir que un algoritmo sea mejor para todos los problemas
 	\parencite{aribowo2026conceptual,almufti2022lion}. Por ello, en este trabajo se
 	compara GA, SA y GA-SA en problemas discretos y continuos.
@@ -478,7 +478,7 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
 	\begin{figure}[htbp]
 		\centering
 			\includegraphics[width=\linewidth]{figures/optimization_landscape_spanish.png}
-		\caption[Paisaje de optimización con máximos y mínimos locales y globales.]{Paisaje de optimización con máximos y mínimos locales y globales. \parencite{ge2026optimization}}
+		\caption[Paisaje de optimización con máximos y mínimos locales y globales.]{Paisaje de optimización con máximos y mínimos locales y globales \parencite{ge2026optimization}.}
 		\label{fig_ch2:paisaje_optimizacion}
 	\end{figure}
 
@@ -634,7 +634,7 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   En este trabajo, el GA genera la población y el SA mejora uno o varios individuos élite.
   Las soluciones refinadas se reincorporan a la población para continuar con la evolución
   \parencite{sedoud2025comparative,ariyani2018hybrid}. Esta forma de combinación se
-  describe con más detalle en el pseudocódigo del algoritmo \ref{alg:hibridacion-ga-sa}
+  describe con más detalle en el pseudocódigo del algoritmo \ref{alg:hibridacion-ga-sa},
   que se presenta en la metodología.
 
 
@@ -715,7 +715,7 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   diversos conjunto de datos bajo el algoritmo de SA, encontrando que la forma en cómo se 
   representa las restricciones afectan el desempeño del algoritmo.
 
-  Estas investigaciones consultadas demuestran que el tipo de algoritmo, junto con la 
+  Estas investigaciones consultadas demuestran que el tipo de algoritmo junto con la 
   correcta configuración tanto de los operadores como de los parámetros y restricciones afectan de manera
   significativa a los algoritmos empleados. 
 
@@ -726,7 +726,7 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
 
   \textcite{xiang2013generalized} presenta una implementación del algoritmo SA para evaluar
   distintas funciones de prueba, incluyendo la función de Rastrigin en 30 dimensiones. Este
-  estudio se vuelve relevante dado que en la presente investigación se propone hacer uso 
+  estudio se vuelve relevante, dado que en la presente investigación se propone hacer uso 
   de las mismas dimensiones para evaluar esta función continua descrita en la sección de metodología.
 
   \textcite{ling2007improved} analiza la importancia de los operadores de cruza y mutación en
@@ -772,7 +772,7 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
       Estudio & Problema & Algoritmos \\
       \hline
       Sedoud y Hassam \parencite{sedoud2025comparative}
-        & Programación del flujo de tareas en distintas máquinas para minimizar el tiempo total de finalización.
+        & Programación del flujo de tareas en distintas máquinas para minimizar el tiempo total de finalización
         & GA, SA y GA-SA. \\
       \noalign{\vskip 10pt}
       Ariyani et al. \parencite{ariyani2018hybrid}
@@ -931,9 +931,9 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   El código fuente de los experimentos y de los algoritmos metaheurísticos se encuentra
   disponible en el repositorio de GitHub Metaheuristics\_Algorithms de
   \textcite{gomez2026metaheuristics}.
-  En este repositorio se encuentra el archivo \textit{``requirements.txt''}
+  En este repositorio se encuentra el archivo \textit{requirements.txt},
   que especifica las versiones de las librerías usadas en los experimentos, mientras
-  que el archivo \textit{``README.md''} explica cómo instalar las dependencias en ambientes
+  que el archivo \textit{README.md} explica cómo instalar las dependencias en ambientes
   virtuales de Anaconda, micromamba y Python.
 
 \subsubsection{Validación de las implementaciones}
@@ -989,11 +989,11 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   El presupuesto de 20000 evaluaciones se atribuye a la manera en que \textcite{li2019angle}
   usa una población de 20 individuos y realiza 1000 iteraciones; por lo tanto, su producto
   da un total de 20000 evaluaciones de la función objetivo.
-  Esta operación se contrasta con \cite{seyyedabbasi2024effective}, donde 
+  Esta operación se contrasta con \textcite{seyyedabbasi2024effective}, donde 
   usan 30 individuos y realizan 500 iteraciones, lo que da un total de 15000 evaluaciones,
   cuyo valor es cercano al propuesto en la investigación.
   Además, se realizan 30 ejecuciones por cada algoritmo y problema, como lo representan 
-  los estudios de \textcite{hussain2022genetic} y \cite{seyyedabbasi2024effective}.
+  los estudios de \textcite{hussain2022genetic} y \textcite{seyyedabbasi2024effective}.
 
   Para garantizar que los resultados sean comparables entre algoritmos, se usa
   la misma configuración de parámetros en los tres problemas, TSP, QKP y Rastrigin, para
@@ -1110,7 +1110,7 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
 
   El recocido simulado inicia con una solución aleatoria inicial que se va mejorando
   mediante una pequeña perturbación, evaluando si la nueva solución 
-  es mejor que la actual; en caso contrario, si evalúa la aceptación de esa solución
+  es mejor que la actual; en caso contrario, se evalúa la aceptación de esa solución
   mediante una probabilidad que depende de la temperatura actual y de la diferencia
   de calidad entre la nueva solución y la actual.
   
@@ -1173,7 +1173,7 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   
   \begin{itemize}
     \item TSP: La instancia usada es \texttt{berlin52} con un 
-      óptimo global de 7542 proporcionado por \cite{reinelt1991tsplib}.
+      óptimo global de 7542 proporcionado por \textcite{reinelt1991tsplib}.
     
       \begin{equation}
         E_{\mathrm{TSP}} = 100 \, \dfrac{f - 7542}{7542}
@@ -1201,7 +1201,7 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   mientras que un mayor valor de solución indica una mejor solución en el QKP.
 
   En cada problema, los resultados de las 30 ejecuciones se analizan de forma
-  estadística dado que la comparación de los resultados se realiza de manera 
+  estadística, dado que la comparación de los resultados se realiza de manera 
   descriptiva dado a la naturaleza estocástica de los algoritmos.
 
   Por cada problema se reporta la mediana, la media, la desviación estándar del error,
