@@ -517,12 +517,43 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
 	En cada generación se aplican distintos operadores a la población de soluciones
 	\parencite{siew2017crossover,ma2026review}:
 
-	\begin{itemize}
-		\item Selección: Se eligen padres de acuerdo con el valor de la función objetivo.
-		\item Cruza: Se combinan partes de los padres para generar nuevos descendientes.
-		\item Mutación: Se modifican algunos genes para mantener la diversidad de la población.
-	\end{itemize}
+  \begin{itemize}
+    \item Selección: Se eligen padres de acuerdo con el valor de la función objetivo.
+      En la selección por torneo se eligen aleatoriamente una cierta cantidad $t$ de 
+      individuos dentro de la población y el que tiene el mejor valor de la función
+      objetivo se convierte en padre \parencite{ma2026review}. Este método de selección
+      por torneo sirve para minimizar o maximizar la función objetivo, ya que solo cambia
+      la manera en que se comparan los individuos \parencite{cuevas2020metaheuristic}.
+      \textcite{hussain2022genetic} menciona que en la selección por torneo se recomienda
+      una cantidad $t$ pequeña para mantener la diversidad de la población; sin embargo,
+      si todos los individuos seleccionados son de baja calidad, el padre elegido también lo será.
 
+    \item Cruza: Se combinan partes de los padres para generar nuevos descendientes.
+      Cuando las soluciones son números reales, es posible usar la cruza aritmética, donde 
+      cada gen del descendiente es un promedio ponderado de los genes de los padres,
+      es decir, $c = (1-\gamma)\,p_1 + \gamma\,p_2$, con $\gamma$ aleatorio entre 0 y 1
+      \parencite{cuevas2020metaheuristic,ma2026review}.
+
+    \item Mutación: Se alteran aleatoriamente algunos genes para mantener la diversidad
+      de la población. En la mutación normal se suma al gen un valor aleatorio dentro de una
+      distribución gaussiana $\mathcal{N}(0,\sigma)$, donde $\sigma$ indica el tamaño del cambio
+    \parencite{cuevas2020metaheuristic}.
+
+    \item Elitismo: Los mejores individuos de una generación pasan sin cambios a la
+    siguiente, para no perder las mejores soluciones encontradas \parencite{ma2026review}.
+  \end{itemize}
+
+
+
+
+
+
+
+
+
+
+
+  
 \subsubsection{Recocido simulado (SA)}
   \label{sec:RecocidoSimulado}
 
@@ -833,15 +864,15 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
 
   \textcite{reinelt1991tsplib} propone diferentes conjuntos de datos de prueba
   que permiten evaluar el rendimiento de los algoritmos propuestos en esta investigación.
-  El conjunto de datos contienen diversas instancias diferentes que varían en tamaño y
-  complejidad, dado que cada instancia representa una ciudad con un conjunto de lugares
-  cada uno con sus respectivas coordenadas geográficas, tanto en dos como en tres dimensiones.
+  El conjunto de datos contiene diversas instancias que varían en tamaño y
+  complejidad, dado que cada instancia representa una ciudad con un conjunto de lugares,
+  cada uno con sus respectivas coordenadas geográficas, tanto en dos como en tres dimensiones,
   lo que permite realizar el cálculo euclidiano de las distancias entre los diferentes lugares
   de cada instancia.
   
-  La instancia que se selecciona para este trabajo corresponde a la ciudad de Berlín, que 
-  contiene 52 lugares distintos, al igual \textcite{reinelt1991tsplib} propone un óptimo global
-  para esta instancia, la cual equivale a una distancia total mínima de 7542 unidades, permitiendo
+  La instancia seleccionada para este trabajo corresponde a la ciudad de Berlín, que
+  contiene 52 lugares distintos. \textcite{reinelt1991tsplib} propone un óptimo global
+  para esta instancia, equivalente a una distancia total mínima de 7542 unidades, lo que permite
   comparar los resultados obtenidos por los algoritmos con el óptimo global conocido.
 
 
@@ -931,7 +962,7 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   significativos \parencite{aivaliotisapostolopoulos2022swarming}. Por lo tanto, para definir la cantidad de
   ejecuciones y evaluaciones que cada algoritmo debe de realizar, se tomó como
   referencia la experimentación propuesta de los trabajos citados en el estado
-  del arte, lo que permite establece un punto de partida para conocer la
+  del arte,   lo que permite establecer un punto de partida para conocer la
   configuración adecuada para los algoritmos. 
   
   En las tablas \ref{tab:configuraciones_referencia} y
@@ -939,13 +970,13 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   en trabajos previos revisados en el estado del arte para GA y SA.
 
 
-  Teniendo de base las investigaciones revisadas, se definen las configuraciones
+  Con base en las investigaciones revisadas, se definen las configuraciones
   a usar en esta investigación para GA, SA y GA-SA. La tabla
   \ref{tab:configuraciones_propuestas} resume estas configuraciones; de igual forma,
   se pueden encontrar en el repositorio de esta investigación \parencite{gomez2026metaheuristics}.
 
 
-  Con base a las configuraciones de la tabla \ref{tab:configuraciones_propuestas},
+  Con base en las configuraciones de la tabla \ref{tab:configuraciones_propuestas},
   cada algoritmo dispone de un presupuesto de 20000 evaluaciones de la función objetivo
   por ejecución. Esta decisión se debe a la necesidad de mantener un presupuesto de 
   evaluaciones entre GA y SA, dado que ambos algoritmos evalúan la función objetivo 
@@ -955,13 +986,13 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   de GA evalúa la función objetivo 50 veces, dado que la población es de 50 individuos; sin embargo,
   para SA una iteración corresponde a una evaluación de la función objetivo.
 
-  El presupuesto de 20000 evaluaciones se atribuye a la manera en cómo \textcite{li2019angle}
+  El presupuesto de 20000 evaluaciones se atribuye a la manera en que \textcite{li2019angle}
   usa una población de 20 individuos y realiza 1000 iteraciones; por lo tanto, su producto
   da un total de 20000 evaluaciones de la función objetivo.
   Esta operación se contrasta con \cite{seyyedabbasi2024effective}, donde 
   usan 30 individuos y realizan 500 iteraciones, lo que da un total de 15000 evaluaciones,
   cuyo valor es cercano al propuesto en la investigación.
-  Además, se realiza 30 ejecuciones por cada algoritmo y problema como lo representa 
+  Además, se realizan 30 ejecuciones por cada algoritmo y problema, como lo representan 
   los estudios de \textcite{hussain2022genetic} y \cite{seyyedabbasi2024effective}.
 
   Para garantizar que los resultados sean comparables entre algoritmos, se usa
@@ -1042,7 +1073,8 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
       Algoritmo & Configuración & Evaluaciones por ejecución & Número de ejecuciones \\
       \hline
       GA & Población $N$: 50 \newline generaciones $G$: 400 \newline tasa de cruza $p_c$: 0.8 \newline
-        tasa de mutación $p_m$: 0.1 \newline escala de mutación $\sigma$: 0.1 & 20000 & 30 \\
+        tasa de mutación $p_m$: 0.1 \newline escala de mutación $\sigma$: 0.1 \newline
+        tamaño del torneo $t$: 3 \newline individuos élite: 1 & 20000 & 30 \\
       \noalign{\vskip 10pt}
       SA & Iteraciones: 20000 \newline temperatura inicial $T_0$: 1.0 \newline
         temperatura final $T_f$: $10^{-10}$ \newline tasa de enfriamiento $\alpha$: 0.99885 \newline
