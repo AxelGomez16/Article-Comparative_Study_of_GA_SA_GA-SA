@@ -1,6 +1,32 @@
 \begin{abstract}
 
-  Pendiente
-  % TODO: Escribir el resumen del artículo
+  El objetivo de esta investigacion es compara el 
+  comportamiento del algoritmo genético (GA), el 
+  recocido simulado (SA) y su hibridación (GA-SA) 
+  al resolver el problema del agente viajero (TSP), el problema de la mochila 
+  cuadrática (QKP) y la función de Rastrigin. 
+  Los experimentos fueron realizados de manera controlada para evaluar el
+  desempeño de cada algoritmo con una instancia de cada problema: berlin52 para el 
+  TSP, jeu\_100\_25\_1 para el QKP y la función de Rastrigin en 30 dimensiones.
+  Los tres algoritmos usaron un mismo presupuesto de 20000 evaluaciones 
+  de la función objetivo por cada ejecución hecha, de un total de 30 ejecuciones
+  por cada algoritmo en cada problema. En cada ejecución se midió el error
+  respecto al valor de referencia de cada instancia, el tiempo de ejecución,
+  donde los resultados se analizaron de forma descriptiva. 
+  Con la configuración usada en los experimentos, GA obtuvo la menor 
+  mediana del error de los tres problemas (98.66\,\% en el TSP, 3.21\,\% en
+  el QKP y un error absoluto de 70.66 en Rastrigin), seguido de GA-SA y de SA.
+  Cabe destacar que ningún algoritmo alcanzó el valor de referencia y el 
+  resultado más cercano fue el de GA para QKP con un error de 0.26\,\%, mientras
+  que para TSP, la mejor ruta obtenida tuvo un error de 60.59\,\%.
+  SA obtuvo prácticamente los mejores resultados en menos de un tercio del presupuesto.
+  Para GA-SA, la búsqueda local solo mejoró al individuo élite en tres ocasiones, todas
+  para el TSP. Por lo tanto, se concluye que usar el mismo número de evaluaciones
+  no garantiza la misma calidad de las soluciones ni el mismo tiempo de ejecución.
+  Los resultados obtenidos en esta investigación corresponden únicamente a una sola
+  instancia de cada problema abordado y a una sola configuración de cada algoritmo, 
+  por lo que los resultados no se pueden generalizar para otros algoritmos, 
+  instancias o configuraciones.
+
 
 \end{abstract}
