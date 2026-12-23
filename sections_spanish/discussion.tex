@@ -2,41 +2,42 @@
 \section{Discusión}
 
   De acuerdo con la tabla \ref{tab:results_summary}, GA obtiene el mejor rendimiento 
-  en los tres problemas considerados: TSP, QKP y Rastrigin, dado que la mediana del error
-  obtenido por GA es la menor en comparación con SA y GA-SA. Sin embargo, GA-SA
-  logra un superior rendimiento en comparación con SA, aunque no alcanza el nivel de GA.
-  Este comportamiento se puede observar en la figura \ref{fig:results_boxplots} donde 
+  en los tres problemas considerados (TSP, QKP y Rastrigin), dado que la mediana del error
+  obtenido por GA es la menor en comparación con SA y GA-SA. A su vez, GA-SA
+  logra un mejor rendimiento en comparación con SA, aunque no alcanza el nivel de GA.
+  Este comportamiento se puede observar en la figura \ref{fig:results_boxplots}, donde 
   las cajas de SA no se superponen con las de GA ni con las de GA-SA; sin embargo, 
-  las cajas de GA y GA-SA sí se superponen, indicando que sus rendimientos son más cercanos 
+  las cajas de GA y GA-SA sí se superponen, lo que indica que sus rendimientos son más cercanos 
   entre sí.
 
 \subsection{Comportamiento de GA}
 
   Una generación de GA contiene 50 soluciones posibles, donde, conforme avanza la evolución, 
-  se seleccionan las mejores soluciones para cruzar y mutar. En las configuraciones
-  propuestas de la tabla \ref{tab:configuraciones_propuestas}, la mutación se realiza
+  se seleccionan por torneo las soluciones para cruzar y mutar. En las configuraciones
+  propuestas de la tabla \ref{tab:configuraciones_propuestas}, cada variable se muta
   con una probabilidad de 0.1 y, al momento de mutar, se suma un valor aleatorio
   con una desviación estándar igual al 10\,\% del intervalo de la variable, la cual
-  no disminuye durante las generaciones, como es el caso contrario de la temperatura 
-  de SA. 
+  no disminuye durante las generaciones, a diferencia de SA, donde la perturbación
+  disminuye junto con la temperatura. 
   Con esta estrategia de GA, cada generación puede generar soluciones distintas hasta
-  el final del presupuesto, seleccionando las mejores soluciones de los 
-  50 soluciones posibles, que coincide con el comportamiento de la 
-  figura \ref{fig:results_convergence}.
+  el final del presupuesto, favoreciendo a las mejores soluciones de las 
+  50 soluciones posibles, lo que coincide con el comportamiento de la 
+  figura \ref{fig:results_convergence}, donde la mediana del error de GA sigue
+  disminuyendo después de la evaluación 10000.
   
 \subsection{Comportamiento de SA}
 
   Al analizar el comportamiento de SA en torno a la convergencia del error 
   en función del número de evaluaciones de la figura \ref{fig:results_convergence},
-  se observan 3 comportamientos distintos para SA, el cual desciende inicialmente,
+  se observan tres comportamientos distintos para SA: el error primero desciende lentamente,
   luego disminuye rápidamente y finalmente se estabiliza. Estos tres 
-  comportamientos se explican debido a la forma en cómo la temperatura controla
+  comportamientos se explican por la forma en que la temperatura controla
   el tamaño de la perturbación.
   En la ecuación \ref{eq:perturbacion-aleatoria}, la
-  desviación estándar de la perturbación es la escala de perturbación multiplicada
-  por la temperatura de la iteración correspondiente; sin embargo, el enfriamiento
-  se controla con la ecuación de enfriamiento geométrico \ref{eq:enfriamiento-geometrico}
-  con un factor de enfriamiento $\beta = 0.99885$. 
+  desviación estándar de la perturbación es la escala de perturbación (2.5) multiplicada
+  por la temperatura de la iteración correspondiente, y la temperatura disminuye
+  con el enfriamiento geométrico de la ecuación \ref{eq:enfriamiento-geometrico},
+  con $T_0 = 1.0$ y un factor de enfriamiento $\beta = 0.99885$. 
   Por lo tanto, después de cierto número $k$ de evaluaciones, la desviación 
   estándar es aproximadamente la de la ecuación \ref{eq:desviacion_sa}:
 
@@ -51,6 +52,7 @@
   \begin{itemize}
     \item Evaluación 50: $\sigma_{50} \approx 2.5 \times 0.99885^{50} \approx 2.36$
     \item Evaluación 1000: $\sigma_{1000} \approx 2.5 \times 0.99885^{1000} \approx 0.79$
+    \item Evaluación 2500: $\sigma_{2500} \approx 2.5 \times 0.99885^{2500} \approx 0.14$
     \item Evaluación 5000: $\sigma_{5000} \approx 2.5 \times 0.99885^{5000} \approx 0.00793$
     \item Evaluación 10000: $\sigma_{10000} \approx 2.5 \times 0.99885^{10000} \approx 2.52 \times 10^{-5}$
     \item Evaluación 20000: $\sigma_{20000} \approx 2.5 \times 0.99885^{20000} \approx 2.53 \times 10^{-10}$
@@ -62,47 +64,57 @@
   la disminucion de la desviación estándar se vuelve menos significativa,
   por lo que el error disminuye más lentamente, inclusive sin llegar a modificar la solucion. 
 
+  La desviación estándar de la perturbación disminuye rápidamente 
+  de la evaluación 50 a la 5000, de 2.36 a 0.00793. Al inicio, cuando la desviación
+  estándar es grande, las nuevas soluciones se generan lejos de la solución actual,
+  por lo que el error desciende lentamente. Cuando la desviación estándar se vuelve
+  pequeña, cerca de 0.14 en la evaluación 2500, las nuevas soluciones se generan
+  cerca de la solución actual, lo que explica cómo disminuye bruscamente el error,
+  aproximadamente entre las evaluaciones 2500 y 5000. Sin embargo, conforme pasan las
+  evaluaciones, la desviación estándar se vuelve tan pequeña que el error disminuye
+  más lentamente, inclusive sin llegar a modificar la solución; por ello, la mediana
+  del error es la misma en las evaluaciones 10000 y 20000. 
+  Las evaluaciones se muestran en la tabla \ref{tab:convergencia_mediana}.
+
 
 
 \subsection{Comportamiento de GA-SA}
 
-  La lógica de hacer una hibridación de GA con SA es el de
+  La lógica de hacer una hibridación de GA con SA es la de
   obtener mejores resultados que usar únicamente GA o SA; sin embargo,
   en este trabajo de investigación, no se observó la mejoría esperada.
-  Esto se debe a la forma en cómo se reparte el presupuesto de evaluaciones entre GA y SA.
-  Para GA se realizan 334 generaciones con 16700 evaluaciones,
-  mientras que SA utiliza 3300 evaluaciones en la búsqueda local como se muestra
-  en la ecuación \ref{eq:presupuesto_gasa}. 
+  Esto puede deberse a la forma en que se reparte el presupuesto de evaluaciones entre GA y SA.
+  Dentro de GA-SA, para GA se realizan 334 generaciones con 16700 evaluaciones,
+  en lugar de las 400 generaciones de GA, mientras que SA utiliza 3300 evaluaciones
+  en la búsqueda local, como se muestra en la ecuación \ref{eq:presupuesto_gasa}. 
   Además, en la búsqueda local, SA logró únicamente mejorar el individuo élite
-  3 ocasiones para TSP, mientras que QKP y Rastrigin no hubo mejoras.
-  Esto se debe a que la temperatura de SA se reinicia en cada
-  búsqueda local en un valor inicial de $T_0 = 1.0$ y siguiendo la ecuación 
+  en tres ocasiones en las 30 ejecuciones del TSP, mientras que en QKP y Rastrigin no hubo mejoras.
+  Esto puede deberse a que la temperatura de SA se reinicia en cada
+  búsqueda local con un valor inicial de $T_0 = 1.0$ y, siguiendo la ecuación 
   \ref{eq:desviacion_sa}, la desviación estándar de la perturbación a lo 
-  largo de las 100 evaluaciones disminuye muy poco de 2.5 a cerca de 2.23, 
+  largo de las 100 evaluaciones disminuye muy poco, de 2.5 a cerca de 2.23, 
   como se muestra a continuación:
 
   \begin{itemize}
     \item Evaluación 1: se evalúa el individuo inicial sin perturbación; la desviación inicial es $2.5 \times 1.0 = 2.5$.
-    \item Evaluación 25: $\sigma_{25} = 2.5 \times 0.99885^{23} \approx 2.43$
-    \item Evaluación 50: $\sigma_{50} = 2.5 \times 0.99885^{48} \approx 2.37$
-    \item Evaluación 75: $\sigma_{75} = 2.5 \times 0.99885^{73} \approx 2.30$
-    \item Evaluación 100: $\sigma_{100} = 2.5 \times 0.99885^{98} \approx 2.23$
+    \item Evaluación 25: $\sigma_{25} \approx 2.5 \times 0.99885^{25} \approx 2.43$
+    \item Evaluación 50: $\sigma_{50} \approx 2.5 \times 0.99885^{50} \approx 2.36$
+    \item Evaluación 75: $\sigma_{75} \approx 2.5 \times 0.99885^{75} \approx 2.29$
+    \item Evaluación 100: $\sigma_{100} \approx 2.5 \times 0.99885^{100} \approx 2.23$
   \end{itemize}
-
 
 
 \subsection{Recorridos del TSP}
 
-  En la figura \ref{fig:tsp_best_routes} se observa que las soluciones óptimas
-  de los algoritmos GA, SA y GA-SA contienen demasiados cruces entre sí, como lo indica 
+  En la figura \ref{fig:tsp_best_routes} se observa que las mejores rutas
+  de los algoritmos GA, SA y GA-SA contienen muchos cruces entre sus aristas, como lo indica 
   la tabla \ref{tab:tsp_recorridos}. Estos cruces indican que se podría alcanzar una 
-  ruta más corta al cambiar el orden de las aristas que se cruzan o agregando una 
+  ruta más corta al invertir el orden de las ciudades entre las aristas que se cruzan o agregando una 
   nueva restricción que evite los cruces; sin embargo, esta restricción no
-  garantiza encontrar la ruta más corta; de esta manera, no se incluye una 
-  restricción de cruces en los recorridos, ya que por la tabla \ref{tab:tsp_recorridos} 
+  garantiza encontrar la ruta más corta. Por ejemplo, en la tabla \ref{tab:tsp_recorridos} 
   se observa que para GA-SA la longitud es de 12439 unidades con 25 cruces, mientras
   que para GA la longitud es de 12112 unidades con 36 cruces; esto se debe a que 
-  la distancia total depende de la longitud de las conexiones entre aristas.
+  la distancia total depende de la longitud de las aristas y no solo del número de cruces.
 
   
 
@@ -111,21 +123,21 @@
   A pesar de que los tres algoritmos tienen un presupuesto de 20000 evaluaciones, 
   los tiempos de ejecución fueron diferentes. Por la tabla \ref{tab:results_summary}
   se observa que GA-SA tardó más que GA en los tres problemas, teniendo una 
-  mayor diferencia de tiempo para TSP y una menor diferencia de tiempo para Rastrigin.
+  mayor diferencia relativa de tiempo para TSP, donde el tiempo casi se duplicó
+  de 0.79 a 1.47 s, y una menor diferencia de tiempo para Rastrigin de 0.51 a 0.53 s.
 
-  Una posible razón es en la forma en cómo se realiza la búsqueda local de SA, 
-  ya que debe de generar nuevas soluciones dentro de los límites establecidos; 
-  sin embargo, si una solución se genera fuera de los límites, entonces la solución
-  debe de generarse nuevamente. Por ello, estos intentos adicionales consumen más tiempo
+  Una posible razón es la forma en que se realiza la búsqueda local de SA, 
+  ya que debe generar nuevas soluciones dentro de los límites establecidos; 
+  si el valor de una variable se genera fuera de los límites, entonces ese valor
+  debe generarse nuevamente. Por ello, estos intentos adicionales consumen más tiempo
   de ejecución.
-
   Si se mira el caso del problema de QKP, se observa que los tiempos
-  de ejecución de los tres algoritmos son mucho mayores que TSP y Rastrigin, 
-  probablemente se debe a que la función objetivo de QKP considera los
+  de ejecución de los tres algoritmos son mucho mayores que los de TSP y Rastrigin. 
+  Esto probablemente se debe a que la función objetivo de QKP considera los
   beneficios de pares de objetos, mientras que TSP y Rastrigin realizan 
   cálculos más simples. 
 
-  Sin embargo, estas son solo suposiciones basadas en la complejidad
+  Sin embargo, estas son solo suposiciones basadas en la implementación y en la complejidad
   de las funciones objetivo, dado que no se realizaron mediciones por separado
   del tiempo consumido en cada parte del algoritmo.
 
@@ -134,53 +146,61 @@
 
   Los resultados obtenidos en este trabajo difieren de algunos trabajos
   previos consultados, aunque las condiciones experimentales no 
-  sean las mismas. 
+  son las mismas. 
 
   En el caso del TSP, para la instancia de berlin52, los resultados
-  de \textcite{botsali2020analysis} muestran una gran diferencia dado que para
+  de \textcite{botsali2020analysis} muestran una gran diferencia con este trabajo, dado que para
   SA se obtuvo la mejor ruta de 7678 unidades, con un error de 1.80\,\%,
-  y con GA la mejor ruta fue de 8074 unidades, con un error de 7.05\,\%. Por lo tanto,
+  y con GA la mejor ruta fue de 8074 unidades, con un error de 7.05\,\%; en cambio, en este
+  trabajo, el error de la mejor ruta fue de 114.93\,\% para SA y de 60.59\,\% para GA. Por lo tanto,
   para \textcite{botsali2020analysis} SA obtuvo mejores resultados que GA; sin embargo,
   la configuración de GA que utilizaron consiste en una población de 
-  500 individuos con 1000 generaciones, mientras que SA no especifica 
-  la tasa de enfriamiento. 
+  500 individuos con 1000 generaciones, es decir, muchas más evaluaciones que las 20000
+  de este trabajo, mientras que para SA no especifican la tasa de enfriamiento.
+  Además, los autores señalan que SA obtuvo mejores resultados porque realizó
+  un mayor esfuerzo de búsqueda.
 
-  En QKP, \textcite{li2019angle} el GA usa una población
+  En QKP, el GA convencional de \textcite{li2019angle} usa una población
   de 20 individuos, 1000 iteraciones y 50 ejecuciones, obteniendo así 
   un promedio de 18448 y un peor
   resultado de 18255, con errores de 0.59\,\% y 1.63\,\%, respectivamente.
   En comparación con los errores de esta investigación, se observa que son menores que la 
-  mediana de 3.21\,\% obtenida por GA en este trabajo.
+  mediana de 3.21\,\% obtenida por GA en este trabajo, aunque 20 individuos durante
+  1000 iteraciones representan un presupuesto parecido al de este trabajo.
 
-  En la función de Rastrigin, \textcite{xiang2013generalized} reportan que su
-  versión de SA encontró el óptimo global cerca de las 27821 evaluaciones 
-  de la función objetivo, mientras que la versión de SA que se incluye en la función
-  \texttt{optim} de R no encontró el óptimo global.
+  En la función de Rastrigin con 30 dimensiones, \textcite{xiang2013generalized} reportan que su
+  versión de SA (GenSA), que incluye una búsqueda local, encontró el óptimo global con un
+  promedio de 27821 evaluaciones de la función objetivo, mientras que la versión de SA que se
+  incluye en la función \texttt{optim} de R no encontró el óptimo global con su configuración
+  predeterminada. En este trabajo, SA tampoco encontró el óptimo global con 20000 evaluaciones,
+  con una mediana del error de 125.36.
 
-  En cuanto a GA-SA, \textcite{sedoud2025comparative} reporta que se obtuvieron
-  mejores resultados en comparación de GA y SA en un problema distinto a los
-  considerados en esta investigación. Sin embargo, en su trabajo, la forma de hibridar
-  GA con SA cambia en comparación a la de este trabajo, dado que SA se aplica
-  a la mejor solución obtenida por GA tras finalizar todas las generaciones.
-  En cambio, en este trabajo SA se aplica cada 10 generaciones dentro del mismo 
-  presupuesto de evaluaciones. Esta diferencia es reportada por \textcite{ariyani2018hybrid}
-  donde su investigación muestra que la forma en hibridar GA y SA afecta la calidad
-  de las soluciones obtenidas.
+  En cuanto a GA-SA, \textcite{sedoud2025comparative} reportan que se obtuvieron
+  mejores resultados en comparación con GA y SA en un problema de programación de
+  tareas, \textit{flow shop}, distinto a los considerados en esta investigación.
+  Sin embargo, en su trabajo, la forma de hibridar GA con SA es distinta a la de
+  este trabajo, dado que SA se aplica a la mejor solución obtenida por GA tras
+  finalizar todas las generaciones. En cambio, en este trabajo SA se aplica cada
+  10 generaciones dentro del mismo presupuesto de evaluaciones. Esta diferencia es
+  importante, ya que \textcite{ariyani2018hybrid} muestran que la forma de hibridar
+  GA y SA afecta la calidad de las soluciones obtenidas.
 
 \subsection{Limitaciones}
 
   A lo largo de esta investigación, se observaron distintas limitaciones y consideraciones
-  que se deben de tomar en cuenta; algunas son:
+  que se deben tomar en cuenta; algunas son:
 
   \begin{enumerate}
-    \item Se usa una sola instancia de cada problema, por lo que los resultados
+    \item Se usó una sola instancia de cada problema, por lo que los resultados
       no permiten generalizar a otras instancias que estén en los respectivos conjuntos
       de datos de TSP y QKP.
 
-    \item Se usó una sola configuración para cada algoritmo, sin ajustar sus parámetros
-      a cada problema.
+    \item Para cada algoritmo usado en este trabajo, se usó una sola configuración
+      sin ajustar sus parámetros a cada problema.
 
-    \item El tiempo de ejecución depende de la implementación en Python y del equipo usado,
-      por lo que sus valores solo permiten comparar los algoritmos dentro de este trabajo.
+    \item El tiempo de ejecucion de cada algoritmo depende estrictamente de la
+      la implementacion de Python y del modelo del equipo usado, por lo tanto,
+      los valores obtenidos solo se permiten comparar dentro de este mismo
+      trabajo
   \end{enumerate}
 
