@@ -63,45 +63,15 @@
   mientras que en Rastrigin, SA resultó ser más lento con 0.59 s. A pesar de que cada algoritmo realiza 
   20000 evaluaciones por ejecución, sus tiempos promedio fueron distintos.
 
-  Los errores obtenidos con respecto a la mejor solución encontrada se obtiene de las 
-  ecuaciones presentadas en la subsección \textit{Métricas y técnicas de análisis}, 
+  Los errores obtenidos con respecto a la mejor solución encontrada se obtienen de las 
+  ecuaciones \ref{eq:error_tsp}, \ref{eq:error_qkp} y \ref{eq:error_rastrigin}
+  presentadas en la subsección \textit{Métricas y técnicas de análisis}, 
   sustituyendo $f$ por el mejor valor encontrado.
-  Para el caso de TSP, los errores de cada caso son presentados en 
-  la ecuación \ref{eq:error_mejor_tsp}.
-
-
-  \begin{equation}
-    \begin{aligned}
-      E_{\mathrm{TSP}}^{\mathrm{GA}} &= 100 \, \dfrac{12112 - 7542}{7542} = 60.59\,\% \\
-      E_{\mathrm{TSP}}^{\mathrm{SA}} &= 100 \, \dfrac{16210 - 7542}{7542} = 114.93\,\% \\
-      E_{\mathrm{TSP}}^{\textrm{GA-SA}} &= 100 \, \dfrac{12439 - 7542}{7542} = 64.93\,\%
-    \end{aligned}
-    \label{eq:error_mejor_tsp}
-  \end{equation}
-
-  Para el QKP se obtienen los errores de la ecuación \ref{eq:error_mejor_qkp}:
-
-  \begin{equation}
-    \begin{aligned}
-      E_{\mathrm{QKP}}^{\mathrm{GA}} &= 100 \, \dfrac{18558 - 18510}{18558} = 0.26\,\% \\
-      E_{\mathrm{QKP}}^{\mathrm{SA}} &= 100 \, \dfrac{18558 - 16991}{18558} = 8.44\,\% \\
-      E_{\mathrm{QKP}}^{\textrm{GA-SA}} &= 100 \, \dfrac{18558 - 18444}{18558} = 0.61\,\%
-    \end{aligned}
-    \label{eq:error_mejor_qkp}
-  \end{equation}
-
+  Los errores de cada caso son presentados en la columna del error del mejor valor
+  de la tabla \ref{tab:results_summary}.
   Para la función de Rastrigin, debido a que el óptimo global se encuentra en 
   $\mathbf{x}=\mathbf{0}$ con un valor óptimo de $f(\mathbf{0})=0$, el error es igual al mejor 
-  valor encontrado, como se muestra en la ecuación \ref{eq:error_mejor_rastrigin}:
-
-  \begin{equation}
-    \begin{aligned}
-      E_{\mathrm{Rastrigin}}^{\mathrm{GA}} &= 47.36 - 0 = 47.36 \\
-      E_{\mathrm{Rastrigin}}^{\mathrm{SA}} &= 66.66 - 0 = 66.66 \\
-      E_{\mathrm{Rastrigin}}^{\textrm{GA-SA}} &= 50.93 - 0 = 50.93
-    \end{aligned}
-    \label{eq:error_mejor_rastrigin}
-  \end{equation}
+  valor encontrado.
 
 
 
@@ -181,8 +151,7 @@
   de QKP, ocurre algo similar para SA: el primer cuartil fue de 11.93\,\%, mientras
   que el tercer cuartil fue de 4.82\,\% en GA y de 6.78\,\% en GA-SA. En Rastrigin,
   el primer cuartil de SA fue de 104.72, mientras que el tercer cuartil fue de 80.01
-  en GA y de 82.89 en GA-SA. Por lo tanto, estos valores se calcularon a partir de
-  la mediana y los cuartiles de las ejecuciones de cada algoritmo, observando que
+  en GA y de 82.89 en GA-SA. En conjunto, las medianas y los cuartiles muestran que
   el error de SA fue mayor que el de GA y GA-SA en estos problemas.
 
   Respecto a las ejecuciones de TSP y Rastrigin para el caso de SA, se observa que
@@ -221,18 +190,18 @@
   1000, GA y GA-SA muestran una disminución marcada del error para los 
   tres problemas; sin embargo, para SA la disminución del error es más lenta. 
   Este mismo comportamiento sigue durante el resto del presupuesto de evaluación,
-  donde GA y GA-SA continúan mejorando, mientras que SA se estanca.
-  Esto demuestra que, para SA en los tres problemas, la mejora del error
-  se concentra en las primeras evaluaciones o en menos de la mitad del presupuesto total.
-  A partir de la evaluación 10000, SA no reporta ninguna mejora en los tres problemas, 
-  quedando de forma lineal y estancada; específicamente, para TSP la última mejora se reportó
-  en la evaluación 7338 con valores entre 6147 y 9284, mientras que para QKP la última
-  evaluación fue en 4828 con valores entre 3924 y 5771. 
+  donde se siguen registrando mejoras de GA y GA-SA, mientras que SA se estanca en TSP y QKP.
+  Esto demuestra que, para SA en TSP y QKP, la mejora del error se concentra en las primeras
+  evaluaciones o en menos de la mitad del presupuesto total. A partir de la evaluación
+  10000, SA no reporta ninguna mejora en TSP y QKP, quedando de forma lineal y estancada.
+  Para TSP, la mediana de la evaluación de la última mejora fue 7338 (rango:
+  6147--9284); para QKP, fue 4828.5 (rango: 3924--5771). En Rastrigin,
+  la mediana fue 19951 (rango: 16659--20000).
 
-  De forma contraria, GA y GA-SA continúan mejorando en cada evaluación a lo largo
-  del presupuesto asignado. Para GA, la última mejora reportada en TSP fue en 18275,
-  QKP fue en 15225 y Rastrigin fue de 19050, y la de GA-SA fue 17555, 13932 y 18400,
-  respectivamente.
+  De forma contraria, GA y GA-SA continúan mejorando durante el presupuesto asignado,
+  aunque no en cada evaluación. Para GA, la mediana de la evaluación de la última mejora
+  en TSP fue 18275, en QKP 15225 y en Rastrigin 19050; para GA-SA fue 17555,
+  13931.5 y 18400, respectivamente.
 
   De forma similar, las curvas de GA y GA-SA se comportan de forma similar y sus bandas
   se superponen en la mayor parte de las evaluaciones. Sin embargo, la mediana de GA y GA-SA
@@ -242,8 +211,9 @@
   rendimiento con una diferencia de 11.09 puntos porcentuales en contra de GA-SA.
   En QKP, en la evaluación 10000, GA-SA obtiene una mediana ligeramente menor
   con 4.38\,\% contra 4.62\,\% del GA.
-  Para Rastrigin, GA-SA presentó un error absoluto de 140.19 contra 125.35 de GA, siendo
-  que al final de las evaluaciones la diferencia se reduce considerablemente.
+  Para Rastrigin, en la evaluación 2500, GA-SA presentó una mediana del error absoluto
+  de 140.19, frente a 125.35 de GA; al final de las evaluaciones, la diferencia se redujo
+  considerablemente.
   
 
 
@@ -267,11 +237,9 @@
   algún lugar, pero se intersectan. Una arista compartida se define como una conexión 
   entre dos lugares del recorrido obtenido y en el recorrido óptimo.
 
-  Se observa que la ruta óptima de la figura \ref{fig:tsp_best_routes}
-  no contiene cruces y la longitud de su arista más larga es relativamente corta de 475.
-  En contraste con GA-SA, que fue el mejor de los tres algoritmos en cruces y aristas compartidas,
-  este tiene menos cruces, 25, y una arista más larga de 742, mientras que el peor resultó ser
-  SA con 69 cruces y una arista más larga de 1170.
+  Se observa que la ruta óptima de la figura \ref{fig:tsp_best_routes} no contiene cruces
+  y presenta la arista más corta. En contraste, GA-SA fue el mejor de los algoritmos en
+  cruces y aristas compartidas, mientras que SA presentó la arista más larga.
   
 
 

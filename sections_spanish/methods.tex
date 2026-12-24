@@ -874,6 +874,8 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   contiene 52 lugares distintos. \textcite{reinelt1991tsplib} propone un óptimo global
   para esta instancia, equivalente a una distancia total mínima de 7542 unidades, lo que permite
   comparar los resultados obtenidos por los algoritmos con el óptimo global conocido.
+  La instancia utiliza el tipo de distancia \texttt{EUC\_2D}; las distancias euclidianas
+  entre ciudades se redondean al entero más cercano antes de calcular la longitud de la ruta.
 
 
 
@@ -901,12 +903,13 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   lo que permite evaluar el rendimiento de los algoritmos, dado que por la cantidad de dimensiones
   y la complejidad del paisaje de la función, es un desafío encontrar el mínimo global en 
   \textbf{x} = 0.
+  En los experimentos de este trabajo se usó \(A=10\).
 
 \subsubsection{Representación de las soluciones}
 
   Los problemas de TSP y QKP se formulan matemáticamente con variables binarias; sin embargo, en
   esta investigación las soluciones de los algoritmos se representan con vectores de claves aleatorias reales \(k_i\in[0,1]\).
-  Por lo tanto, en TSP se ordenan las ciudades según sus claves para obtener la ruta
+  Por lo tanto, en TSP se ordenan las ciudades de menor a mayor según sus claves para obtener la ruta
   que se cierra al regresar a la ciudad inicial, mientras que en QKP se seleccionan los objetos con
   \(k_i\geq0.5\); si el peso total excede la capacidad, entonces se eliminan repetidamente
   los objetos seleccionados con menor clave hasta obtener una solución factible.
@@ -969,8 +972,8 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
 \subsection{Configuración de los algoritmos}
 
   Dado que los algoritmos metaheurísticos son de carácter estocástico, conviene 
-  ejecutar cada algoritmo varias veces para obtener resultados estadísticamente 
-  significativos \parencite{aivaliotisapostolopoulos2022swarming}. Por lo tanto, para definir la cantidad de
+  ejecutar cada algoritmo varias veces para describir la variabilidad de los resultados
+  \parencite{aivaliotisapostolopoulos2022swarming}. Por lo tanto, para definir la cantidad de
   ejecuciones y evaluaciones que cada algoritmo debe de realizar, se tomó como
   referencia la experimentación propuesta de los trabajos citados en el estado
   del arte,   lo que permite establecer un punto de partida para conocer la
@@ -1168,12 +1171,13 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
   Usando el ambiente virtual de Anaconda con las librerías instaladas
   del repositorio de GitHub de \textcite{gomez2026metaheuristics}, se creó el entorno
   para ejecutar GA, SA y GA-SA para cada problema, TSP, QKP y Rastrigin.
-  Cada algoritmo se ejecuta 30 veces por cada problema de optimización; en cada ejecución
-  se establece una semilla inicial aleatoria entre un valor de 1 y 100000000 para que 
-  cada ejecución contenga datos aleatorios diferentes y no se repitan entre sí.
-  Los resultados de cada ejecución se registran y almacenan para su posterior análisis,
+  Cada algoritmo se ejecutó 30 veces por cada problema de optimización. En cada ejecución
+  se generó una semilla aleatoria entera entre 1 y 100000000.
+  Los resultados de cada ejecución se guardaron en archivos CSV para su posterior análisis,
   incluyendo la semilla usada, el mejor valor obtenido, la mejor solución,
   el historial de convergencia, el número de evaluaciones y el tiempo de ejecución.
+  Estos archivos están  disponibles en el repositorio del artículo
+  \parencite{gomez2027articleruns}.
   
 
 
@@ -1191,6 +1195,7 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
     
       \begin{equation}
         E_{\mathrm{TSP}} = 100 \, \dfrac{f - 7542}{7542}
+        \label{eq:error_tsp}
       \end{equation}
 
 
@@ -1199,12 +1204,14 @@ El mínimo global se encuentra en \(\mathbf{x}=(0,0,\ldots,0)\), donde
       \textcite{billionnet2004using,billionnet2004lagrangian,billionnetSoutifQkpInstances}.
       \begin{equation}
         E_{\mathrm{QKP}} = 100 \, \dfrac{18558 - f}{18558}
+        \label{eq:error_qkp}
       \end{equation}
 
     \item Rastrigin: Dada la naturaleza de la función Rastrigin, el óptimo global
       se encuentra en $\mathbf{x}=\mathbf{0}$ con un valor óptimo de $f(\mathbf{0})=0$.
       \begin{equation}
         E_{\mathrm{Rastrigin}} = f - 0
+        \label{eq:error_rastrigin}
       \end{equation}
   \end{itemize}
 
